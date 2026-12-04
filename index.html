@@ -447,18 +447,16 @@ footer strong {
 
   <div class="playoff">
     <h4>São Paulo x Preston</h4>
-    <p>Jogo de ida: São Paulo 2 x 0 Preston</p>
-    <p>Jogo de volta: Preston 1 x 2 São Paulo</p>
+    <p>São Paulo 2 x 0 Preston</p>
+    <p>Preston 1 x 2 São Paulo</p>
     <p><strong>Agregado: São Paulo 4 x 1 Preston</strong></p>
-    <p>Classificado e promovido: São Paulo</p>
   </div>
 
   <div class="playoff">
     <h4>Bahia x West Brom</h4>
-    <p>Jogo de ida: Bahia 0 x 0 West Brom</p>
-    <p>Jogo de volta: West Brom 1 x 0 Bahia</p>
+    <p>Bahia 0 x 0 West Brom</p>
+    <p>West Brom 1 x 0 Bahia</p>
     <p><strong>Agregado: West Brom 1 x 0 Bahia</strong></p>
-    <p>Classificado e promovido: West Brom</p>
   </div>
 </section>
 
@@ -571,44 +569,28 @@ function criarTabela(clubes, idTabela, idPerfil, tipo) {
     if (tipo === "A") {
       if (posicao <= 4) {
         zona = "libertadores";
-        descricao = "Classificado para a Libertadores";
       } else if (posicao <= 8) {
         zona = "sulamericana";
-        descricao = "Classificado para a Sul-Americana";
       } else if (posicao >= 17) {
         zona = "rebaixamento";
-        descricao = "Rebaixado";
       } else {
-        descricao = "Permanece na Série A";
-      }
     }
 
     if (tipo === "B") {
       if (posicao <= 2) {
         zona = "acesso";
-        descricao = "Acesso direto";
       } else if (posicao <= 6) {
         zona = "playoff-zona";
-        descricao = posicao <= 4
-          ? "Playoff — promovido"
-          : "Playoff — não promovido";
       } else if (posicao >= 17) {
         zona = "rebaixamento";
-        descricao = "Rebaixado";
-      } else {
-        descricao = "Permanece na Série B";
       }
     }
 
     if (tipo === "C") {
       if (posicao <= 4) {
         zona = "acesso";
-        descricao = "Acesso";
       } else if (posicao >= 17) {
         zona = "rebaixamento";
-        descricao = "Rebaixado";
-      } else {
-        descricao = "Permanece na Série C";
       }
     }
 
