@@ -495,8 +495,10 @@ footer strong {
 
 <script>
 // NAVEGAÇÃO
-function abrirPagina(id) {
-  document.querySelectorAll("main, .pagina-competicao").forEach(pagina => {
+window.abrirPagina = function(id) {
+  const paginas = document.querySelectorAll("main, .pagina-competicao");
+
+  paginas.forEach(pagina => {
     pagina.hidden = pagina.id !== id;
   });
 
@@ -506,7 +508,7 @@ function abrirPagina(id) {
   });
 
   window.scrollTo(0, 0);
-}
+};
 
 // DADOS DA SÉRIE A
 const clubesSerieA = [
