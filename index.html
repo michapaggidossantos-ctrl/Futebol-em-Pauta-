@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Futebol em Pauta - Notícias, resultados, tabelas e tudo sobre o futebol.">
+  <title>Futebol em Pauta | Portal Esportivo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f2f3f5;
+      color: #17191d;
+    }
+
+    header {
+      background: #101b2d;
+      color: white;
+      padding: 22px 6%;
+      border-bottom: 4px solid #e7b52c;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #e7b52c;
+    }
+
+    .slogan {
+      margin-top: 6px;
+      color: #c8d0dc;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      background: #19283d;
+      padding: 0 6%;
+      display: flex;
+      gap: 28px;
+      overflow-x: auto;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 16px 0;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: #e7b52c;
+    }
+
+    .container {
+      width: 88%;
+      max-width: 1200px;
+      margin: 30px auto;
+    }
+
+    .section-title {
+      font-size: 20px;
+      border-left: 5px solid #e7b52c;
+      padding-left: 12px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .breaking {
+      background: #c62828;
+      color: white;
+      padding: 12px 16px;
+      font-weight: bold;
+      margin-bottom: 25px;
+      font-size: 13px;
+    }
+
+    .hero {
+      background: #101b2d;
+      color: white;
+      padding: 45px 30px;
+      border-radius: 5px;
+      margin-bottom: 35px;
+    }
+
+    .hero small {
+      color: #e7b52c;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      margin: 15px 0;
+      max-width: 650px;
+    }
+
+    .hero p {
+      color: #d0d6df;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 5px;
+      border-bottom: 3px solid #e7b52c;
+      box-shadow: 0 2px 8px #0000000d;
+    }
+
+    .card h3 {
+      margin: 12px 0;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: #646b75;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .tag {
+      color: #b38a15;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .competitions {
+      margin-top: 38px;
+    }
+
+    .competition-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .competition {
+      background: white;
+      padding: 18px 10px;
+      text-align: center;
+      border-radius: 5px;
+      font-weight: bold;
+      border: 1px solid #e1e3e7;
+    }
+
+    footer {
+      background: #101b2d;
+      color: #c8d0dc;
+      text-align: center;
+      padding: 30px 15px;
+      margin-top: 50px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      .logo {
+        font-size: 25px;
+      }
+
+      .hero h1 {
+        font-size: 26px;
+      }
+
+      .container {
+        width: 92%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">FUTEBOL <span>EM PAUTA</span></div>
+    <div class="slogan">A informação dentro de campo</div>
+  </header>
+
+  <nav>
+    <a href="#">INÍCIO</a>
+    <a href="#">NOTÍCIAS</a>
+    <a href="#">RESULTADOS</a>
+    <a href="#">CLASSIFICAÇÃO</a>
+    <a href="#">CLUBES</a>
+    <a href="#">COMPETIÇÕES</a>
+    <a href="#">HISTÓRICO</a>
+  </nav>
+
+  <main class="container">
+
+    <div class="breaking">
+      <span>ÚLTIMAS NOTÍCIAS</span> | Acompanhe tudo sobre o universo do futebol.
+    </div>
+
+    <section class="hero">
+      <small>Portal esportivo oficial</small>
+      <h1>O futebol tem uma nova casa.</h1>
+      <p>
+        Notícias, resultados, classificações, clubes e competições.
+        Tudo o que acontece no universo Futebol em Pauta em um só lugar.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Destaques</h2>
+
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Série A</span>
+          <h3>Bragantino conquista o título!</h3>
+          <p>Confira a campanha e a classificação final da principal divisão.</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">Série B</span>
+          <h3>Disputa pelo acesso</h3>
+          <p>Acompanhe os clubes que conquistaram o acesso à elite.</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">Competições</span>
+          <h3>Temporada em andamento</h3>
+          <p>Veja as competições nacionais e internacionais do nosso universo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="competitions">
+      <h2 class="section-title">Competições</h2>
+
+      <div class="competition-list">
+        <div class="competition">Série A</div>
+        <div class="competition">Série B</div>
+        <div class="competition">Série C</div>
+        <div class="competition">Série D</div>
+        <div class="competition">Libertadores</div>
+        <div class="competition">Sul-Americana</div>
+        <div class="competition">Champions League</div>
+        <div class="competition">Mundial</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>FUTEBOL EM PAUTA</strong>
+    <p>O futebol tem uma nova casa.</p>
+    <p>© 2026 Futebol em Pauta. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
