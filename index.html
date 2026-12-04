@@ -458,7 +458,82 @@ tabelaB.id = "tabela-serie-b";
       };
 
       tabela.appendChild(linha);
-    });
+
+});
+
+    // PÁGINA DA SÉRIE B
+const paginaSerieB = document.createElement("section");
+paginaSerieB.id = "serie-b";
+paginaSerieB.className = "pagina-competicao";
+
+paginaSerieB.innerHTML = `
+  <button onclick="voltarInicio()">← Voltar ao início</button>
+  <h2>CAMPEONATO BRASILEIRO — SÉRIE B</h2>
+
+  <h3>CLASSIFICAÇÃO FINAL</h3>
+  <div id="perfil-clube-b"></div>
+
+  <h3>PLAYOFFS DE ACESSO</h3>
+  <div class="playoff">
+    <h4>São Paulo x Preston</h4>
+    <p>Ida: São Paulo 2 x 0 Preston</p>
+    <p>Volta: Preston 1 x 2 São Paulo</p>
+    <strong>Agregado: São Paulo 4 x 1 Preston</strong>
+    <p>Classificado: São Paulo</p>
+  </div>
+
+  <div class="playoff">
+    <h4>Bahia x West Brom</h4>
+    <p>Ida: Bahia 0 x 0 West Brom</p>
+    <p>Volta: West Brom 1 x 0 Bahia</p>
+    <strong>Agregado: West Brom 1 x 0 Bahia</strong>
+    <p>Classificado: West Brom</p>
+  </div>
+
+  <div id="tabela-serie-b"></div>
+`;
+
+document.body.appendChild(paginaSerieB);
+
+const tabelaB = document.getElementById("tabela-serie-b");
+
+clubesSerieB.forEach((clube, indice) => {
+  const posicao = indice + 1;
+  let zona = "";
+
+  if (posicao <= 2) zona = "Acesso direto";
+  else if (posicao <= 6) zona = "Playoff de acesso";
+  else if (posicao >= 17) zona = "Rebaixamento";
+  else zona = "Permanece na Série B";
+
+  const linha = document.createElement("div");
+  linha.className = "clube-linha";
+
+  linha.innerHTML = `
+    <strong>${posicao}º — ${clube}</strong>
+    <span>${zona}</span>
+  `;
+
+  linha.onclick = () => {
+    document.getElementById("perfil-clube-b").innerHTML = `
+      <h3>${clube}</h3>
+      <p>Posição final: ${posicao}º lugar</p>
+      <p>${zona}</p>
+      <p>Os placares individuais da Série B não foram registrados.</p>
+    `;
+  };
+
+  tabelaB.appendChild(linha);
+});
+
+window.abrirSerieB = function() {
+  document.querySelector("main").hidden = true;
+  document.querySelector("footer").hidden = true;
+  document.getElementById("serie-a").hidden = true;
+  paginaSerieB.hidden = false;
+  window.scrollTo(0, 0);
+};
+    
   </script>
 
 </body>
