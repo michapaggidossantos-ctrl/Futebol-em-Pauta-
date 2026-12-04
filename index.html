@@ -490,7 +490,7 @@ footer strong {
 </footer>
 
 <script>
-// NAVEGAÇÃO — VERSÃO CORRIGIDA
+// NAVEGAÇÃO
 window.abrirPagina = function(id) {
   const paginas = document.querySelectorAll("main, .pagina-competicao");
 
@@ -554,7 +554,6 @@ const gruposSerieD = {
   ]
 };
 
-
 // FUNÇÃO PARA CRIAR AS CLASSIFICAÇÕES
 function criarTabela(clubes, idTabela, idPerfil, tipo) {
   const tabela = document.getElementById(idTabela);
@@ -617,8 +616,6 @@ function criarTabela(clubes, idTabela, idPerfil, tipo) {
 
     tabela.appendChild(linha);
   });
-}
-
 }
 
 // MONTAGEM DAS TABELAS
