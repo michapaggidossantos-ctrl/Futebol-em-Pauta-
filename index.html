@@ -265,7 +265,23 @@
       </div>
     </section>
 
-  </main>
+    </main>
+
+  <section id="serie-a" class="pagina-competicao" hidden>
+    <button id="voltar-inicio" type="button">← Voltar ao início</button>
+
+    <h2>CAMPEONATO BRASILEIRO — SÉRIE A</h2>
+    <p>Classificação final da temporada</p>
+
+    <div class="legenda">
+      <span>🟢 Libertadores</span>
+      <span>🔵 Sul-Americana</span>
+      <span>🔴 Rebaixamento</span>
+    </div>
+
+    <div id="tabela-serie-a"></div>
+    <div id="perfil-clube"></div>
+  </section>
 
   <footer>
     <strong>FUTEBOL EM PAUTA</strong>
@@ -273,96 +289,135 @@
     <p>© 2026 Futebol em Pauta. Todos os direitos reservados.</p>
   </footer>
 
-</body>
+  <style>
+    .pagina-competicao {
+      padding: 25px;
+      color: #fff;
+      background: #101d33;
+    }
 
-<section id="serie-a" class="pagina-competicao" hidden>
-    <h2>CAMPEONATO BRASILEIRO — SÉRIE A</h2>
-    <p>Classificação final da temporada</p>
+    .pagina-competicao h2 {
+      color: #e4bd62;
+    }
 
-    <div class="legenda">
-        <span>🟢 Libertadores</span>
-        <span>🔵 Sul-Americana</span>
-        <span>🔴 Rebaixamento</span>
-    </div>
+    #voltar-inicio {
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
 
-    <div id="tabela-serie-a"></div>
-    <div id="perfil-clube"></div>
-</section>
+    .legenda {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 20px 0;
+    }
 
-<style>
-.pagina-competicao {
-    padding: 25px;
-    color: #fff;
-    background: #101d33;
-}
-.pagina-competicao h2 {
-    color: #e4bd62;
-}
-.legenda {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 20px 0;
-}
-.clube-linha {
-    display: flex;
-    justify-content: space-between;
-    padding: 13px;
-    margin: 5px 0;
-    background: #1c2d48;
-    border-radius: 6px;
-    cursor: pointer;
-}
-.clube-linha:hover {
-    background: #294263;
-}
-.libertadores { border-left: 5px solid #22b86b; }
-.sulamericana { border-left: 5px solid #3498db; }
-.rebaixamento { border-left: 5px solid #e74c3c; }
-#perfil-clube {
-    margin-top: 25px;
-    padding: 20px;
-    background: #1c2d48;
-    border-radius: 8px;
-}
-</style>
+    .clube-linha {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px;
+      margin: 5px 0;
+      background: #1c2d48;
+      border-radius: 6px;
+      cursor: pointer;
+    }
 
-<script>
-const clubesSerieA = [
-"Bragantino", "Palmeiras", "Flamengo", "Grêmio",
-"Internacional", "Chapecoense", "Santos", "Fulham",
-"Athletico-PR", "Atlético-GO", "Juventude", "Atlético-MG",
-"Cuiabá", "Cienciano", "Fortaleza", "América-MG",
-"Fluminense", "Ceará", "Bournemouth", "Blackburn"
-];
+    .clube-linha:hover {
+      background: #294263;
+    }
 
-const tabela = document.getElementById("tabela-serie-a");
+    .libertadores {
+      border-left: 5px solid #22b86b;
+    }
 
-clubesSerieA.forEach((clube, indice) => {
-    const posicao = indice + 1;
-    let zona = "";
+    .sulamericana {
+      border-left: 5px solid #3498db;
+    }
 
-    if (posicao <= 4) zona = "libertadores";
-    else if (posicao <= 8) zona = "sulamericana";
-    else if (posicao >= 17) zona = "rebaixamento";
+    .rebaixamento {
+      border-left: 5px solid #e74c3c;
+    }
 
-    const linha = document.createElement("div");
-    linha.className = "clube-linha " + zona;
-    linha.innerHTML = `<strong>${posicao}º — ${clube}</strong><span>Ver clube →</span>`;
+    #perfil-clube {
+      margin-top: 25px;
+      padding: 20px;
+      background: #1c2d48;
+      border-radius: 8px;
+    }
+  </style>
 
-    linha.onclick = () => {
+  <script>
+    const paginaInicial = document.querySelector("main");
+    const rodape = document.querySelector("footer");
+    const paginaSerieA = document.getElementById("serie-a");
+
+    function abrirSerieA() {
+      paginaInicial.hidden = true;
+      rodape.hidden = true;
+      paginaSerieA.hidden = false;
+      window.scrollTo(0, 0);
+    }
+
+    function voltarInicio() {
+      paginaSerieA.hidden = true;
+      paginaInicial.hidden = false;
+      rodape.hidden = false;
+      window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll(".competition").forEach(cartao => {
+      if (cartao.textContent.trim() === "Série A") {
+        cartao.addEventListener("click", abrirSerieA);
+        cartao.style.cursor = "pointer";
+      }
+    });
+
+    document.getElementById("voltar-inicio")
+      .addEventListener("click", voltarInicio);
+
+    const clubesSerieA = [
+      "Bragantino", "Palmeiras", "Flamengo", "Grêmio",
+      "Internacional", "Chapecoense", "Santos", "Fulham",
+      "Athletico-PR", "Atlético-GO", "Juventude", "Atlético-MG",
+      "Cuiabá", "Cienciano", "Fortaleza", "América-MG",
+      "Fluminense", "Ceará", "Bournemouth", "Blackburn"
+    ];
+
+    const tabela = document.getElementById("tabela-serie-a");
+
+    clubesSerieA.forEach((clube, indice) => {
+      const posicao = indice + 1;
+      let zona = "";
+
+      if (posicao <= 4) zona = "libertadores";
+      else if (posicao <= 8) zona = "sulamericana";
+      else if (posicao >= 17) zona = "rebaixamento";
+
+      const linha = document.createElement("div");
+      linha.className = "clube-linha " + zona;
+
+      linha.innerHTML =
+        `<strong>${posicao}º — ${clube}</strong><span>Ver clube →</span>`;
+
+      linha.onclick = () => {
         document.getElementById("perfil-clube").innerHTML = `
-            <h3>${clube}</h3>
-            <p>Posição final: ${posicao}º lugar</p>
-            <p>${zona === "libertadores" ? "Classificado para a Libertadores." :
-                zona === "sulamericana" ? "Classificado para a Sul-Americana." :
-                zona === "rebaixamento" ? "Rebaixado." :
-                "Sem classificação continental ou rebaixamento."}</p>
-            <p>Os placares individuais desta competição não foram registrados.</p>
+          <h3>${clube}</h3>
+          <p>Posição final: ${posicao}º lugar</p>
+          <p>${zona === "libertadores"
+            ? "Classificado para a Libertadores."
+            : zona === "sulamericana"
+            ? "Classificado para a Sul-Americana."
+            : zona === "rebaixamento"
+            ? "Rebaixado."
+            : "Sem classificação continental ou rebaixamento."}</p>
+          <p>Os placares individuais desta competição não foram registrados.</p>
         `;
-    };
+      };
 
-    tabela.appendChild(linha);
-});
-      </script>
+      tabela.appendChild(linha);
+    });
+  </script>
+
+</body>
 </html>
