@@ -8,6 +8,122 @@
 <title>Futebol em Pauta | Portal Esportivo</title>
 
 <style>
+  
+/* CHAVEAMENTO DA COPA DO BRASIL */
+.chaveamento-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 20px 10px;
+  margin-top: 20px;
+}
+
+.chaveamento {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(145px, 1fr));
+  grid-template-rows: repeat(8, 75px);
+  gap: 10px;
+  min-width: 1120px;
+  padding: 15px;
+  background: #101820;
+  border-radius: 12px;
+}
+
+.rodada-titulo {
+  color: #f5c400;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 8px 2px;
+  background: #202c36;
+  border-radius: 6px;
+}
+
+.chave-jogo {
+  align-self: center;
+  background: #1c2933;
+  border: 1px solid #354653;
+  border-radius: 8px;
+  padding: 9px;
+  color: white;
+  min-width: 0;
+}
+
+.chave-equipe {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 2px;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.chave-equipe.classificado {
+  color: #f5c400;
+  font-weight: bold;
+}
+
+.chave-escudo {
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #354653;
+  border-radius: 50%;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.chave-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.chave-placar {
+  font-weight: bold;
+  font-size: 13px;
+  min-width: 30px;
+  text-align: right;
+}
+
+.chave-penaltis {
+  color: #aebbc5;
+  font-size: 10px;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.chave-campeao {
+  color: #f5c400;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 7px;
+}
+
+.chave-legenda {
+  color: #aebbc5;
+  font-size: 12px;
+  margin: 12px 5px;
+}
+
+.chaveamento-titulo {
+  color: #f5c400;
+  text-align: center;
+  margin: 20px 0 5px;
+}
+
+.chaveamento-subtitulo {
+  color: #aebbc5;
+  text-align: center;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,Helvetica,sans-serif;background:#f2f3f5;color:#17191d}
 header{background:#101b2d;color:white;padding:22px 6%;border-bottom:4px solid #e7b52c}
@@ -621,6 +737,7 @@ function criarBotaoVoltarHistorico(funcao, texto) {
   return botao;
 }
 
+  criarChaveamentoCopaBrasil2023()
 function mostrarHistoricoInicio() {
   limparHistorico();
 
@@ -765,13 +882,16 @@ function mostrarTemporada2023(nomeCompeticao) {
     });
   }
 
-  if (competencia.fases) {
-    competencia.fases.forEach(fase => {
-      areaHistorico.appendChild(
-        criarBlocoHistorico(fase.nome,fase.jogos)
-      );
-    });
-  }
+  if (nomeCompeticao === "Copa do Brasil") {
+  areaHistorico.innerHTML += criarChaveamentoCopaBrasil2023();
+
+} else if (competencia.fases) {
+  competencia.fases.forEach(fase => {
+    areaHistorico.appendChild(
+      criarBlocoHistorico(fase.nome,fase.jogos)
+    );
+  });
+}
 
   if (competencia.jogos) {
     areaHistorico.appendChild(
@@ -782,250 +902,6 @@ function mostrarTemporada2023(nomeCompeticao) {
 
 // INICIAR HISTÓRICO
 mostrarHistoricoInicio();
-/* CHAVEAMENTO DA COPA DO BRASIL */
-.chaveamento-container {
-  width: 100%;
-  overflow-x: auto;
-  padding: 20px 10px;
-  margin-top: 20px;
-}
-
-.chaveamento {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(145px, 1fr));
-  grid-template-rows: repeat(8, 75px);
-  gap: 10px;
-  min-width: 1120px;
-  padding: 15px;
-  background: #101820;
-  border-radius: 12px;
-}
-
-.rodada-titulo {
-  color: #f5c400;
-  text-align: center;
-  font-size: 13px;
-  font-weight: bold;
-  padding: 8px 2px;
-  background: #202c36;
-  border-radius: 6px;
-}
-
-.chave-jogo {
-  align-self: center;
-  background: #1c2933;
-  border: 1px solid #354653;
-  border-radius: 8px;
-  padding: 9px;
-  color: white;
-  min-width: 0;
-}
-
-.chave-equipe {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 2px;
-  font-size: 12px;
-  min-width: 0;
-}
-
-.chave-equipe.classificado {
-  color: #f5c400;
-  font-weight: bold;
-}
-
-.chave-escudo {
-  width: 25px;
-  height: 25px;
-  min-width: 25px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #354653;
-  border-radius: 50%;
-  color: white;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.chave-nome {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  flex: 1;
-}
-
-.chave-placar {
-  font-weight: bold;
-  font-size: 13px;
-  min-width: 30px;
-  text-align: right;
-}
-
-.chave-penaltis {
-  color: #aebbc5;
-  font-size: 10px;
-  text-align: center;
-  margin-top: 5px;
-}
-
-.chave-campeao {
-  color: #f5c400;
-  text-align: center;
-  font-size: 12px;
-  font-weight: bold;
-  margin-top: 7px;
-}
-
-.chave-legenda {
-  color: #aebbc5;
-  font-size: 12px;
-  margin: 12px 5px;
-}
-
-.chaveamento-titulo {
-  color: #f5c400;
-  text-align: center;
-  margin: 20px 0 5px;
-}
-
-.chaveamento-subtitulo {
-  color: #aebbc5;
-  text-align: center;
-  font-size: 12px;
-  margin-bottom: 15px;
-}
-
-function criarChaveamentoCopaBrasil2023() {
-  const jogos = [
-    // OITAVAS — LADO ESQUERDO
-    {a:"São Paulo", ga:4, b:"Fortaleza", gb:3, coluna:1, linha:1, lado:"esquerdo"},
-    {a:"RB Bragantino", ga:1, b:"Athletico-PR", gb:1, pen:"Pênaltis: 2 x 4", coluna:1, linha:3, lado:"esquerdo", classificado:"Athletico-PR"},
-    {a:"Corinthians", ga:4, b:"Cuiabá", gb:0, coluna:1, linha:5, lado:"esquerdo"},
-    {a:"Palmeiras", ga:3, b:"Santos", gb:2, coluna:1, linha:7, lado:"esquerdo"},
-
-    // QUARTAS — LADO ESQUERDO
-    {a:"São Paulo", ga:2, b:"Athletico-PR", gb:0, coluna:2, linha:1, lado:"esquerdo"},
-    {a:"Corinthians", ga:1, b:"Palmeiras", gb:4, coluna:2, linha:5, lado:"esquerdo"},
-
-    // SEMIFINAL — LADO ESQUERDO
-    {a:"São Paulo", ga:2, b:"Palmeiras", gb:3, coluna:3, linha:1, lado:"esquerdo"},
-
-    // FINAL
-    {a:"Palmeiras", ga:3, b:"Fluminense", gb:0, coluna:4, linha:1, final:true},
-
-    // SEMIFINAL — LADO DIREITO
-    {a:"Atlético-GO", ga:1, b:"Fluminense", gb:4, coluna:5, linha:1, lado:"direito"},
-
-    // QUARTAS — LADO DIREITO
-    {a:"Flamengo", ga:0, b:"Atlético-GO", gb:3, coluna:6, linha:1, lado:"direito"},
-    {a:"Cienciano", ga:2, b:"Fluminense", gb:4, coluna:6, linha:5, lado:"direito"},
-
-    // OITAVAS — LADO DIREITO
-    {a:"Atlético-MG", ga:2, b:"Flamengo", gb:2, pen:"Pênaltis: 3 x 4", coluna:7, linha:1, lado:"direito", classificado:"Flamengo"},
-    {a:"Atlético-GO", ga:1, b:"Internacional", gb:1, pen:"Pênaltis: 3 x 1", coluna:7, linha:3, lado:"direito", classificado:"Atlético-GO"},
-    {a:"América-MG", ga:0, b:"Cienciano", gb:1, coluna:7, linha:5, lado:"direito"},
-    {a:"Ceará", ga:3, b:"Fluminense", gb:3, pen:"Pênaltis: 3 x 4", coluna:7, linha:7, lado:"direito", classificado:"Fluminense"}
-  ];
-
-  const iniciais = {
-    "São Paulo":"SP",
-    "Fortaleza":"FOR",
-    "RB Bragantino":"RB",
-    "Athletico-PR":"CAP",
-    "Corinthians":"COR",
-    "Cuiabá":"CUI",
-    "Palmeiras":"PAL",
-    "Santos":"SAN",
-    "Atlético-MG":"CAM",
-    "Flamengo":"FLA",
-    "Atlético-GO":"ACG",
-    "Internacional":"INT",
-    "América-MG":"AME",
-    "Cienciano":"CIE",
-    "Ceará":"CEA",
-    "Fluminense":"FLU"
-  };
-
-  function equipe(nome, gols, classificado) {
-    const passou = nome === classificado;
-
-    return `
-      <div class="chave-equipe ${passou ? "classificado" : ""}">
-        <span class="chave-escudo">${iniciais[nome] || nome.slice(0,3).toUpperCase()}</span>
-        <span class="chave-nome">${nome}</span>
-        <span class="chave-placar">${gols}</span>
-      </div>
-    `;
-  }
-
-  function renderJogo(jogo) {
-    let classificado = jogo.classificado;
-
-    if (!classificado && jogo.ga !== jogo.gb) {
-      classificado = jogo.ga > jogo.gb ? jogo.a : jogo.b;
-    }
-
-    if (jogo.final) {
-      classificado = "Palmeiras";
-    }
-
-    const coluna = jogo.coluna;
-    const linha = jogo.linha;
-    const extensao = coluna === 1 || coluna === 7 ? 2 :
-                     coluna === 2 || coluna === 6 ? 4 : 8;
-
-    return `
-      <div class="chave-jogo"
-           style="grid-column:${coluna};grid-row:${linha} / span ${extensao}">
-        ${equipe(jogo.a, jogo.ga, classificado)}
-        ${equipe(jogo.b, jogo.gb, classificado)}
-        ${jogo.pen ? `<div class="chave-penaltis">${jogo.pen}</div>` : ""}
-        ${jogo.final ? `<div class="chave-campeao">🏆 CAMPEÃO: PALMEIRAS</div>` : ""}
-      </div>
-    `;
-  }
-
-  const titulos = [
-    {nome:"OITAVAS", coluna:1},
-    {nome:"QUARTAS", coluna:2},
-    {nome:"SEMIFINAL", coluna:3},
-    {nome:"FINAL", coluna:4},
-    {nome:"SEMIFINAL", coluna:5},
-    {nome:"QUARTAS", coluna:6},
-    {nome:"OITAVAS", coluna:7}
-  ];
-
-  return `
-    <h2 class="chaveamento-titulo">COPA DO BRASIL 2023</h2>
-    <p class="chaveamento-subtitulo">Histórico do mata-mata</p>
-
-    <div class="chaveamento-container">
-      <div class="chaveamento">
-        ${titulos.map(t => `
-          <div class="rodada-titulo"
-               style="grid-column:${t.coluna};grid-row:1">
-            ${t.nome}
-          </div>
-        `).join("")}
-
-        ${jogos.map(renderJogo).join("")}
-      </div>
-    </div>
-
-    <p class="chave-legenda">
-      Amarelo: equipe classificada. Os escudos com iniciais são provisórios.
-      Os placares representam os confrontos registrados, não partidas de ida e volta.
-    </p>
-  `;
-}
-
-  if (nomeCompeticao === "Copa do Brasil") {
-  const conteudo = document.getElementById("historico-conteudo");
-  conteudo.innerHTML = criarChaveamentoCopaBrasil2023();
-  return;
-}
   
 </script>
 
