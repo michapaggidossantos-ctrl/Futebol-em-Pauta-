@@ -8,333 +8,78 @@
 <title>Futebol em Pauta | Portal Esportivo</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#f2f3f5;color:#17191d}
+header{background:#101b2d;color:white;padding:22px 6%;border-bottom:4px solid #e7b52c}
+.logo{font-size:30px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#e7b52c}
+.slogan{margin-top:6px;color:#c8d0dc;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+nav{background:#19283d;padding:0 6%;display:flex;gap:25px;overflow-x:auto}
+nav button{background:none;border:none;color:white;padding:16px 0;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer}
+nav button:hover{color:#e7b52c}
+.container{width:92%;max-width:1200px;margin:30px auto}
+.section-title{font-size:20px;border-left:5px solid #e7b52c;padding-left:12px;margin-bottom:20px;text-transform:uppercase}
+.breaking{background:#c62828;color:white;padding:12px 16px;font-weight:bold;margin-bottom:25px;font-size:13px}
+.hero{background:#101b2d;color:white;padding:45px 30px;border-radius:5px;margin-bottom:35px}
+.hero small{color:#e7b52c;font-weight:bold;text-transform:uppercase}
+.hero h1{font-size:34px;margin:15px 0}
+.hero p{color:#d0d6df;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:white;padding:22px;border-radius:5px;border-bottom:3px solid #e7b52c;box-shadow:0 2px 8px #0000000d}
+.card h3{margin:12px 0;font-size:18px}
+.card p{color:#646b75;font-size:14px;line-height:1.5}
+.tag{color:#b38a15;font-size:11px;font-weight:bold;text-transform:uppercase}
+.competitions{margin-top:38px}
+.competition-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.competition{background:white;padding:18px 10px;text-align:center;border-radius:5px;font-weight:bold;border:1px solid #e1e3e7;cursor:pointer;transition:.2s}
+.competition:hover{background:#101b2d;color:#e7b52c;border-color:#e7b52c}
+.pagina-competicao{width:92%;max-width:1100px;margin:30px auto;padding:25px;color:white;background:#101d33;border-radius:8px;min-height:450px}
+.pagina-competicao h2{color:#e4bd62;margin:20px 0 10px}
+.pagina-competicao h3{margin:25px 0 12px;color:#e4bd62}
+.pagina-competicao p{line-height:1.6}
+.voltar{padding:11px 17px;background:#e7b52c;color:#101b2d;border:none;border-radius:4px;font-weight:bold;cursor:pointer}
+.legenda{display:flex;flex-wrap:wrap;gap:15px;margin:20px 0;font-size:13px}
+.clube-linha{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px;margin:5px 0;background:#1c2d48;border-radius:6px;cursor:pointer}
+.clube-linha:hover{background:#294263}
+.clube-linha span{font-size:12px;color:#c8d0dc;text-align:right}
+.libertadores{border-left:5px solid #22b86b}
+.sulamericana{border-left:5px solid #3498db}
+.rebaixamento{border-left:5px solid #e74c3c}
+.acesso{border-left:5px solid #22b86b}
+.playoff-zona{border-left:5px solid #e7b52c}
+.perfil{margin-top:25px;padding:20px;background:#1c2d48;border-radius:8px}
+.playoff{background:#1c2d48;border-left:4px solid #e7b52c;padding:17px;margin:12px 0;border-radius:5px}
+.playoff h4{color:#e7b52c;margin-bottom:10px}
+.grupo{background:#1c2d48;padding:18px;margin:15px 0;border-radius:7px}
+.grupo h3{margin-top:0}
+.grupo-clubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.grupo-clubes div{background:#294263;padding:10px;border-radius:4px}
+footer{background:#101b2d;color:#c8d0dc;text-align:center;padding:30px 15px;margin-top:50px;font-size:13px}
+footer strong{color:white}
+[hidden]{display:none!important}
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f2f3f5;
-  color: #17191d;
-}
-
-header {
-  background: #101b2d;
-  color: white;
-  padding: 22px 6%;
-  border-bottom: 4px solid #e7b52c;
-}
-
-.logo {
-  font-size: 30px;
-  font-weight: 900;
-  letter-spacing: -1px;
-}
-
-.logo span {
-  color: #e7b52c;
-}
-
-.slogan {
-  margin-top: 6px;
-  color: #c8d0dc;
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-nav {
-  background: #19283d;
-  padding: 0 6%;
-  display: flex;
-  gap: 25px;
-  overflow-x: auto;
-}
-
-nav button {
-  background: none;
-  border: none;
-  color: white;
-  padding: 16px 0;
-  font-size: 13px;
-  font-weight: bold;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-nav button:hover {
-  color: #e7b52c;
-}
-
-.container {
-  width: 92%;
-  max-width: 1200px;
-  margin: 30px auto;
-}
-
-.section-title {
-  font-size: 20px;
-  border-left: 5px solid #e7b52c;
-  padding-left: 12px;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-
-.breaking {
-  background: #c62828;
-  color: white;
-  padding: 12px 16px;
-  font-weight: bold;
-  margin-bottom: 25px;
-  font-size: 13px;
-}
-
-.hero {
-  background: #101b2d;
-  color: white;
-  padding: 45px 30px;
-  border-radius: 5px;
-  margin-bottom: 35px;
-}
-
-.hero small {
-  color: #e7b52c;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  font-size: 34px;
-  margin: 15px 0;
-}
-
-.hero p {
-  color: #d0d6df;
-  line-height: 1.6;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 5px;
-  border-bottom: 3px solid #e7b52c;
-  box-shadow: 0 2px 8px #0000000d;
-}
-
-.card h3 {
-  margin: 12px 0;
-  font-size: 18px;
-}
-
-.card p {
-  color: #646b75;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.tag {
-  color: #b38a15;
-  font-size: 11px;
-  font-weight: bold;
-  text-transform: uppercase;
-}
-
-.competitions {
-  margin-top: 38px;
-}
-
-.competition-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 12px;
-}
-
-.competition {
-  background: white;
-  padding: 18px 10px;
-  text-align: center;
-  border-radius: 5px;
-  font-weight: bold;
-  border: 1px solid #e1e3e7;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.competition:hover {
-  background: #101b2d;
-  color: #e7b52c;
-  border-color: #e7b52c;
-}
-
-.pagina-competicao {
-  width: 92%;
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 25px;
-  color: white;
-  background: #101d33;
-  border-radius: 8px;
-  min-height: 450px;
-}
-
-.pagina-competicao h2 {
-  color: #e4bd62;
-  margin: 20px 0 10px;
-}
-
-.pagina-competicao h3 {
-  margin: 25px 0 12px;
-  color: #e4bd62;
-}
-
-.pagina-competicao p {
-  line-height: 1.6;
-}
-
-.voltar {
-  padding: 11px 17px;
-  background: #e7b52c;
-  color: #101b2d;
-  border: none;
-  border-radius: 4px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.legenda {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin: 20px 0;
-  font-size: 13px;
-}
-
-.clube-linha {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 13px;
-  margin: 5px 0;
-  background: #1c2d48;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.clube-linha:hover {
-  background: #294263;
-}
-
-.clube-linha span {
-  font-size: 12px;
-  color: #c8d0dc;
-  text-align: right;
-}
-
-.libertadores {
-  border-left: 5px solid #22b86b;
-}
-
-.sulamericana {
-  border-left: 5px solid #3498db;
-}
-
-.rebaixamento {
-  border-left: 5px solid #e74c3c;
-}
-
-.acesso {
-  border-left: 5px solid #22b86b;
-}
-
-.playoff-zona {
-  border-left: 5px solid #e7b52c;
-}
-
-.perfil {
-  margin-top: 25px;
-  padding: 20px;
-  background: #1c2d48;
-  border-radius: 8px;
-}
-
-.playoff {
-  background: #1c2d48;
-  border-left: 4px solid #e7b52c;
-  padding: 17px;
-  margin: 12px 0;
-  border-radius: 5px;
-}
-
-.playoff h4 {
-  color: #e7b52c;
-  margin-bottom: 10px;
-}
-
-.grupo {
-  background: #1c2d48;
-  padding: 18px;
-  margin: 15px 0;
-  border-radius: 7px;
-}
-
-.grupo h3 {
-  margin-top: 0;
-}
-
-.grupo-clubes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 8px;
-}
-
-.grupo-clubes div {
-  background: #294263;
-  padding: 10px;
-  border-radius: 4px;
-}
-
-footer {
-  background: #101b2d;
-  color: #c8d0dc;
-  text-align: center;
-  padding: 30px 15px;
-  margin-top: 50px;
-  font-size: 13px;
-}
-
-footer strong {
-  color: white;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-@media (max-width: 600px) {
-  .logo {
-    font-size: 25px;
-  }
-
-  .hero h1 {
-    font-size: 26px;
-  }
-
-  .pagina-competicao {
-    padding: 17px;
-  }
-
-  .clube-linha {
-    font-size: 13px;
-  }
+/* HISTÓRICO */
+.historico-opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:22px}
+.historico-card{background:#1c2d48;border:1px solid #344966;border-radius:6px;padding:18px;cursor:pointer;color:white;text-align:left}
+.historico-card:hover{border-color:#e7b52c;background:#294263}
+.historico-card strong{display:block;color:#e7b52c;font-size:16px;margin-bottom:7px}
+.historico-card span{font-size:12px;color:#c8d0dc}
+.ano-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-top:20px}
+.ano-item{padding:17px;background:#1c2d48;color:white;border:1px solid #344966;border-radius:5px;text-align:center;font-weight:bold;cursor:pointer}
+.ano-item:hover{background:#e7b52c;color:#101b2d}
+.historico-bloco{background:#1c2d48;padding:18px;margin:18px 0;border-radius:7px;border-left:4px solid #e7b52c}
+.historico-bloco h3{margin:0 0 14px;color:#e7b52c}
+.historico-bloco h4{color:#e4bd62;margin:16px 0 8px}
+.historico-linha{padding:10px;background:#294263;border-radius:4px;margin:5px 0;line-height:1.5;font-size:14px}
+.historico-campeao{background:#263e32;border-left:4px solid #22b86b;padding:15px;margin:12px 0;border-radius:5px}
+.historico-campeao strong{color:#7de0a8}
+.historico-texto{white-space:pre-line;line-height:1.7;font-size:14px;color:#e4eaf2}
+.historico-subtitulo{color:#e7b52c;margin:20px 0 10px}
+@media(max-width:600px){
+.logo{font-size:25px}
+.hero h1{font-size:26px}
+.pagina-competicao{padding:17px}
+.clube-linha{font-size:13px}
 }
 </style>
 </head>
@@ -354,10 +99,10 @@ footer strong {
   <button onclick="abrirPagina('serie-b')">SÉRIE B</button>
   <button onclick="abrirPagina('serie-c')">SÉRIE C</button>
   <button onclick="abrirPagina('serie-d')">SÉRIE D</button>
+  <button onclick="abrirPagina('historico')">HISTÓRICO</button>
 </nav>
 
 <main id="inicio" class="container">
-
   <div class="breaking">
     ÚLTIMAS NOTÍCIAS | Acompanhe tudo sobre o universo do futebol.
   </div>
@@ -365,28 +110,23 @@ footer strong {
   <section class="hero">
     <small>Portal esportivo oficial</small>
     <h1>O futebol tem uma nova casa.</h1>
-    <p>
-      Notícias, resultados, classificações, clubes e competições.
-      Tudo o que acontece no universo Futebol em Pauta em um só lugar.
-    </p>
+    <p>Notícias, resultados, classificações, clubes e competições.
+    Tudo o que acontece no universo Futebol em Pauta em um só lugar.</p>
   </section>
 
   <section>
     <h2 class="section-title">Destaques</h2>
-
     <div class="cards">
       <article class="card">
         <span class="tag">Série A</span>
         <h3>Bragantino conquista o título!</h3>
         <p>Confira a campanha e a classificação final da principal divisão.</p>
       </article>
-
       <article class="card">
         <span class="tag">Série B</span>
         <h3>Disputa pelo acesso</h3>
         <p>Corinthians e Cruzeiro sobem diretamente. São Paulo e West Brom vencem os playoffs.</p>
       </article>
-
       <article class="card">
         <span class="tag">Competições</span>
         <h3>Temporada em andamento</h3>
@@ -397,32 +137,23 @@ footer strong {
 
   <section class="competitions">
     <h2 class="section-title">Competições</h2>
-
     <div class="competition-list">
       <div class="competition" onclick="abrirPagina('serie-a')">Série A</div>
       <div class="competition" onclick="abrirPagina('serie-b')">Série B</div>
       <div class="competition" onclick="abrirPagina('serie-c')">Série C</div>
       <div class="competition" onclick="abrirPagina('serie-d')">Série D</div>
-      <div class="competition">Libertadores</div>
-      <div class="competition">Sul-Americana</div>
-      <div class="competition">Champions League</div>
-      <div class="competition">Mundial</div>
+      <div class="competition" onclick="abrirPagina('historico')">Histórico</div>
     </div>
   </section>
-
 </main>
 
 <section id="serie-a" class="pagina-competicao" hidden>
   <button class="voltar" onclick="abrirPagina('inicio')">← Voltar ao início</button>
   <h2>CAMPEONATO BRASILEIRO — SÉRIE A</h2>
-  <p>Classificação final da temporada</p>
-
+  <p>Classificação final da temporada 2038</p>
   <div class="legenda">
-    <span>🟢 Libertadores</span>
-    <span>🔵 Sul-Americana</span>
-    <span>🔴 Rebaixamento</span>
+    <span>🟢 Libertadores</span><span>🔵 Sul-Americana</span><span>🔴 Rebaixamento</span>
   </div>
-
   <div id="tabela-serie-a"></div>
   <div id="perfil-clube-a" class="perfil" hidden></div>
 </section>
@@ -430,40 +161,22 @@ footer strong {
 <section id="serie-b" class="pagina-competicao" hidden>
   <button class="voltar" onclick="abrirPagina('inicio')">← Voltar ao início</button>
   <h2>CAMPEONATO BRASILEIRO — SÉRIE B</h2>
-  <p>Classificação final da temporada</p>
-
+  <p>Classificação final da temporada 2038</p>
   <div class="legenda">
-    <span>🟢 Acesso direto</span>
-    <span>🟡 Playoffs</span>
-    <span>🔴 Rebaixamento</span>
+    <span>🟢 Acesso direto</span><span>🟡 Playoffs</span><span>🔴 Rebaixamento</span>
   </div>
-
   <div id="tabela-serie-b"></div>
   <div id="perfil-clube-b" class="perfil" hidden></div>
-
   <h3>PLAYOFFS DE ACESSO</h3>
-
-  <div class="playoff">
-    <h4>São Paulo x Preston</h4>
-    <p>Agregado: São Paulo 4 x 1 Preston</p>
-  </div>
-
-  <div class="playoff">
-    <h4>Bahia x West Brom</h4>
-    <p>Agregado: West Brom 1 x 0 Bahia</p>
-  </div>
+  <div class="playoff"><h4>São Paulo x Preston</h4><p>Agregado: São Paulo 4 x 1 Preston</p></div>
+  <div class="playoff"><h4>Bahia x West Brom</h4><p>Agregado: West Brom 1 x 0 Bahia</p></div>
 </section>
 
 <section id="serie-c" class="pagina-competicao" hidden>
   <button class="voltar" onclick="abrirPagina('inicio')">← Voltar ao início</button>
   <h2>CAMPEONATO BRASILEIRO — SÉRIE C</h2>
-  <p>Classificação final da temporada</p>
-
-  <div class="legenda">
-    <span>🟢 Acesso</span>
-    <span>🔴 Rebaixamento</span>
-  </div>
-
+  <p>Classificação final da temporada 2038</p>
+  <div class="legenda"><span>🟢 Acesso</span><span>🔴 Rebaixamento</span></div>
   <div id="tabela-serie-c"></div>
   <div id="perfil-clube-c" class="perfil" hidden></div>
 </section>
@@ -471,10 +184,17 @@ footer strong {
 <section id="serie-d" class="pagina-competicao" hidden>
   <button class="voltar" onclick="abrirPagina('inicio')">← Voltar ao início</button>
   <h2>CAMPEONATO BRASILEIRO — SÉRIE D</h2>
-  <p>Composição dos grupos da competição</p>
+  <p>Composição dos grupos da temporada 2038</p>
   <p>32 clubes divididos em quatro grupos de oito. Os líderes dos grupos conquistam o acesso.</p>
-
   <div id="grupos-serie-d"></div>
+</section>
+
+<!-- ÁREA DO HISTÓRICO -->
+<section id="historico" class="pagina-competicao" hidden>
+  <button class="voltar" onclick="abrirPagina('inicio')">← Voltar ao início</button>
+  <h2>HISTÓRICO DAS COMPETIÇÕES</h2>
+  <p>Consulte as temporadas anteriores do universo Futebol em Pauta.</p>
+  <div id="historico-conteudo"></div>
 </section>
 
 <footer>
@@ -487,10 +207,7 @@ footer strong {
 // NAVEGAÇÃO
 window.abrirPagina = function(id) {
   const paginas = document.querySelectorAll("main, .pagina-competicao");
-
-  paginas.forEach(pagina => {
-    pagina.hidden = pagina.id !== id;
-  });
+  paginas.forEach(pagina => pagina.hidden = pagina.id !== id);
 
   document.querySelectorAll(".perfil").forEach(perfil => {
     perfil.hidden = true;
@@ -500,7 +217,7 @@ window.abrirPagina = function(id) {
   window.scrollTo(0, 0);
 };
 
-// DADOS DA SÉRIE A
+// DADOS DA SÉRIE A — TEMPORADA 2038
 const clubesSerieA = [
   "Bragantino", "Palmeiras", "Flamengo", "Grêmio",
   "Internacional", "Chapecoense", "Santos", "Fulham",
@@ -509,7 +226,6 @@ const clubesSerieA = [
   "Fluminense", "Ceará", "Bournemouth", "Blackburn"
 ];
 
-// DADOS DA SÉRIE B
 const clubesSerieB = [
   "Corinthians", "Cruzeiro", "São Paulo", "West Brom",
   "Bahia", "Preston", "QPR", "Middlesbrough",
@@ -519,7 +235,6 @@ const clubesSerieB = [
   "Blackpool", "Coventry"
 ];
 
-// DADOS DA SÉRIE C
 const clubesSerieC = [
   "Mirassol", "Coritiba", "Vasco", "Botafogo",
   "Cardiff", "MK Dons", "Wigan", "Swansea",
@@ -528,31 +243,17 @@ const clubesSerieC = [
   "Charlton", "Crawley", "Bristol", "Gillingham", "Burton"
 ];
 
-// DADOS DA SÉRIE D
 const gruposSerieD = {
-  "Grupo A": [
-    "Accrington", "Northampton", "Shrewsbury", "Walsall",
-    "Crewe", "Bradford", "Barrow", "Fleetwood"
-  ],
-  "Grupo B": [
-    "Wimbledon", "Doncaster", "Lincoln", "Swindon",
-    "Tranmere", "Rochdale", "Hartlepool", "Oldham"
-  ],
-  "Grupo C": [
-    "Carlisle", "Harrogate", "Leyton", "Remo",
-    "Crawley", "Bristol", "Gillingham", "Burton"
-  ],
-  "Grupo D": [
-    "Exeter", "Huddersfield", "Mansfield", "Oxford",
-    "Charlton", "Sunderland", "Sheffield Wednesday", "Barnsley"
-  ]
+  "Grupo A": ["Accrington","Northampton","Shrewsbury","Walsall","Crewe","Bradford","Barrow","Fleetwood"],
+  "Grupo B": ["Wimbledon","Doncaster","Lincoln","Swindon","Tranmere","Rochdale","Hartlepool","Oldham"],
+  "Grupo C": ["Carlisle","Harrogate","Leyton","Remo","Crawley","Bristol","Gillingham","Burton"],
+  "Grupo D": ["Exeter","Huddersfield","Mansfield","Oxford","Charlton","Sunderland","Sheffield Wednesday","Barnsley"]
 };
 
-// FUNÇÃO PARA CRIAR AS CLASSIFICAÇÕES
+// FUNÇÃO DAS CLASSIFICAÇÕES ATUAIS
 function criarTabela(clubes, idTabela, idPerfil, tipo) {
   const tabela = document.getElementById(idTabela);
   const perfil = document.getElementById(idPerfil);
-
   tabela.innerHTML = "";
 
   clubes.forEach((clube, indice) => {
@@ -560,39 +261,25 @@ function criarTabela(clubes, idTabela, idPerfil, tipo) {
     let zona = "";
 
     if (tipo === "A") {
-      if (posicao <= 4) {
-        zona = "libertadores";
-      } else if (posicao <= 8) {
-        zona = "sulamericana";
-      } else if (posicao >= 17) {
-        zona = "rebaixamento";
-      }
+      if (posicao <= 4) zona = "libertadores";
+      else if (posicao <= 8) zona = "sulamericana";
+      else if (posicao >= 17) zona = "rebaixamento";
     }
 
     if (tipo === "B") {
-      if (posicao <= 2) {
-        zona = "acesso";
-      } else if (posicao <= 6) {
-        zona = "playoff-zona";
-      } else if (posicao >= 17) {
-        zona = "rebaixamento";
-      }
+      if (posicao <= 2) zona = "acesso";
+      else if (posicao <= 6) zona = "playoff-zona";
+      else if (posicao >= 17) zona = "rebaixamento";
     }
 
     if (tipo === "C") {
-      if (posicao <= 4) {
-        zona = "acesso";
-      } else if (posicao >= 17) {
-        zona = "rebaixamento";
-      }
+      if (posicao <= 4) zona = "acesso";
+      else if (posicao >= 17) zona = "rebaixamento";
     }
 
     const linha = document.createElement("div");
     linha.className = "clube-linha " + zona;
-
-    linha.innerHTML = `
-      <strong>${posicao}º — ${clube}</strong>
-    `;
+    linha.innerHTML = `<strong>${posicao}º — ${clube}</strong>`;
 
     linha.addEventListener("click", () => {
       perfil.hidden = false;
@@ -601,33 +288,25 @@ function criarTabela(clubes, idTabela, idPerfil, tipo) {
         <p>Posição final: ${posicao}º lugar</p>
         <p>Os placares individuais e autores dos gols desta competição não foram registrados.</p>
       `;
-
-      perfil.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
+      perfil.scrollIntoView({behavior:"smooth",block:"nearest"});
     });
 
     tabela.appendChild(linha);
   });
 }
 
-// MONTAGEM DAS TABELAS
-criarTabela(clubesSerieA, "tabela-serie-a", "perfil-clube-a", "A");
-criarTabela(clubesSerieB, "tabela-serie-b", "perfil-clube-b", "B");
-criarTabela(clubesSerieC, "tabela-serie-c", "perfil-clube-c", "C");
+criarTabela(clubesSerieA,"tabela-serie-a","perfil-clube-a","A");
+criarTabela(clubesSerieB,"tabela-serie-b","perfil-clube-b","B");
+criarTabela(clubesSerieC,"tabela-serie-c","perfil-clube-c","C");
 
-// MONTAGEM DOS GRUPOS DA SÉRIE D
+// GRUPOS DA SÉRIE D ATUAL
 const areaGrupos = document.getElementById("grupos-serie-d");
-
-Object.entries(gruposSerieD).forEach(([nomeGrupo, clubes]) => {
+Object.entries(gruposSerieD).forEach(([nomeGrupo,clubes]) => {
   const grupo = document.createElement("div");
   grupo.className = "grupo";
-
   const titulo = document.createElement("h3");
   titulo.textContent = nomeGrupo;
   grupo.appendChild(titulo);
-
   const lista = document.createElement("div");
   lista.className = "grupo-clubes";
 
@@ -640,7 +319,166 @@ Object.entries(gruposSerieD).forEach(([nomeGrupo, clubes]) => {
   grupo.appendChild(lista);
   areaGrupos.appendChild(grupo);
 });
-</script>
 
-</body>
-</html>
+// ==================================================
+// HISTÓRICO — TEMPORADA 2023
+// ==================================================
+
+const historico2023 = [
+  {
+    nome:"Brasileirão",
+    tipo:"classificacao",
+    campeao:"Fluminense",
+    observacao:"Temporada de 2023. Os oito primeiros se classificaram para a Libertadores e do 9º ao 16º lugar para a Sul-Americana.",
+    dados:[
+      "1º — Fluminense",
+      "2º — Flamengo",
+      "3º — Palmeiras",
+      "4º — Corinthians",
+      "5º — São Paulo",
+      "6º — Ceará",
+      "7º — Athlético-PR",
+      "8º — América-MG",
+      "9º — Santos",
+      "10º — Fortaleza",
+      "11º — RB Bragantino",
+      "12º — Internacional",
+      "13º — Atlético-GO",
+      "14º — Atlético-MG",
+      "15º — Cienciano",
+      "16º — Cuiabá"
+    ]
+  },
+  {
+    nome:"Copa do Brasil",
+    tipo:"mata-mata",
+    campeao:"Palmeiras",
+    fases:[
+      {
+        nome:"Oitavas de Final — Lado esquerdo",
+        jogos:[
+          "São Paulo 4 x 3 Fortaleza",
+          "RB Bragantino 1 x 1 Athlético-PR (pênaltis: 2 x 4)",
+          "Corinthians 4 x 0 Cuiabá",
+          "Palmeiras 3 x 2 Santos"
+        ]
+      },
+      {
+        nome:"Quartas de Final — Lado esquerdo",
+        jogos:[
+          "São Paulo 2 x 0 Athlético-PR",
+          "Corinthians 1 x 4 Palmeiras"
+        ]
+      },
+      {
+        nome:"Semifinal — Lado esquerdo",
+        jogos:["São Paulo 2 x 3 Palmeiras"]
+      },
+      {
+        nome:"Oitavas de Final — Lado direito",
+        jogos:[
+          "Atlético-MG 2 x 2 Flamengo (pênaltis: 3 x 4)",
+          "Atlético-GO 1 x 1 Internacional (pênaltis: 3 x 1)",
+          "América-MG 0 x 1 Cienciano",
+          "Ceará 3 x 3 Fluminense (pênaltis: 3 x 4)"
+        ]
+      },
+      {
+        nome:"Quartas de Final — Lado direito",
+        jogos:[
+          "Flamengo 0 x 3 Atlético-GO",
+          "Cienciano 2 x 4 Fluminense"
+        ]
+      },
+      {
+        nome:"Semifinal — Lado direito",
+        jogos:["Atlético-GO 1 x 4 Fluminense"]
+      },
+      {
+        nome:"Final",
+        jogos:["Palmeiras 3 x 0 Fluminense"]
+      }
+    ]
+  },
+  {
+    nome:"Super Copa",
+    tipo:"final",
+    campeao:"Palmeiras",
+    jogos:["Fluminense 2 x 4 Palmeiras"]
+  },
+  {
+    nome:"Libertadores",
+    tipo:"grupos-e-mata-mata",
+    campeao:"Flamengo",
+    grupos:[
+      {nome:"Grupo A",times:["Fluminense — 13 pontos","Nacional — 7 pontos","Independiente DV — 6 pontos","Olimpia — 6 pontos"]},
+      {nome:"Grupo B",times:["Flamengo — 13 pontos","Peñarol — 11 pontos","Deportivo Cali — 7 pontos","Sporting Cristal — 3 pontos"]},
+      {nome:"Grupo C",times:["Palmeiras — 14 pontos","Estudiantes — 10 pontos","Cerro Porteño — 5 pontos","The Strongest — 4 pontos"]},
+      {nome:"Grupo D",times:["Corinthians — 16 pontos","Vélez Sarsfield — 6 pontos","Always Ready — 6 pontos","Universidad Católica — 5 pontos"]},
+      {nome:"Grupo E",times:["São Paulo — 13 pontos","Libertad — 11 pontos","Deportivo Táchira — 6 pontos","Colón — 4 pontos"]},
+      {nome:"Grupo F",times:["Talleres — 12 pontos","Independiente Petrolero — 8 pontos","Ceará — 8 pontos","Emelec — 4 pontos"]},
+      {nome:"Grupo G",times:["Athlético-PR — 13 pontos","River Plate — 12 pontos","Colo-Colo — 10 pontos","Tolima — 0 pontos"]},
+      {nome:"Grupo H",times:["Alianza Lima — 13 pontos","Boca Juniors — 9 pontos","América-MG — 8 pontos","Caracas — 3 pontos"]}
+    ],
+    fases:[
+      {
+        nome:"Oitavas de Final",
+        jogos:[
+          "Libertad 0 x 0 Athlético-PR",
+          "Athlético-PR 3 x 2 Libertad",
+          "Independiente Petrolero 0 x 2 Corinthians",
+          "Corinthians 3 x 2 Independiente Petrolero",
+          "Vélez Sarsfield 2 x 1 Flamengo",
+          "Flamengo 3 x 0 Vélez Sarsfield",
+          "Peñarol 0 x 2 Fluminense",
+          "Fluminense 2 x 1 Peñarol",
+          "Boca Juniors 2 x 1 Palmeiras",
+          "Palmeiras 1 x 1 Boca Juniors",
+          "Nacional 2 x 0 São Paulo",
+          "São Paulo 0 x 3 Nacional"
+        ]
+      },
+      {
+        nome:"Quartas de Final",
+        jogos:[
+          "Athlético-PR 0 x 0 Corinthians",
+          "Corinthians 2 x 2 Athlético-PR (pênaltis: 5 x 4)",
+          "Flamengo 1 x 0 Fluminense",
+          "Fluminense 1 x 2 Flamengo"
+        ]
+      },
+      {
+        nome:"Semifinal",
+        jogos:[
+          "Boca Juniors 2 x 0 Corinthians",
+          "Corinthians 1 x 1 Boca Juniors",
+          "Flamengo 2 x 2 River Plate",
+          "River Plate 2 x 3 Flamengo"
+        ]
+      },
+      {
+        nome:"Final",
+        jogos:["Flamengo 0 x 0 Boca Juniors (pênaltis: 4 x 2)"]
+      }
+    ]
+  },
+  {
+    nome:"Sul-Americana",
+    tipo:"grupos-e-mata-mata",
+    campeao:"RB Bragantino",
+    observacao:"Na fase de grupos, os dois primeiros colocados de cada grupo avançaram.",
+    grupos:[
+      {nome:"Grupo A",times:["9 de Octubre — 12 pontos","Santos — 11 pontos","América de Cali — 8 pontos","Antofagasta — 3 pontos"]},
+      {nome:"Grupo B",times:["Unión Católica — 10 pontos","Wanderers — 9 pontos","Fortaleza — 8 pontos","Wilstermann — 7 pontos"]},
+      {nome:"Grupo C",times:["RB Bragantino — 15 pontos","Deportivo La Guaira — 13 pontos","Sol del Merida — 4 pontos","Cerro Largo — 3 pontos"]},
+      {nome:"Grupo D",times:["Metropolitano — 10 pontos","Internacional — 10 pontos","Royal Pari — 9 pontos","Mushuc Runa — 4 pontos"]},
+      {nome:"Grupo E",times:["Atlético-GO — 11 pontos","Caballero — 9 pontos","La Equidad — 8 pontos","Estudiantes de Mérida — 5 pontos"]},
+      {nome:"Grupo F",times:["Atlético-MG — 15 pontos","Petrolero — 7 pontos","Sport Boys — 7 pontos","Guairena — 6 pontos"]},
+      {nome:"Grupo G",times:["Independiente Medellín — 12 pontos","Cienciano — 11 pontos","Ñublense — 5 pontos","River Plate — 2 pontos (outro clube)"]},
+      {nome:"Grupo H",times:["Cuiabá — 14 pontos","Aldosivi — 8 pontos","Everton de Viña — 7 pontos","Ayacucho — 3 pontos"]}
+    ],
+    fases:[
+      {
+        nome:"Oitavas de Final",
+        jogos:[
+          "Santos 2 x 0 In
