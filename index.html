@@ -837,7 +837,95 @@ function criarBotaoVoltarHistorico(funcao, texto) {
   botao.onclick = funcao;
   return botao;
 }
+function criarJogoChaveamento2023(time1, placar1, time2, placar2, vencedor, penaltis = "") {
+  function equipe(nome, placar) {
+    const sigla = nome.replace(/[^A-Za-zÀ-ÿ]/g, "").substring(0, 3).toUpperCase();
 
+    return `
+      <div class="chave-equipe ${vencedor === nome ? "classificado" : ""}">
+        <span class="chave-escudo">${sigla}</span>
+        <span class="chave-nome">${nome}</span>
+        <span class="chave-placar">${placar}</span>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="chave-jogo">
+      ${equipe(time1, placar1)}
+      ${equipe(time2, placar2)}
+      ${penaltis ? `<div class="chave-penaltis">${penaltis}</div>` : ""}
+    </div>
+  `;
+}
+
+function criarChaveamentoCopaBrasil2023() {
+  function coluna(titulo, jogos) {
+    return `
+      <div class="chave-coluna">
+        <h4>${titulo}</h4>
+        ${jogos.join("")}
+      </div>
+    `;
+  }
+
+  const oitavasEsquerda = [
+    criarJogoChaveamento2023("São Paulo", 4, "Fortaleza", 3, "São Paulo"),
+    criarJogoChaveamento2023("RB Bragantino", 1, "Athlético-PR", 1, "Athlético-PR", "Pênaltis: 2 x 4"),
+    criarJogoChaveamento2023("Corinthians", 4, "Cuiabá", 0, "Corinthians"),
+    criarJogoChaveamento2023("Palmeiras", 3, "Santos", 2, "Palmeiras")
+  ];
+
+  const quartasEsquerda = [
+    criarJogoChaveamento2023("São Paulo", 2, "Athlético-PR", 0, "São Paulo"),
+    criarJogoChaveamento2023("Corinthians", 1, "Palmeiras", 4, "Palmeiras")
+  ];
+
+  const semisEsquerda = [
+    criarJogoChaveamento2023("São Paulo", 2, "Palmeiras", 3, "Palmeiras")
+  ];
+
+  const final = `
+    <div class="chave-coluna chave-final">
+      <h4>FINAL</h4>
+      ${criarJogoChaveamento2023("Palmeiras", 3, "Fluminense", 0, "Palmeiras")}
+      <div class="chave-campeao">🏆 CAMPEÃO: PALMEIRAS</div>
+    </div>
+  `;
+
+  const semisDireita = [
+    criarJogoChaveamento2023("Atlético-GO", 1, "Fluminense", 4, "Fluminense")
+  ];
+
+  const quartasDireita = [
+    criarJogoChaveamento2023("Flamengo", 0, "Atlético-GO", 3, "Atlético-GO"),
+    criarJogoChaveamento2023("Cienciano", 2, "Fluminense", 4, "Fluminense")
+  ];
+
+  const oitavasDireita = [
+    criarJogoChaveamento2023("Atlético-MG", 2, "Flamengo", 2, "Flamengo", "Pênaltis: 3 x 4"),
+    criarJogoChaveamento2023("Atlético-GO", 1, "Internacional", 1, "Atlético-GO", "Pênaltis: 3 x 1"),
+    criarJogoChaveamento2023("América-MG", 0, "Cienciano", 1, "Cienciano"),
+    criarJogoChaveamento2023("Ceará", 3, "Fluminense", 3, "Fluminense", "Pênaltis: 3 x 4")
+  ];
+
+  return `
+    <h3 class="chaveamento-titulo">COPA DO BRASIL 2023</h3>
+    <p class="chaveamento-subtitulo">Chaveamento completo • Campeão: Palmeiras</p>
+
+    <div class="chaveamento-container">
+      <div class="chaveamento bracket-grid">
+        ${coluna("OITAVAS", oitavasEsquerda)}
+        ${coluna("QUARTAS", quartasEsquerda)}
+        ${coluna("SEMIFINAL", semisEsquerda)}
+        ${final}
+        ${coluna("SEMIFINAL", semisDireita)}
+        ${coluna("QUARTAS", quartasDireita)}
+        ${coluna("OITAVAS", oitavasDireita)}
+      </div>
+    </div>
+  `;
+}
 function mostrarHistoricoInicio() {
   limparHistorico();
 
