@@ -1070,7 +1070,13 @@ function mostrarTemporada2023(nomeCompeticao) {
     });
   }
 
- if (competencia.fases) {
+if (nomeCompeticao === "Copa do Brasil") {
+  areaHistorico.insertAdjacentHTML(
+    "beforeend",
+    criarChaveamentoCopaBrasil2023()
+  );
+
+} else if (competencia.fases) {
   competencia.fases.forEach(fase => {
     areaHistorico.appendChild(
       criarBlocoHistorico(fase.nome, fase.jogos)
@@ -1078,19 +1084,10 @@ function mostrarTemporada2023(nomeCompeticao) {
   });
 }
 
-  if (competencia.jogos) {
-    areaHistorico.appendChild(
-      criarBlocoHistorico("PARTIDAS",competencia.jogos)
-    );
-  }
+if (competencia.jogos && nomeCompeticao !== "Copa do Brasil") {
+  areaHistorico.appendChild(
+    criarBlocoHistorico("PARTIDAS", competencia.jogos)
+  );
 }
-
-// INICIAR HISTÓRICO
-mostrarHistoricoInicio();
-  
-</script>
-
-</body>
-</html>
 
           
