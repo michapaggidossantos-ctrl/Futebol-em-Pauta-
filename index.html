@@ -7,6 +7,127 @@
 <meta name="description" content="Futebol em Pauta - Notícias, resultados, tabelas e competições.">
 <title>Futebol em Pauta | Portal Esportivo</title>
 
+
+/* CHAVEAMENTO VISUAL — COPA DO BRASIL */
+.chaveamento-titulo {
+  color: #e7b52c;
+  text-align: center;
+  margin: 25px 0 8px;
+  font-size: 23px;
+}
+
+.chaveamento-subtitulo {
+  color: #c8d0dc;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.chaveamento-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 15px 5px;
+}
+
+.chaveamento.bracket-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(155px, 1fr)) minmax(180px, 1.2fr) repeat(3, minmax(155px, 1fr));
+  grid-template-rows: minmax(620px, auto);
+  gap: 12px;
+  min-width: 1250px;
+  background: #101820;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.chave-coluna {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+.chave-coluna h4 {
+  color: #e7b52c;
+  text-align: center;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.chave-jogo {
+  background: #1c2933;
+  border: 1px solid #354653;
+  border-radius: 8px;
+  padding: 9px;
+  color: white;
+  min-width: 0;
+}
+
+.chave-equipe {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 2px;
+  font-size: 12px;
+}
+
+.chave-equipe.classificado {
+  color: #f5c400;
+  font-weight: bold;
+}
+
+.chave-escudo {
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #354653;
+  border-radius: 50%;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.chave-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.chave-placar {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.chave-penaltis {
+  color: #aebbc5;
+  font-size: 10px;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.chave-final {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.chave-final .chave-jogo {
+  border: 2px solid #e7b52c;
+  padding: 15px 8px;
+}
+
+.chave-campeao {
+  color: #f5c400;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+  
 <style>
   
 /* CHAVEAMENTO DA COPA DO BRASIL */
