@@ -737,7 +737,6 @@ function criarBotaoVoltarHistorico(funcao, texto) {
   return botao;
 }
 
-  function criarChaveamentoCopaDoBrasil2023() {
 function mostrarHistoricoInicio() {
   limparHistorico();
 
@@ -882,13 +881,10 @@ function mostrarTemporada2023(nomeCompeticao) {
     });
   }
 
-  if (nomeCompeticao === "Copa do Brasil") {
-  areaHistorico.innerHTML += criarChaveamentoCopaBrasil2023();
-
-} else if (competencia.fases) {
+ if (competencia.fases) {
   competencia.fases.forEach(fase => {
     areaHistorico.appendChild(
-      criarBlocoHistorico(fase.nome,fase.jogos)
+      criarBlocoHistorico(fase.nome, fase.jogos)
     );
   });
 }
