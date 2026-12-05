@@ -235,8 +235,8 @@ footer strong{color:white}
     <div class="cards">
       <article class="card">
         <span class="tag">Série A</span>
-        <h3>Bragantino conquista o título!</h3>
-        <p>Confira a campanha e a classificação final da principal divisão.</p>
+        <h3>RB Bragantino é campeão de 2038!</h3>
+        <p>Pela primeira vez em sua hitória, RB Bragantino é campeão brasileiro! Veja como ficou a tabela final.</p>
       </article>
       <article class="card">
         <span class="tag">Série B</span>
@@ -265,8 +265,8 @@ footer strong{color:white}
 
 <section id="serie-a" class="pagina-competicao" hidden>
   <button class="voltar" onclick="abrirPagina('inicio')">← Voltar ao início</button>
-  <h2>CAMPEONATO BRASILEIRO — SÉRIE A</h2>
-  <p>Classificação final da temporada 2038</p>
+  <h2>CAMPEONATO BRASILEIRO SÉRIE A</h2>
+  <p>Classificação final da temporada de 2038</p>
   <div class="legenda">
     <span>🟢 Libertadores</span><span>🔵 Sul-Americana</span><span>🔴 Rebaixamento</span>
   </div>
@@ -276,8 +276,8 @@ footer strong{color:white}
 
 <section id="serie-b" class="pagina-competicao" hidden>
   <button class="voltar" onclick="abrirPagina('inicio')">← Voltar ao início</button>
-  <h2>CAMPEONATO BRASILEIRO — SÉRIE B</h2>
-  <p>Classificação final da temporada 2038</p>
+  <h2>CAMPEONATO BRASILEIRO SÉRIE B</h2>
+  <p>Classificação final da temporada de 2038</p>
   <div class="legenda">
     <span>🟢 Acesso direto</span><span>🟡 Playoffs</span><span>🔴 Rebaixamento</span>
   </div>
@@ -290,8 +290,8 @@ footer strong{color:white}
 
 <section id="serie-c" class="pagina-competicao" hidden>
   <button class="voltar" onclick="abrirPagina('inicio')">← Voltar ao início</button>
-  <h2>CAMPEONATO BRASILEIRO — SÉRIE C</h2>
-  <p>Classificação final da temporada 2038</p>
+  <h2>CAMPEONATO BRASILEIRO SÉRIE C</h2>
+  <p>Classificação final da temporada de 2038</p>
   <div class="legenda"><span>🟢 Acesso</span><span>🔴 Rebaixamento</span></div>
   <div id="tabela-serie-c"></div>
   <div id="perfil-clube-c" class="perfil" hidden></div>
@@ -299,8 +299,8 @@ footer strong{color:white}
 
 <section id="serie-d" class="pagina-competicao" hidden>
   <button class="voltar" onclick="abrirPagina('inicio')">← Voltar ao início</button>
-  <h2>CAMPEONATO BRASILEIRO — SÉRIE D</h2>
-  <p>Composição dos grupos da temporada 2038</p>
+  <h2>CAMPEONATO BRASILEIRO SÉRIE D</h2>
+  <p>Composição dos grupos para a próxima temporada.</p>
   <p>32 clubes divididos em quatro grupos de oito. Os líderes dos grupos conquistam o acesso.</p>
   <div id="grupos-serie-d"></div>
 </section>
@@ -527,49 +527,39 @@ const historico2023 = [
     tipo:"grupos-e-mata-mata",
     campeao:"Flamengo",
     grupos:[
-      {nome:"Grupo A",times:["Fluminense — 13 pontos","Nacional — 7 pontos","Independiente DV — 6 pontos","Olimpia — 6 pontos"]},
-      {nome:"Grupo B",times:["Flamengo — 13 pontos","Peñarol — 11 pontos","Deportivo Cali — 7 pontos","Sporting Cristal — 3 pontos"]},
-      {nome:"Grupo C",times:["Palmeiras — 14 pontos","Estudiantes — 10 pontos","Cerro Porteño — 5 pontos","The Strongest — 4 pontos"]},
-      {nome:"Grupo D",times:["Corinthians — 16 pontos","Vélez Sarsfield — 6 pontos","Always Ready — 6 pontos","Universidad Católica — 5 pontos"]},
-      {nome:"Grupo E",times:["São Paulo — 13 pontos","Libertad — 11 pontos","Deportivo Táchira — 6 pontos","Colón — 4 pontos"]},
-      {nome:"Grupo F",times:["Talleres — 12 pontos","Independiente Petrolero — 8 pontos","Ceará — 8 pontos","Emelec — 4 pontos"]},
-      {nome:"Grupo G",times:["Athlético-PR — 13 pontos","River Plate — 12 pontos","Colo-Colo — 10 pontos","Tolima — 0 pontos"]},
-      {nome:"Grupo H",times:["Alianza Lima — 13 pontos","Boca Juniors — 9 pontos","América-MG — 8 pontos","Caracas — 3 pontos"]}
+      {nome:"Grupo A",times:["Fluminense 13","Nacional 7","Independiente DV 6","Olimpia 6"]},
+      {nome:"Grupo B",times:["Flamengo 13","Peñarol 11","Deportivo Cali 7","Sporting Cristal 3"]},
+      {nome:"Grupo C",times:["Palmeiras 14","Estudiantes 10","Cerro Porteño 5","The Strongest 4"]},
+      {nome:"Grupo D",times:["Corinthians 16","Vélez Sarsfield 6","Always Ready 6","Universidad Católica 5"]},
+      {nome:"Grupo E",times:["São Paulo 13","Libertad 11","Deportivo Táchira 6","Colón 4"]},
+      {nome:"Grupo F",times:["Talleres 12","Independiente Petrolero 8","Ceará 8","Emelec 4"]},
+      {nome:"Grupo G",times:["Athlético-PR 13","River Plate 12","Colo-Colo 10","Tolima 0"]},
+      {nome:"Grupo H",times:["Alianza Lima 13","Boca Juniors 9","América-MG 8","Caracas 3"]}
     ],
     fases:[
       {
         nome:"Oitavas de Final",
         jogos:[
-          "Libertad 0 x 0 Athlético-PR",
           "Athlético-PR 3 x 2 Libertad",
-          "Independiente Petrolero 0 x 2 Corinthians",
-          "Corinthians 3 x 2 Independiente Petrolero",
-          "Vélez Sarsfield 2 x 1 Flamengo",
-          "Flamengo 3 x 0 Vélez Sarsfield",
-          "Peñarol 0 x 2 Fluminense",
-          "Fluminense 2 x 1 Peñarol",
-          "Boca Juniors 2 x 1 Palmeiras",
-          "Palmeiras 1 x 1 Boca Juniors",
-          "Nacional 2 x 0 São Paulo",
-          "São Paulo 0 x 3 Nacional"
+          "Corinthians 5 x 2 Independiente Petrolero",
+          "Flamengo 4 x 2 Vélez Sarsfield",
+          "Fluminense 4 x 1 Peñarol",
+          "Palmeiras 2 x 3 Boca Juniors",
+          "São Paulo 0 x 5 Nacional"
         ]
       },
       {
         nome:"Quartas de Final",
         jogos:[
-          "Athlético-PR 0 x 0 Corinthians",
           "Corinthians 2 x 2 Athlético-PR (pênaltis: 5 x 4)",
-          "Flamengo 1 x 0 Fluminense",
-          "Fluminense 1 x 2 Flamengo"
+          "Fluminense 1 x 3 Flamengo"
         ]
       },
       {
         nome:"Semifinal",
         jogos:[
-          "Boca Juniors 2 x 0 Corinthians",
-          "Corinthians 1 x 1 Boca Juniors",
-          "Flamengo 2 x 2 River Plate",
-          "River Plate 2 x 3 Flamengo"
+          "Corinthians 1 x 3 Boca Juniors",
+          "River Plate 4 x 5 Flamengo"
         ]
       },
       {
@@ -584,51 +574,40 @@ const historico2023 = [
     campeao:"RB Bragantino",
     observacao:"Na fase de grupos, os dois primeiros colocados de cada grupo avançaram.",
     grupos:[
-      {nome:"Grupo A",times:["9 de Octubre — 12 pontos","Santos — 11 pontos","América de Cali — 8 pontos","Antofagasta — 3 pontos"]},
-      {nome:"Grupo B",times:["Unión Católica — 10 pontos","Wanderers — 9 pontos","Fortaleza — 8 pontos","Wilstermann — 7 pontos"]},
-      {nome:"Grupo C",times:["RB Bragantino — 15 pontos","Deportivo La Guaira — 13 pontos","Sol del Merida — 4 pontos","Cerro Largo — 3 pontos"]},
-      {nome:"Grupo D",times:["Metropolitano — 10 pontos","Internacional — 10 pontos","Royal Pari — 9 pontos","Mushuc Runa — 4 pontos"]},
-      {nome:"Grupo E",times:["Atlético-GO — 11 pontos","Caballero — 9 pontos","La Equidad — 8 pontos","Estudiantes de Mérida — 5 pontos"]},
-      {nome:"Grupo F",times:["Atlético-MG — 15 pontos","Petrolero — 7 pontos","Sport Boys — 7 pontos","Guairena — 6 pontos"]},
-      {nome:"Grupo G",times:["Independiente Medellín — 12 pontos","Cienciano — 11 pontos","Ñublense — 5 pontos","River Plate — 2 pontos (outro clube)"]},
-      {nome:"Grupo H",times:["Cuiabá — 14 pontos","Aldosivi — 8 pontos","Everton de Viña — 7 pontos","Ayacucho — 3 pontos"]}
+      {nome:"Grupo A",times:["9 de Octubre 12 ","Santos 11","América de Cali 8","Antofagasta 3"]},
+      {nome:"Grupo B",times:["Unión Católica 10","Wanderers 9","Fortaleza 8","Wilstermann 7"]},
+      {nome:"Grupo C",times:["RB Bragantino 15","Deportivo La Guaira 13","Sol del Merida 4","Cerro Largo 3"]},
+      {nome:"Grupo D",times:["Metropolitano 10","Internacional 10","Royal Pari 9","Mushuc Runa 4"]},
+      {nome:"Grupo E",times:["Atlético-GO 11","Caballero 9","La Equidad 8","Estudiantes de Mérida 5"]},
+      {nome:"Grupo F",times:["Atlético-MG 15","Petrolero 7","Sport Boys 7","Guairena 6"]},
+      {nome:"Grupo G",times:["Independiente Medellín 12","Cienciano 11","Ñublense 5","River Plate 2"]},
+      {nome:"Grupo H",times:["Cuiabá 14","Aldosivi 8","Everton de Viña 7","Ayacucho 3"]}
     ],
     fases:[
       {
         nome:"Oitavas de Final",
         jogos:[
-          "Santos 2 x 0 Independiente Medellín",
-          "Independiente Medellín 1 x 2 Santos",
-          "Deportivo La Guaira 0 x 2 Atlético-MG",
-          "Atlético-MG 3 x 3 Deportivo La Guaira",
-          "Internacional 2 x 1 RB Bragantino",
-          "RB Bragantino 4 x 1 Internacional",
-          "Cienciano 1 x 4 Cuiabá",
-          "Cuiabá 2 x 1 Cienciano",
-          "Wanderers 1 x 1 Atlético-GO",
-          "Atlético-GO 1 x 0 Wanderers"
+          "Independiente Medellín 1 x 4 Santos",
+          "Atlético-MG 5 x 3 Deportivo La Guaira",
+          "RB Bragantino 5 x 3 Internacional",
+          "Cuiabá 6 x 2 Cienciano",
+          "Atlético-GO 2 x 1 Wanderers"
         ]
       },
       {
         nome:"Quartas de Final",
         jogos:[
-          "Cuiabá 2 x 2 Caballero",
-          "Caballero 0 x 1 Cuiabá",
-          "Atlético-GO 0 x 3 Atlético-MG",
-          "Atlético-MG 1 x 0 Atlético-GO",
-          "9 de Octubre 1 x 2 Santos",
-          "Santos 3 x 3 9 de Octubre (pênaltis: 5 x 4)",
-          "RB Bragantino 2 x 0 Petrolero",
-          "Petrolero 0 x 3 RB Bragantino"
+          "Caballero 2 x 3 Cuiabá",
+          "Atlético-MG 4 x 0 Atlético-GO",
+          "Santos 5 x 4 9 de Octubre",
+          "Petrolero 0 x 5 RB Bragantino"
         ]
       },
       {
         nome:"Semifinal",
         jogos:[
-          "RB Bragantino 1 x 1 Cuiabá",
-          "Cuiabá 0 x 4 RB Bragantino",
-          "Atlético-MG 2 x 2 Santos",
-          "Santos 1 x 1 Atlético-MG (pênaltis: 3 x 4)"
+          "Cuiabá 1 x 5 RB Bragantino",
+          "Santos 3 x 3 Atlético-MG (pênaltis: 3 x 4)"
         ]
       },
       {
@@ -651,16 +630,16 @@ const historico2023 = [
     tipo:"grupos",
     campeao:"Flamengo",
     grupos:[
-      {nome:"Grupo A",times:["Ceará — 7 pontos","Atlético-GO — 3 pontos","Internacional — 2 pontos","Santos — 2 pontos"]},
-      {nome:"Grupo B",times:["Cuiabá — 5 pontos","Corinthians — 5 pontos","Athlético-PR — 4 pontos","América-MG — 1 ponto"]},
-      {nome:"Grupo C",times:["RB Bragantino — 6 pontos","Fluminense — 5 pontos","Atlético-MG — 4 pontos","Cienciano — 1 ponto"]},
-      {nome:"Grupo D",times:["Flamengo — 7 pontos","Palmeiras — 4 pontos","São Paulo — 3 pontos","Fortaleza — 2 pontos"]}
+      {nome:"Grupo A",times:["Ceará 7","Atlético-GO 3","Internacional 2","Santos 2"]},
+      {nome:"Grupo B",times:["Cuiabá 5","Corinthians 5","Athlético-PR 4","América-MG 1"]},
+      {nome:"Grupo C",times:["RB Bragantino 6","Fluminense 5","Atlético-MG 4","Cienciano 1"]},
+      {nome:"Grupo D",times:["Flamengo 7","Palmeiras 4","São Paulo 3","Fortaleza 2"]}
     ]
   },
   {
     nome:"Copa Brazuca",
     tipo:"mata-mata",
-    campeao:"Santos",
+    campeao:"Internacional",
     fases:[
       {nome:"Quartas de Final",jogos:[
         "Internacional 1 x 0 América-MG",
