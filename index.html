@@ -481,4 +481,311 @@ const historico2023 = [
       {
         nome:"Oitavas de Final",
         jogos:[
-          "Santos 2 x 0 In
+          "Santos 2 x 0 Independiente Medellín",
+          "Independiente Medellín 1 x 2 Santos",
+          "Deportivo La Guaira 0 x 2 Atlético-MG",
+          "Atlético-MG 3 x 3 Deportivo La Guaira",
+          "Internacional 2 x 1 RB Bragantino",
+          "RB Bragantino 4 x 1 Internacional",
+          "Cienciano 1 x 4 Cuiabá",
+          "Cuiabá 2 x 1 Cienciano",
+          "Wanderers 1 x 1 Atlético-GO",
+          "Atlético-GO 1 x 0 Wanderers"
+        ]
+      },
+      {
+        nome:"Quartas de Final",
+        jogos:[
+          "Cuiabá 2 x 2 Caballero",
+          "Caballero 0 x 1 Cuiabá",
+          "Atlético-GO 0 x 3 Atlético-MG",
+          "Atlético-MG 1 x 0 Atlético-GO",
+          "9 de Octubre 1 x 2 Santos",
+          "Santos 3 x 3 9 de Octubre (pênaltis: 5 x 4)",
+          "RB Bragantino 2 x 0 Petrolero",
+          "Petrolero 0 x 3 RB Bragantino"
+        ]
+      },
+      {
+        nome:"Semifinal",
+        jogos:[
+          "RB Bragantino 1 x 1 Cuiabá",
+          "Cuiabá 0 x 4 RB Bragantino",
+          "Atlético-MG 2 x 2 Santos",
+          "Santos 1 x 1 Atlético-MG (pênaltis: 3 x 4)"
+        ]
+      },
+      {
+        nome:"Final",
+        jogos:["Atlético-MG 1 x 3 RB Bragantino"]
+      }
+    ]
+  },
+  {
+    nome:"Recopa",
+    tipo:"final",
+    campeao:"RB Bragantino",
+    jogos:[
+      "Flamengo 1 x 2 RB Bragantino",
+      "RB Bragantino 2 x 0 Flamengo"
+    ]
+  },
+  {
+    nome:"Liga Brazão",
+    tipo:"grupos",
+    campeao:"Flamengo",
+    grupos:[
+      {nome:"Grupo A",times:["Ceará — 7 pontos","Atlético-GO — 3 pontos","Internacional — 2 pontos","Santos — 2 pontos"]},
+      {nome:"Grupo B",times:["Cuiabá — 5 pontos","Corinthians — 5 pontos","Athlético-PR — 4 pontos","América-MG — 1 ponto"]},
+      {nome:"Grupo C",times:["RB Bragantino — 6 pontos","Fluminense — 5 pontos","Atlético-MG — 4 pontos","Cienciano — 1 ponto"]},
+      {nome:"Grupo D",times:["Flamengo — 7 pontos","Palmeiras — 4 pontos","São Paulo — 3 pontos","Fortaleza — 2 pontos"]}
+    ]
+  },
+  {
+    nome:"Copa Brazuca",
+    tipo:"mata-mata",
+    campeao:"Santos",
+    fases:[
+      {nome:"Quartas de Final",jogos:[
+        "Internacional 1 x 0 América-MG",
+        "Atlético-MG 1 x 0 Fortaleza",
+        "Cienciano 2 x 0 Athlético-PR",
+        "São Paulo 0 x 1 Santos"
+      ]},
+      {nome:"Semifinal",jogos:[
+        "Internacional 2 x 1 Atlético-MG",
+        "Cienciano 1 x 2 Santos"
+      ]},
+      {nome:"Final",jogos:["Internacional 1 x 0 Santos"]}
+    ]
+  },
+  {
+    nome:"Copa BR",
+    tipo:"mata-mata",
+    campeao:"Palmeiras",
+    fases:[
+      {nome:"Quartas de Final",jogos:[
+        "Corinthians 0 x 2 Flamengo",
+        "Fluminense 3 x 1 Cuiabá",
+        "Atlético-GO 1 x 2 RB Bragantino",
+        "Palmeiras 4 x 0 Ceará"
+      ]},
+      {nome:"Semifinal",jogos:[
+        "Flamengo 0 x 3 Fluminense",
+        "RB Bragantino 1 x 2 Palmeiras"
+      ]},
+      {nome:"Final",jogos:["Fluminense 0 x 1 Palmeiras"]}
+    ]
+  },
+  {
+    nome:"Super Taça",
+    tipo:"final",
+    campeao:"Palmeiras",
+    jogos:["Internacional 0 x 1 Palmeiras"]
+  },
+  {
+    nome:"UEFA Champions League",
+    tipo:"campeao",
+    campeao:"Bayern de Munique"
+  },
+  {
+    nome:"Mundial de Clubes",
+    tipo:"mata-mata",
+    campeao:"Bayern de Munique",
+    fases:[
+      {nome:"Partidas registradas",jogos:[
+        "Al Ain 1 x 1 Sydney (pênaltis: 5 x 4)",
+        "Sounders 1 x 0 Al Ain",
+        "Bayern de Munique 1 x 0 Sounders",
+        "Changchun 0 x 2 Al Hilal",
+        "Flamengo 3 x 2 Al Hilal"
+      ]},
+      {nome:"Disputa de 3º lugar",jogos:["Sounders 1 x 3 Al Hilal"]},
+      {nome:"Final",jogos:["Bayern de Munique 1 x 0 Flamengo"]}
+    ]
+  }
+];
+
+// FUNÇÕES DE EXIBIÇÃO DO HISTÓRICO
+const areaHistorico = document.getElementById("historico-conteudo");
+
+function limparHistorico() {
+  areaHistorico.innerHTML = "";
+}
+
+function criarBotaoVoltarHistorico(funcao, texto) {
+  const botao = document.createElement("button");
+  botao.className = "voltar";
+  botao.textContent = texto;
+  botao.onclick = funcao;
+  return botao;
+}
+
+function mostrarHistoricoInicio() {
+  limparHistorico();
+
+  const titulo = document.createElement("h3");
+  titulo.className = "historico-subtitulo";
+  titulo.textContent = "ESCOLHA UMA COMPETIÇÃO";
+  areaHistorico.appendChild(titulo);
+
+  const lista = document.createElement("div");
+  lista.className = "historico-opcoes";
+
+  const competicoes = [
+    "Série A","Série B","Série C","Série D",
+    "Copa do Brasil","Super Copa","Libertadores",
+    "Sul-Americana","Recopa","Liga Brazão",
+    "Copa Brazuca","Copa BR","Super Taça",
+    "Champions League","Mundial de Clubes"
+  ];
+
+  competicoes.forEach(nome => {
+    const card = document.createElement("button");
+    card.className = "historico-card";
+    card.innerHTML = `<strong>${nome}</strong><span>Consultar temporadas</span>`;
+    card.onclick = () => mostrarTemporadas(nome);
+    lista.appendChild(card);
+  });
+
+  areaHistorico.appendChild(lista);
+}
+
+function mostrarTemporadas(nomeCompeticao) {
+  limparHistorico();
+
+  areaHistorico.appendChild(
+    criarBotaoVoltarHistorico(mostrarHistoricoInicio,"← Voltar às competições")
+  );
+
+  const titulo = document.createElement("h3");
+  titulo.className = "historico-subtitulo";
+  titulo.textContent = nomeCompeticao.toUpperCase();
+  areaHistorico.appendChild(titulo);
+
+  const texto = document.createElement("p");
+  texto.textContent = "Selecione uma temporada para consultar os registros.";
+  areaHistorico.appendChild(texto);
+
+  const anos = document.createElement("div");
+  anos.className = "ano-lista";
+
+  const ano = document.createElement("button");
+  ano.className = "ano-item";
+  ano.textContent = "2023";
+  ano.onclick = () => mostrarTemporada2023(nomeCompeticao);
+  anos.appendChild(ano);
+
+  areaHistorico.appendChild(anos);
+}
+
+function criarBlocoHistorico(titulo, linhas) {
+  const bloco = document.createElement("div");
+  bloco.className = "historico-bloco";
+
+  const h3 = document.createElement("h3");
+  h3.textContent = titulo;
+  bloco.appendChild(h3);
+
+  linhas.forEach(linha => {
+    const item = document.createElement("div");
+    item.className = "historico-linha";
+    item.textContent = linha;
+    bloco.appendChild(item);
+  });
+
+  return bloco;
+}
+
+function mostrarTemporada2023(nomeCompeticao) {
+  limparHistorico();
+
+  areaHistorico.appendChild(
+    criarBotaoVoltarHistorico(
+      () => mostrarTemporadas(nomeCompeticao),
+      "← Voltar às temporadas"
+    )
+  );
+
+  const titulo = document.createElement("h2");
+  titulo.textContent = nomeCompeticao.toUpperCase() + " — 2023";
+  areaHistorico.appendChild(titulo);
+
+  const competencia = historico2023.find(item => {
+    const equivalencias = {
+      "Série A":"Brasileirão",
+      "Copa do Brasil":"Copa do Brasil",
+      "Super Copa":"Super Copa",
+      "Libertadores":"Libertadores",
+      "Sul-Americana":"Sul-Americana",
+      "Recopa":"Recopa",
+      "Liga Brazão":"Liga Brazão",
+      "Copa Brazuca":"Copa Brazuca",
+      "Copa BR":"Copa BR",
+      "Super Taça":"Super Taça",
+      "Champions League":"UEFA Champions League",
+      "Mundial de Clubes":"Mundial de Clubes"
+    };
+    return item.nome === (equivalencias[nomeCompeticao] || nomeCompeticao);
+  });
+
+  if (!competencia) {
+    const aviso = document.createElement("div");
+    aviso.className = "historico-bloco";
+    aviso.textContent = "Os dados desta competição ainda não foram cadastrados para 2023.";
+    areaHistorico.appendChild(aviso);
+    return;
+  }
+
+  if (competencia.observacao) {
+    const observacao = document.createElement("p");
+    observacao.className = "historico-texto";
+    observacao.textContent = competencia.observacao;
+    areaHistorico.appendChild(observacao);
+  }
+
+  if (competencia.campeao) {
+    const campeao = document.createElement("div");
+    campeao.className = "historico-campeao";
+    campeao.innerHTML = `<strong>🏆 CAMPEÃO: ${competencia.campeao}</strong>`;
+    areaHistorico.appendChild(campeao);
+  }
+
+  if (competencia.dados) {
+    areaHistorico.appendChild(
+      criarBlocoHistorico("CLASSIFICAÇÃO FINAL",competencia.dados)
+    );
+  }
+
+  if (competencia.grupos) {
+    competencia.grupos.forEach(grupo => {
+      areaHistorico.appendChild(
+        criarBlocoHistorico(grupo.nome,grupo.times)
+      );
+    });
+  }
+
+  if (competencia.fases) {
+    competencia.fases.forEach(fase => {
+      areaHistorico.appendChild(
+        criarBlocoHistorico(fase.nome,fase.jogos)
+      );
+    });
+  }
+
+  if (competencia.jogos) {
+    areaHistorico.appendChild(
+      criarBlocoHistorico("PARTIDAS",competencia.jogos)
+    );
+  }
+}
+
+// INICIAR HISTÓRICO
+mostrarHistoricoInicio();
+
+</script>
+
+</body>
+</html>
+
+          
