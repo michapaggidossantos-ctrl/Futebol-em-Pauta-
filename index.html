@@ -1044,7 +1044,7 @@ function mostrarTemporada2023(nomeCompeticao) {
   areaHistorico.appendChild(
     criarBotaoVoltarHistorico(
       () => mostrarTemporadas(nomeCompeticao),
-      "← Voltar às temporadas"
+      "Voltar às temporadas"
     )
   );
 
@@ -1113,10 +1113,8 @@ if (nomeCompeticao === "Copa do Brasil") {
     criarChaveamentoCopaBrasil2023()
   );
 
-  carregarEscudosCopaBrasil2023();
-
 } else if (competencia.fases) {
-  competencia.fases.forEach(fase => {
+    
     areaHistorico.appendChild(
       criarBlocoHistorico(fase.nome, fase.jogos)
     );
