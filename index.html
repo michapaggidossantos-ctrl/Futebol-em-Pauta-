@@ -90,6 +90,31 @@
   font-weight: bold;
 }
 
+    .chave-escudo {
+  overflow: hidden;
+  background: #354653;
+  flex-shrink: 0;
+}
+
+.chave-escudo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 2px;
+}
+
+.escudo-fallback {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+}
+
 .chave-nome {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -835,23 +860,37 @@ function criarBotaoVoltarHistorico(funcao, texto) {
   return botao;
 }
 function criarJogoChaveamento2023(time1, placar1, time2, placar2, vencedor, penaltis = "") {
+
   function equipe(nome, placar) {
-    const sigla = nome.replace(/[^A-Za-zÀ-ÿ]/g, "").substring(0, 3).toUpperCase();
+    const sigla = nome
+      .replace(/[^A-Za-zÀ-ÿ]/g, "")
+      .substring(0, 3)
+      .toUpperCase();
 
     return `
       <div class="chave-equipe ${vencedor === nome ? "classificado" : ""}">
-        <span class="chave-escudo">${sigla}</span>
+
+        <span class="chave-escudo" data-time="${nome}">
+          <span class="escudo-fallback">${sigla}</span>
+        </span>
+
         <span class="chave-nome">${nome}</span>
+
         <span class="chave-placar">${placar}</span>
+
       </div>
     `;
   }
 
   return `
     <div class="chave-jogo">
+
       ${equipe(time1, placar1)}
+
       ${equipe(time2, placar2)}
+
       ${penaltis ? `<div class="chave-penaltis">${penaltis}</div>` : ""}
+
     </div>
   `;
 }
@@ -1068,10 +1107,13 @@ function mostrarTemporada2023(nomeCompeticao) {
   }
 
 if (nomeCompeticao === "Copa do Brasil") {
+
   areaHistorico.insertAdjacentHTML(
     "beforeend",
     criarChaveamentoCopaBrasil2023()
   );
+
+  carregarEscudosCopaBrasil2023();
 
 } else if (competencia.fases) {
   competencia.fases.forEach(fase => {
