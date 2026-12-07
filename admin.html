@@ -1,1 +1,350 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Administrativo | Futebol em Pauta</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f3f6;
+    color: #182338;
+    min-height: 100vh;
+}
+
+header {
+    background: #101b2d;
+    color: white;
+    padding: 22px 7%;
+    border-bottom: 4px solid #e7b52c;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header p {
+    color: #cbd3df;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 480px;
+    margin: 65px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.07);
+}
+
+.card h2 {
+    margin-bottom: 8px;
+    font-size: 23px;
+}
+
+.subtitulo {
+    color: #697386;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin: 17px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5dbe4;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #e7b52c;
+    color: #101b2d;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+button:hover {
+    background: #d5a51e;
+}
+
+#mensagem {
+    margin-top: 17px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#painel {
+    display: none;
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.boas-vindas {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.05);
+}
+
+.boas-vindas h2 {
+    margin-bottom: 10px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.item {
+    background: white;
+    border: 1px solid #e1e5eb;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.item h3 {
+    margin-bottom: 8px;
+    color: #101b2d;
+}
+
+.item p {
+    color: #697386;
+    font-size: 13px;
+}
+
+.sair {
+    width: auto;
+    padding: 11px 20px;
+    margin-top: 20px;
+    background: #101b2d;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    color: #8992a1;
+    padding: 30px;
+    font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>FUTEBOL EM PAUTA</h1>
+    <p>Painel administrativo • A informação dentro de campo</p>
+</header>
+
+<main>
+    <section class="container" id="login">
+        <div class="card">
+            <h2>Acesso administrativo</h2>
+            <p class="subtitulo">
+                Entre com sua conta de administrador.
+            </p>
+
+            <form id="formLogin">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Seu e-mail"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="senha">Senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="Sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="botaoLogin">
+                    Entrar no painel
+                </button>
+            </form>
+
+            <div id="mensagem"></div>
+        </div>
+    </section>
+
+    <section id="painel">
+        <div class="boas-vindas">
+            <h2>Bem-vindo ao painel!</h2>
+            <p>
+                Aqui você poderá administrar o conteúdo do
+                Futebol em Pauta.
+            </p>
+
+            <button class="sair" onclick="sair()">
+                Sair da conta
+            </button>
+        </div>
+
+        <div class="menu">
+            <div class="item">
+                <h3>Notícias</h3>
+                <p>Publicações do portal.</p>
+            </div>
+
+            <div class="item">
+                <h3>Competições</h3>
+                <p>Cadastro de campeonatos.</p>
+            </div>
+
+            <div class="item">
+                <h3>Temporadas</h3>
+                <p>Anos e campeões.</p>
+            </div>
+
+            <div class="item">
+                <h3>Clubes</h3>
+                <p>Equipes e escudos.</p>
+            </div>
+
+            <div class="item">
+                <h3>Jogadores</h3>
+                <p>Cadastro de jogadores.</p>
+            </div>
+
+            <div class="item">
+                <h3>Jogos</h3>
+                <p>Partidas e resultados.</p>
+            </div>
+
+            <div class="item">
+                <h3>Fases e grupos</h3>
+                <p>Organização das competições.</p>
+            </div>
+
+            <div class="item">
+                <h3>Artilharia</h3>
+                <p>Gols e assistências.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2026 Futebol em Pauta
+</footer>
+
+<script>
+const SUPABASE_URL = "https://huufxyjbxykrymawyngy.supabase.co";
+
+// COLOQUE AQUI SUA CHAVE PUBLICÁVEL sb_publishable_...
+const SUPABASE_KEY = "COLE_SUA_CHAVE_PUBLICAVEL_AQUI";
+
+const ADMIN_ID = "330ac313-0c61-4723-92e7-675dfdc709f7";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const login = document.getElementById("login");
+const painel = document.getElementById("painel");
+const mensagem = document.getElementById("mensagem");
+
+async function verificarUsuario() {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+        return;
+    }
+
+    if (data.user.id !== ADMIN_ID) {
+        await supabaseClient.auth.signOut();
+        mensagem.textContent = "Esta conta não tem permissão de administrador.";
+        return;
+    }
+
+    login.style.display = "none";
+    painel.style.display = "block";
+}
+
+document.getElementById("formLogin").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const senha = document.getElementById("senha").value;
+    const botao = document.getElementById("botaoLogin");
+
+    botao.disabled = true;
+    botao.textContent = "Verificando...";
+    mensagem.textContent = "";
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: senha
+    });
+
+    if (error) {
+        mensagem.textContent = "Não foi possível entrar. Confira seu e-mail e senha.";
+        botao.disabled = false;
+        botao.textContent = "Entrar no painel";
+        return;
+    }
+
+    if (data.user.id !== ADMIN_ID) {
+        await supabaseClient.auth.signOut();
+        mensagem.textContent = "Esta conta não tem permissão de administrador.";
+        botao.disabled = false;
+        botao.textContent = "Entrar no painel";
+        return;
+    }
+
+    await verificarUsuario();
+});
+
+async function sair() {
+    await supabaseClient.auth.signOut();
+    painel.style.display = "none";
+    login.style.display = "block";
+    document.getElementById("formLogin").reset();
+    mensagem.textContent = "Você saiu da sua conta.";
+    document.getElementById("botaoLogin").disabled = false;
+    document.getElementById("botaoLogin").textContent = "Entrar no painel";
+}
+
+verificarUsuario();
+</script>
+
+</body>
+</html>
