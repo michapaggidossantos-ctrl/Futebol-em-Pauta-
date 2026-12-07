@@ -258,6 +258,45 @@ footer {
             </div>
         </div>
     </section>
+
+<section id="areaNoticias" style="display:none; max-width:1000px; margin:45px auto; padding:20px;">
+
+    <div class="boas-vindas">
+        <button class="sair" onclick="voltarPainel()">Voltar ao painel</button>
+
+        <h2 style="margin-top:20px;">Gerenciar notícias</h2>
+        <p>Cadastre, edite e publique notícias do Futebol em Pauta.</p>
+
+        <label for="tituloNoticia">Título</label>
+        <input type="text" id="tituloNoticia" placeholder="Digite o título">
+
+        <label for="legendaNoticia">Legenda</label>
+        <input type="text" id="legendaNoticia" placeholder="Digite uma legenda">
+
+        <label for="imagemNoticia">Endereço da imagem</label>
+        <input type="url" id="imagemNoticia" placeholder="https://...">
+
+        <label for="conteudoNoticia">Conteúdo</label>
+        <textarea id="conteudoNoticia" rows="7" style="width:100%; padding:13px; border:1px solid #d5dbe4; border-radius:7px;" placeholder="Escreva a notícia aqui..."></textarea>
+
+        <label for="statusNoticia">Status</label>
+        <select id="statusNoticia" style="width:100%; padding:13px; border:1px solid #d5dbe4; border-radius:7px;">
+            <option value="rascunho">Rascunho</option>
+            <option value="publicada">Publicada</option>
+        </select>
+
+        <button onclick="salvarNoticia()">Salvar notícia</button>
+
+        <p id="mensagemNoticia"></p>
+    </div>
+
+    <div class="boas-vindas" style="margin-top:25px;">
+        <h2>Notícias cadastradas</h2>
+        <div id="listaNoticias"></div>
+    </div>
+
+</section>
+    
 </main>
 
 <footer>
