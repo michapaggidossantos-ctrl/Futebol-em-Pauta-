@@ -389,7 +389,53 @@ function voltarPainel() {
     document.getElementById("areaNoticias").style.display = "none";
     document.getElementById("painel").style.display = "block";
 }
+
+async function salvarNoticia() {
+    const titulo = document.getElementById("tituloNoticia").value.trim();
+    const legenda = document.getElementById("legendaNoticia").value.trim();
+    const imagem = document.getElementById("imagemNoticia").value.trim();
+    const conteudo = document.getElementById("conteudoNoticia").value.trim();
+    const status = document.getElementById("statusNoticia").value;
+
+    const mensagem = document.getElementById("mensagemNoticia");
+
+    if (!titulo || !conteudo) {
+        mensagem.textContent = "Preencha pelo menos o título e o conteúdo.";
+        return;
+    }
+
+    mensagem.textContent = "Salvando notícia...";
+
+    const { data, error } = await supabaseClient
+        .from("notícias")
+        .insert([{
+            titulo: titulo,
+            legenda: legenda,
+            "conteúdo": conteudo,
+            url_da_imagem: imagem,
+            status: status,
+            "data_publicação": status === "publicada"
+                ? new Date().toISOString()
+                : null
+        }]);
+
+    if (error) {
+        console.error("Erro ao salvar notícia:", error);
+        mensagem.textContent = "Erro ao salvar: " + error.message;
+        return;
+    }
+
+    mensagem.textContent = "Notícia salva com sucesso!";
+
+    document.getElementById("tituloNoticia").value = "";
+    document.getElementById("legendaNoticia").value = "";
+    document.getElementById("imagemNoticia").value = "";
+    document.getElementById("conteudoNoticia").value = "";
+    document.getElementById("statusNoticia").value = "rascunho";
+}
+
 verificarUsuario();
+    
 </script>
 
 </body>
