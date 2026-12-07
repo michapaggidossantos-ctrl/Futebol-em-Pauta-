@@ -380,6 +380,15 @@ async function sair() {
     document.getElementById("botaoLogin").textContent = "Entrar no painel";
 }
 
+    function abrirNoticias() {
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("areaNoticias").style.display = "block";
+}
+
+function voltarPainel() {
+    document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("painel").style.display = "block";
+}
 verificarUsuario();
 </script>
 
