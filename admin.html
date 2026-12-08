@@ -539,6 +539,29 @@ function editarNoticia(noticia) {
         block: "center"
     });
 }
+
+
+async function excluirNoticia(id) {
+    const confirmar = confirm("Tem certeza de que deseja excluir esta notícia?");
+
+    if (!confirmar) {
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("noticias")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        alert("Erro ao excluir notícia: " + error.message);
+        return;
+    }
+
+    alert("Notícia excluída com sucesso!");
+    carregarNoticias();
+}
+
     
 verificarUsuario();
     
