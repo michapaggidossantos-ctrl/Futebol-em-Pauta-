@@ -371,9 +371,14 @@ footer strong{color:white}
 const SUPABASE_URL = "https://huufxyjbxykrymawyngy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_W0xchoNyokxwAdDy5BIybA_dTl7a_32";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+let supabaseClient = null;
+
+if (window.supabase && window.supabase.createClient) {
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+}
 );
 
 
