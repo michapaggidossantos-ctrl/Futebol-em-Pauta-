@@ -359,6 +359,14 @@ footer strong{color:white}
 </footer>
 
 <script>
+  // CONEXÃO COM SUPABASE
+const SUPABASE_URL = "https://huufxyjbxykrymawyngy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_W0xchoNyokxwAdDy5BIybA_dTl7a_32";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
   
 // NAVEGAÇÃO
 window.abrirPagina = function(id) {
