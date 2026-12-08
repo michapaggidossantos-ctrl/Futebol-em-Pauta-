@@ -487,10 +487,22 @@ async function carregarNoticias() {
         status.style.fontWeight = "bold";
 
         item.appendChild(titulo);
-        item.appendChild(subtitulo);
-        item.appendChild(status);
+item.appendChild(subtitulo);
+item.appendChild(status);
 
-        lista.appendChild(item);
+const botaoEditar = document.createElement("button");
+botaoEditar.textContent = "Editar";
+botaoEditar.style.width = "auto";
+botaoEditar.style.padding = "10px 20px";
+botaoEditar.style.marginTop = "12px";
+
+botaoEditar.addEventListener("click", () => {
+    editarNoticia(noticia);
+});
+
+item.appendChild(botaoEditar);
+
+lista.appendChild(item);
     });
 }
 
