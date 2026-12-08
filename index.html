@@ -269,6 +269,14 @@ footer strong{color:white}
     Tudo o que acontece no universo Futebol em Pauta em um só lugar.</p>
   </section>
 
+  <section class="noticias-publicadas">
+    <h2 class="section-title">Últimas notícias</h2>
+
+    <div id="noticias-publicadas" class="cards">
+        <p>Carregando notícias...</p>
+    </div>
+  </section>
+
   <section>
     <h2 class="section-title">Destaques</h2>
     <div class="cards">
@@ -367,6 +375,65 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
+
+
+// CARREGAR NOTÍCIAS PUBLICADAS
+async function carregarNoticiasPublicadas() {
+    const container = document.getElementById("noticias-publicadas");
+
+    if (!container) return;
+
+    const { data, error } = await supabaseClient
+        .from("noticias")
+        .select("id, titulo, subtitulo, conteudo, imagem_url, data_publicacao")
+        .eq("status", "publicado")
+        .order("data_publicacao", { ascending: false });
+
+    if (error) {
+        container.textContent = "Não foi possível carregar as notícias.";
+        console.error("Erro ao carregar notícias:", error);
+        return;
+    }
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+        container.textContent = "Nenhuma notícia publicada no momento.";
+        return;
+    }
+
+    data.forEach(noticia => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        if (noticia.imagem_url) {
+            const imagem = document.createElement("img");
+            imagem.src = noticia.imagem_url;
+            imagem.alt = noticia.titulo;
+            imagem.className = "imagem-noticia";
+            card.appendChild(imagem);
+        }
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = noticia.titulo;
+        card.appendChild(titulo);
+
+        const subtitulo = document.createElement("p");
+        subtitulo.textContent = noticia.subtitulo || "";
+        card.appendChild(subtitulo);
+
+        card.style.cursor = "pointer";
+
+        card.addEventListener("click", () => {
+            alert(noticia.conteudo || "Conteúdo não disponível.");
+        });
+
+        container.appendChild(card);
+    });
+}
+
+carregarNoticiasPublicadas();
+
   
 // NAVEGAÇÃO
 window.abrirPagina = function(id) {
