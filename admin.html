@@ -506,6 +506,24 @@ lista.appendChild(item);
     });
 }
 
+function editarNoticia(noticia) {
+    noticiaEditandoId = noticia.id;
+
+    document.getElementById("tituloNoticia").value = noticia.titulo || "";
+    document.getElementById("legendaNoticia").value = noticia.subtitulo || "";
+    document.getElementById("imagemNoticia").value = noticia.imagem_url || "";
+    document.getElementById("conteudoNoticia").value = noticia.conteudo || "";
+    document.getElementById("statusNoticia").value = noticia.status || "rascunho";
+
+    document.getElementById("mensagemNoticia").textContent =
+        "Editando notícia. Faça as alterações e clique em Salvar notícia.";
+
+    document.getElementById("tituloNoticia").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+    
 verificarUsuario();
     
 </script>
