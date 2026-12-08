@@ -216,7 +216,7 @@ footer {
                 Sair da conta
             </button>
         </div>
-
+        <div class="menu">
         <div class="item" onclick="abrirNoticias()" style="cursor:pointer;">
     <h3>Notícias</h3>
     <p>Gerenciar, publicar e editar notícias.</p>
@@ -394,7 +394,6 @@ function voltarPainel() {
     document.getElementById("painel").style.display = "block";
 }
 
-
 async function salvarNoticia() {
     const titulo = document.getElementById("tituloNoticia").value.trim();
     const legenda = document.getElementById("legendaNoticia").value.trim();
@@ -411,24 +410,37 @@ async function salvarNoticia() {
 
     mensagem.textContent = "Salvando notícia...";
 
-    const { error } = await supabaseClient
-        .from("noticias")
-        .insert([{
-            titulo: titulo,
-            subtitulo: legenda,
-            conteudo: conteudo,
-            imagem_url: imagem,
-            status: status,
-            data_publicacao: status === "publicada"
-                ? new Date().toISOString()
-                : null
-        }]);
+    const noticia = {
+        titulo: titulo,
+        subtitulo: legenda,
+        conteudo: conteudo,
+        imagem_url: imagem,
+        status: status,
+        data_publicacao: status === "publicada"
+            ? new Date().toISOString()
+            : null
+    };
 
-    if (error) {
-        console.error("Erro ao salvar notícia:", error);
-        mensagem.textContent = "Erro ao salvar: " + error.message;
+    let resultado;
+
+    if (noticiaEditandoId !== null) {
+        resultado = await supabaseClient
+            .from("noticias")
+            .update(noticia)
+            .eq("id", noticiaEditandoId);
+    } else {
+        resultado = await supabaseClient
+            .from("noticias")
+            .insert([noticia]);
+    }
+
+    if (resultado.error) {
+        console.error(resultado.error);
+        mensagem.textContent = "Erro ao salvar: " + resultado.error.message;
         return;
     }
+
+    noticiaEditandoId = null;
 
     mensagem.textContent = "Notícia salva com sucesso!";
 
@@ -437,52 +449,11 @@ async function salvarNoticia() {
     document.getElementById("imagemNoticia").value = "";
     document.getElementById("conteudoNoticia").value = "";
     document.getElementById("statusNoticia").value = "rascunho";
+
+    carregarNoticias();
 }
 
-async function salvarNoticia() {
-    const titulo = document.getElementById("tituloNoticia").value.trim();
-    const legenda = document.getElementById("legendaNoticia").value.trim();
-    const imagem = document.getElementById("imagemNoticia").value.trim();
-    const conteudo = document.getElementById("conteudoNoticia").value.trim();
-    const status = document.getElementById("statusNoticia").value;
-
-    const mensagem = document.getElementById("mensagemNoticia");
-
-    if (!titulo || !conteudo) {
-        mensagem.textContent = "Preencha pelo menos o título e o conteúdo.";
-        return;
-    }
-
-    mensagem.textContent = "Salvando notícia...";
-
-    const { error } = await supabaseClient
-        .from("noticias")
-        .insert([{
-            titulo: titulo,
-            subtitulo: legenda,
-            conteudo: conteudo,
-            imagem_url: imagem,
-            status: status,
-            data_publicacao: status === "publicada"
-                ? new Date().toISOString()
-                : null
-        }]);
-
-    if (error) {
-        console.error("Erro ao salvar notícia:", error);
-        mensagem.textContent = "Erro ao salvar: " + error.message;
-        return;
-    }
-
-    mensagem.textContent = "Notícia salva com sucesso!";
-
-    document.getElementById("tituloNoticia").value = "";
-    document.getElementById("legendaNoticia").value = "";
-    document.getElementById("imagemNoticia").value = "";
-    document.getElementById("conteudoNoticia").value = "";
-    document.getElementById("statusNoticia").value = "rascunho";
-}
-
+    
 async function carregarNoticias() {
     const lista = document.getElementById("listaNoticias");
 
@@ -550,6 +521,7 @@ lista.appendChild(item);
     });
 }
 
+
 function editarNoticia(noticia) {
     noticiaEditandoId = noticia.id;
 
@@ -558,14 +530,6 @@ function editarNoticia(noticia) {
     document.getElementById("imagemNoticia").value = noticia.imagem_url || "";
     document.getElementById("conteudoNoticia").value = noticia.conteudo || "";
     document.getElementById("statusNoticia").value = noticia.status || "rascunho";
-
-    document.getElementById("mensagemNoticia").textContent =
-        "Editando notícia. Faça as alterações e clique em Salvar notícia.";
-
-    document.getElementById("tituloNoticia").scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
 
     document.getElementById("mensagemNoticia").textContent =
         "Editando notícia. Faça as alterações e clique em Salvar notícia.";
