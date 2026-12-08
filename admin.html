@@ -517,8 +517,23 @@ botaoEditar.addEventListener("click", () => {
 
 item.appendChild(botaoEditar);
 
+const botaoExcluir = document.createElement("button");
+botaoExcluir.textContent = "Excluir";
+botaoExcluir.style.width = "auto";
+botaoExcluir.style.padding = "10px 20px";
+botaoExcluir.style.marginTop = "12px";
+botaoExcluir.style.marginLeft = "10px";
+botaoExcluir.style.background = "#dc3545";
+botaoExcluir.style.color = "#fff";
+
+botaoExcluir.addEventListener("click", () => {
+    excluirNoticia(noticia.id);
+});
+
+item.appendChild(botaoExcluir);
+
 lista.appendChild(item);
-    });
+        
 }
 
 
