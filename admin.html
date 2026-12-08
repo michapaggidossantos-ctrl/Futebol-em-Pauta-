@@ -380,10 +380,13 @@ async function sair() {
     document.getElementById("botaoLogin").textContent = "Entrar no painel";
 }
 
-    function abrirNoticias() {
+   
+function abrirNoticias() {
     document.getElementById("painel").style.display = "none";
     document.getElementById("areaNoticias").style.display = "block";
+    carregarNoticias();
 }
+
 
 function voltarPainel() {
     document.getElementById("areaNoticias").style.display = "none";
@@ -433,6 +436,61 @@ async function salvarNoticia() {
     document.getElementById("imagemNoticia").value = "";
     document.getElementById("conteudoNoticia").value = "";
     document.getElementById("statusNoticia").value = "rascunho";
+}
+
+async function carregarNoticias() {
+    const lista = document.getElementById("listaNoticias");
+
+    lista.innerHTML = "Carregando notícias...";
+
+    const { data, error } = await supabaseClient
+        .from("noticias")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Erro ao carregar notícias:", error);
+        lista.textContent = "Erro ao carregar notícias: " + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        lista.textContent = "Nenhuma notícia cadastrada ainda.";
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    data.forEach((noticia) => {
+        const item = document.createElement("div");
+
+        item.style.cssText = `
+            border: 1px solid #e1e5eb;
+            border-radius: 9px;
+            padding: 18px;
+            margin-top: 15px;
+            background: #fff;
+        `;
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = noticia.titulo;
+        titulo.style.marginBottom = "8px";
+
+        const subtitulo = document.createElement("p");
+        subtitulo.textContent = noticia.subtitulo || "Sem legenda";
+        subtitulo.style.color = "#697386";
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + noticia.status;
+        status.style.marginTop = "10px";
+        status.style.fontWeight = "bold";
+
+        item.appendChild(titulo);
+        item.appendChild(subtitulo);
+        item.appendChild(status);
+
+        lista.appendChild(item);
+    });
 }
 
 verificarUsuario();
