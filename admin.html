@@ -390,6 +390,7 @@ function voltarPainel() {
     document.getElementById("painel").style.display = "block";
 }
 
+
 async function salvarNoticia() {
     const titulo = document.getElementById("tituloNoticia").value.trim();
     const legenda = document.getElementById("legendaNoticia").value.trim();
@@ -406,15 +407,15 @@ async function salvarNoticia() {
 
     mensagem.textContent = "Salvando notícia...";
 
-    const { data, error } = await supabaseClient
-        .from("notícias")
+    const { error } = await supabaseClient
+        .from("noticias")
         .insert([{
             titulo: titulo,
-            legenda: legenda,
-            "conteúdo": conteudo,
-            url_da_imagem: imagem,
+            subtitulo: legenda,
+            conteudo: conteudo,
+            imagem_url: imagem,
             status: status,
-            "data_publicação": status === "publicada"
+            data_publicacao: status === "publicada"
                 ? new Date().toISOString()
                 : null
         }]);
