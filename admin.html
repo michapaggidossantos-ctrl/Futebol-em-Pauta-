@@ -421,11 +421,95 @@ function abrirNoticias() {
 }
 
 
+function abrirCompeticoes() {
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCompeticoes").style.display = "block";
+    carregarCompeticoes();
+}
+
 function voltarPainel() {
     document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCompeticoes").style.display = "none";
     document.getElementById("painel").style.display = "block";
 }
 
+
+async function salvarCompeticao() {
+    const nome = document.getElementById("nomeCompeticao").value.trim();
+    const tipo = document.getElementById("tipoCompeticao").value;
+    const mensagem = document.getElementById("mensagemCompeticao");
+
+    if (!nome) {
+        mensagem.textContent = "Digite o nome da competição.";
+        return;
+    }
+
+    mensagem.textContent = "Salvando competição...";
+
+    const { error } = await supabaseClient
+        .from("competições")
+        .insert([{
+            nome: nome,
+            tipo: tipo
+        }]);
+
+    if (error) {
+        console.error(error);
+        mensagem.textContent = "Erro ao salvar: " + error.message;
+        return;
+    }
+
+    mensagem.textContent = "Competição cadastrada com sucesso!";
+
+    document.getElementById("nomeCompeticao").value = "";
+
+    carregarCompeticoes();
+}
+
+async function carregarCompeticoes() {
+    const lista = document.getElementById("listaCompeticoes");
+
+    lista.textContent = "Carregando competições...";
+
+    const { data, error } = await supabaseClient
+        .from("competições")
+        .select("*")
+        .order("criado_em", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        lista.textContent = "Erro ao carregar: " + error.message;
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        lista.textContent = "Nenhuma competição cadastrada ainda.";
+        return;
+    }
+
+    data.forEach(competicao => {
+        const item = document.createElement("div");
+
+        item.style.padding = "15px";
+        item.style.marginTop = "10px";
+        item.style.background = "#f1f3f6";
+        item.style.borderRadius = "8px";
+
+        const nome = document.createElement("strong");
+        nome.textContent = competicao.nome;
+
+        const tipo = document.createElement("p");
+        tipo.textContent = "Tipo: " + competicao.tipo;
+
+        item.appendChild(nome);
+        item.appendChild(tipo);
+        lista.appendChild(item);
+    });
+}
+    
 async function salvarNoticia() {
     const titulo = document.getElementById("tituloNoticia").value.trim();
     const legenda = document.getElementById("legendaNoticia").value.trim();
