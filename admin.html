@@ -227,10 +227,10 @@ footer {
     <p>Cadastro de campeonatos.</p>
 </div>
 
-            <div class="item">
-                <h3>Temporadas</h3>
-                <p>Anos e campeões.</p>
-            </div>
+           <div class="item" onclick="abrirTemporadas()" style="cursor:pointer;">
+    <h3>Temporadas</h3>
+    <p>Anos e campeões.</p>
+</div>
 
             <div class="item">
                 <h3>Clubes</h3>
@@ -321,14 +321,15 @@ footer {
         <p id="mensagemCompeticao"></p>
     </div>
 
-        <div class="boas-vindas" style="margin-top:25px;">
-        <h2>Competições cadastradas</h2>
-        <div id="listaCompeticoes"></div>
-    </div>
+</section>
 
-    <div class="boas-vindas" style="margin-top:25px;">
-        <h2>Gerenciar temporadas</h2>
-        <p>Cadastre as edições de cada competição.</p>
+    <section id="areaTemporadas" style="display:none; max-width:1000px; margin:45px auto; padding:20px;">
+
+    <div class="boas-vindas">
+        <button class="sair" onclick="voltarPainel()">Voltar ao painel</button>
+
+        <h2 style="margin-top:20px;">Gerenciar temporadas</h2>
+        <p>Cadastre, edite e organize os anos e campeões das competições.</p>
 
         <label for="competicaoTemporada">Competição</label>
         <select id="competicaoTemporada"
@@ -353,7 +354,6 @@ footer {
     </div>
 
 </section>
-
     
 </main>
 
@@ -455,9 +455,20 @@ function abrirCompeticoes() {
     carregarTemporadas();
 }
 
+function abrirTemporadas() {
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCompeticoes").style.display = "none";
+    document.getElementById("areaTemporadas").style.display = "block";
+
+    carregarCompeticoes();
+    carregarTemporadas();
+}
+    
 function voltarPainel() {
     document.getElementById("areaNoticias").style.display = "none";
     document.getElementById("areaCompeticoes").style.display = "none";
+    document.getElementById("areaTemporadas").style.display = "none";
     document.getElementById("painel").style.display = "block";
 }
 
