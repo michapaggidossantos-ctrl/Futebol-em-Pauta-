@@ -510,41 +510,7 @@ async function salvarCompeticao() {
 
     carregarCompeticoes();
 }
-
-async function salvarTemporada() {
-    const competicaoId = document.getElementById("competicaoTemporada").value;
-    const ano = document.getElementById("anoTemporada").value;
-    const campeao = document.getElementById("campeaoTemporada").value.trim();
-    const mensagem = document.getElementById("mensagemTemporada");
-
-    if (!competicaoId || !ano) {
-        mensagem.textContent = "Selecione uma competição e informe o ano.";
-        return;
-    }
-
-    mensagem.textContent = "Salvando temporada...";
-
-    const { error } = await supabaseClient
-        .from("Temporadas")
-        .insert([{
-            competicao_id: Number(competicaoId),
-            ano: Number(ano),
-            campeao: campeao || null
-        }]);
-
-    if (error) {
-        console.error(error);
-        mensagem.textContent = "Erro ao salvar: " + error.message;
-        return;
-    }
-
-    mensagem.textContent = "Temporada cadastrada com sucesso!";
-
-    document.getElementById("anoTemporada").value = "";
-    document.getElementById("campeaoTemporada").value = "";
-
-    carregarTemporadas();
-}
+let temporadaEditandoId = null;
 
 async function carregarTemporadas() {
     const lista = document.getElementById("listaTemporadas");
@@ -597,10 +563,73 @@ async function carregarTemporadas() {
         const campeao = document.createElement("p");
         campeao.textContent = "Campeão: " + (temporada.campeao || "Não definido");
 
-        item.appendChild(titulo);
-        item.appendChild(campeao);
-        lista.appendChild(item);
+       item.appendChild(titulo);
+item.appendChild(campeao);
+
+const botaoEditar = document.createElement("button");
+botaoEditar.textContent = "Editar";
+botaoEditar.style.marginTop = "10px";
+
+botaoEditar.onclick = function() {
+    editarTemporada(
+        temporada.id,
+        temporada.competicao_id,
+        temporada.ano,
+        temporada.campeao
+    );
+};
+
+item.appendChild(botaoEditar);
+
+const botaoExcluir = document.createElement("button");
+botaoExcluir.textContent = "Excluir";
+botaoExcluir.style.marginTop = "10px";
+botaoExcluir.style.marginLeft = "8px";
+botaoExcluir.style.background = "#c0392b";
+
+botaoExcluir.onclick = function() {
+    excluirTemporada(temporada.id);
+};
+
+item.appendChild(botaoExcluir);
+lista.appendChild(item);
     });
+}
+
+function editarTemporada(id, competicaoId, ano, campeao) {
+    temporadaEditandoId = id;
+
+    document.getElementById("competicaoTemporada").value = competicaoId;
+    document.getElementById("anoTemporada").value = ano;
+    document.getElementById("campeaoTemporada").value = campeao || "";
+
+    document.getElementById("mensagemTemporada").textContent =
+        "Editando temporada de " + ano;
+
+    document.getElementById("anoTemporada").focus();
+}
+
+async function excluirTemporada(id) {
+    const confirmar = confirm(
+        "Tem certeza que deseja excluir esta temporada?"
+    );
+
+    if (!confirmar) return;
+
+    const { error } = await supabaseClient
+        .from("Temporadas")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        console.error(error);
+        alert("Erro ao excluir: " + error.message);
+        return;
+    }
+
+    alert("Temporada excluída com sucesso!");
+
+    carregarTemporadas();
 }
     
 async function carregarCompeticoes() {
