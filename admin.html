@@ -512,6 +512,61 @@ async function salvarCompeticao() {
 }
 let temporadaEditandoId = null;
 
+let temporadaEditandoId = null;
+
+async function salvarTemporada() {
+    const competicaoId = document.getElementById("competicaoTemporada").value;
+    const ano = document.getElementById("anoTemporada").value;
+    const campeao = document.getElementById("campeaoTemporada").value.trim();
+    const mensagem = document.getElementById("mensagemTemporada");
+
+    if (!competicaoId || !ano) {
+        mensagem.textContent = "Selecione uma competição e informe o ano.";
+        return;
+    }
+
+    mensagem.textContent = "Salvando temporada...";
+
+    const dados = {
+        competicao_id: Number(competicaoId),
+        ano: Number(ano),
+        campeao: campeao || null
+    };
+
+    let resultado;
+
+    if (temporadaEditandoId !== null) {
+        resultado = await supabaseClient
+            .from("Temporadas")
+            .update(dados)
+            .eq("id", temporadaEditandoId);
+    } else {
+        resultado = await supabaseClient
+            .from("Temporadas")
+            .insert([dados]);
+    }
+
+    if (resultado.error) {
+        console.error(resultado.error);
+        mensagem.textContent = "Erro ao salvar: " + resultado.error.message;
+        return;
+    }
+
+    mensagem.textContent = temporadaEditandoId !== null
+        ? "Temporada atualizada com sucesso!"
+        : "Temporada cadastrada com sucesso!";
+
+    temporadaEditandoId = null;
+
+    document.getElementById("competicaoTemporada").value = "";
+    document.getElementById("anoTemporada").value = "";
+    document.getElementById("campeaoTemporada").value = "";
+
+    carregarTemporadas();
+}
+
+async function carregarTemporadas() {
+    
 async function carregarTemporadas() {
     const lista = document.getElementById("listaTemporadas");
 
