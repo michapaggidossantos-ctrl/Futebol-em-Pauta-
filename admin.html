@@ -296,6 +296,38 @@ footer {
     </div>
 
 </section>
+
+
+<section id="areaCompeticoes" style="display:none; max-width:1000px; margin:45px auto; padding:20px;">
+
+    <div class="boas-vindas">
+        <button class="sair" onclick="voltarPainel()">Voltar ao painel</button>
+
+        <h2 style="margin-top:20px;">Gerenciar competições</h2>
+        <p>Cadastre e organize as competições do Futebol em Pauta.</p>
+
+        <label for="nomeCompeticao">Nome da competição</label>
+        <input type="text" id="nomeCompeticao" placeholder="Ex: Brasileirão Série A">
+
+        <label for="tipoCompeticao">Tipo</label>
+        <select id="tipoCompeticao" style="width:100%; padding:13px; border:1px solid #d5dbe4; border-radius:7px;">
+            <option value="Liga">Liga</option>
+            <option value="Copa">Copa</option>
+            <option value="Torneio">Torneio</option>
+        </select>
+
+        <button onclick="salvarCompeticao()">Salvar competição</button>
+
+        <p id="mensagemCompeticao"></p>
+    </div>
+
+    <div class="boas-vindas" style="margin-top:25px;">
+        <h2>Competições cadastradas</h2>
+        <div id="listaCompeticoes"></div>
+    </div>
+
+</section>
+
     
 </main>
 
