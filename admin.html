@@ -434,7 +434,7 @@ function voltarPainel() {
     document.getElementById("painel").style.display = "block";
 }
 
-
+let competicaoEditandoId = null;
 async function salvarCompeticao() {
     const nome = document.getElementById("nomeCompeticao").value.trim();
     const tipo = document.getElementById("tipoCompeticao").value;
@@ -447,22 +447,39 @@ async function salvarCompeticao() {
 
     mensagem.textContent = "Salvando competição...";
 
-    const { error } = await supabaseClient
-        .from("competições")
-        .insert([{
-            nome: nome,
-            tipo: tipo
-        }]);
+    let resultado;
 
-    if (error) {
-        console.error(error);
-        mensagem.textContent = "Erro ao salvar: " + error.message;
+    if (competicaoEditandoId !== null) {
+        resultado = await supabaseClient
+            .from("competições")
+            .update({
+                nome: nome,
+                tipo: tipo
+            })
+            .eq("id", competicaoEditandoId);
+    } else {
+        resultado = await supabaseClient
+            .from("competições")
+            .insert([{
+                nome: nome,
+                tipo: tipo
+            }]);
+    }
+
+    if (resultado.error) {
+        console.error(resultado.error);
+        mensagem.textContent = "Erro ao salvar: " + resultado.error.message;
         return;
     }
 
-    mensagem.textContent = "Competição cadastrada com sucesso!";
+    mensagem.textContent = competicaoEditandoId !== null
+        ? "Competição atualizada com sucesso!"
+        : "Competição cadastrada com sucesso!";
+
+    competicaoEditandoId = null;
 
     document.getElementById("nomeCompeticao").value = "";
+    document.getElementById("tipoCompeticao").value = "Liga";
 
     carregarCompeticoes();
 }
@@ -505,9 +522,70 @@ async function carregarCompeticoes() {
         tipo.textContent = "Tipo: " + competicao.tipo;
 
         item.appendChild(nome);
-        item.appendChild(tipo);
-        lista.appendChild(item);
+item.appendChild(tipo);
+
+const botaoEditar = document.createElement("button");
+botaoEditar.textContent = "Editar";
+botaoEditar.style.marginTop = "10px";
+
+botaoEditar.onclick = function() {
+    editarCompeticao(
+        competicao.id,
+        competicao.nome,
+        competicao.tipo
+    );
+};
+
+item.appendChild(botaoEditar);
+
+const botaoExcluir = document.createElement("button");
+botaoExcluir.textContent = "Excluir";
+botaoExcluir.style.marginTop = "10px";
+botaoExcluir.style.marginLeft = "8px";
+botaoExcluir.style.background = "#c0392b";
+
+botaoExcluir.onclick = function() {
+    excluirCompeticao(competicao.id);
+};
+
+item.appendChild(botaoExcluir);
+lista.appendChild(item);
     });
+}
+
+function editarCompeticao(id, nome, tipo) {
+    competicaoEditandoId = id;
+
+    document.getElementById("nomeCompeticao").value = nome;
+    document.getElementById("tipoCompeticao").value = tipo;
+
+    document.getElementById("mensagemCompeticao").textContent =
+        "Editando competição: " + nome;
+
+    document.getElementById("nomeCompeticao").focus();
+}
+
+async function excluirCompeticao(id) {
+    const confirmar = confirm(
+        "Tem certeza que deseja excluir esta competição?"
+    );
+
+    if (!confirmar) return;
+
+    const { error } = await supabaseClient
+        .from("competições")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        console.error(error);
+        alert("Erro ao excluir: " + error.message);
+        return;
+    }
+
+    alert("Competição excluída com sucesso!");
+
+    carregarCompeticoes();
 }
     
 async function salvarNoticia() {
