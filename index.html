@@ -1217,6 +1217,77 @@ function criarChaveamentoCopaBrasil2023() {
   `;
 }
 
+
+function criarChaveamentoCopaBrasil2024() {
+  function coluna(titulo, jogos) {
+    return `
+      <div class="chave-coluna">
+        <h4>${titulo}</h4>
+        ${jogos.join("")}
+      </div>
+    `;
+  }
+
+  const oitavasEsquerda = [
+    criarJogoChaveamento2023("Athlético-PR", 1, "Cienciano", 0, "Athlético-PR"),
+    criarJogoChaveamento2023("América-MG", 1, "RB Bragantino", 0, "América-MG"),
+    criarJogoChaveamento2023("Flamengo", 3, "Fortaleza", 4, "Fortaleza"),
+    criarJogoChaveamento2023("Atlético-MG", 1, "Santos", 2, "Santos")
+  ];
+
+  const quartasEsquerda = [
+    criarJogoChaveamento2023("Athlético-PR", 1, "América-MG", 1, "América-MG", "Pênaltis: 1 x 3"),
+    criarJogoChaveamento2023("Fortaleza", 1, "Santos", 2, "Santos")
+  ];
+
+  const semisEsquerda = [
+    criarJogoChaveamento2023("América-MG", 1, "Santos", 0, "América-MG")
+  ];
+
+  const final = `
+    <div class="chave-coluna chave-final">
+      <h4>GRANDE FINAL</h4>
+      ${criarJogoChaveamento2023("América-MG", 0, "São Paulo", 1, "São Paulo")}
+      ${criarDestaqueCampeaoHTML("São Paulo", "chave-campeao")}
+    </div>
+  `;
+
+  const semisDireita = [
+    criarJogoChaveamento2023("São Paulo", 1, "Ceará", 0, "São Paulo")
+  ];
+
+  const quartasDireita = [
+    criarJogoChaveamento2023("Atlético-GO", 0, "São Paulo", 1, "São Paulo"),
+    criarJogoChaveamento2023("Ceará", 1, "Palmeiras", 0, "Ceará")
+  ];
+
+  const oitavasDireita = [
+    criarJogoChaveamento2023("Atlético-GO", 4, "Fluminense", 1, "Atlético-GO"),
+    criarJogoChaveamento2023("Internacional", 1, "São Paulo", 2, "São Paulo"),
+    criarJogoChaveamento2023("Cuiabá", 1, "Ceará", 5, "Ceará"),
+    criarJogoChaveamento2023("Palmeiras", 1, "Corinthians", 0, "Palmeiras")
+  ];
+
+  return `
+    <h3 class="chaveamento-titulo">COPA DO BRASIL 2024</h3>
+    <p class="chaveamento-subtitulo">Caminho das equipes até a grande final</p>
+    <div class="chaveamento-container">
+      <div class="chaveamento bracket-grid">
+        ${coluna("OITAVAS DE FINAL", oitavasEsquerda)}
+        ${coluna("QUARTAS DE FINAL", quartasEsquerda)}
+        ${coluna("SEMIFINAL", semisEsquerda)}
+        ${final}
+        ${coluna("SEMIFINAL", semisDireita)}
+        ${coluna("QUARTAS DE FINAL", quartasDireita)}
+        ${coluna("OITAVAS DE FINAL", oitavasDireita)}
+      </div>
+    </div>
+    <p class="chave-legenda"><strong style="color:#f5c400">Amarelo:</strong> equipe classificada para a fase seguinte.</p>
+    <p class="chave-fonte">Escudos carregados das páginas de referência dos clubes.</p>
+  `;
+}
+
+  
 function mostrarHistoricoInicio() {
   limparHistorico();
 
