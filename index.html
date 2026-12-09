@@ -1331,26 +1331,11 @@ function mostrarTemporada2023(nomeCompeticao) {
     return item.nome === (equivalencias[nomeCompeticao] || nomeCompeticao);
   });
 
-  if (!competencia) {
-    const aviso = document.createElement("div");
-    aviso.className = "historico-bloco";
-    aviso.textContent = "Os dados desta competição ainda não foram cadastrados para 2023.";
-    areaHistorico.appendChild(aviso);
-    return;
-  }
-
-  if (competencia.campeao) {
-  if (nomeCompeticao === "Copa do Brasil") {
-    areaHistorico.insertAdjacentHTML(
-      "beforeend",
-      criarDestaqueCampeaoHTML(competencia.campeao)
-    );
-  } else {
-    const campeao = document.createElement("div");
-    campeao.className = "historico-campeao";
-    campeao.innerHTML = `<strong>🏆 CAMPEÃO: ${competencia.campeao}</strong>`;
-    areaHistorico.appendChild(campeao);
-  }
+ if (competencia.campeao && nomeCompeticao !== "Copa do Brasil") {
+  const campeao = document.createElement("div");
+  campeao.className = "historico-campeao";
+  campeao.innerHTML = `<strong>🏆 CAMPEÃO: ${competencia.campeao}</strong>`;
+  areaHistorico.appendChild(campeao);
 }
 
   if (competencia.grupos) {
