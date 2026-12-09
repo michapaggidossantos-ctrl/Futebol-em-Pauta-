@@ -975,6 +975,30 @@ const historico2024 = [
 // FUNÇÕES DE EXIBIÇÃO DO HISTÓRICO
 const areaHistorico = document.getElementById("historico-conteudo");
 
+// ESCUDOS OFICIAIS DOS CAMPEÕES DA COPA DO BRASIL
+const escudosOficiaisCampeoes = {
+  "Palmeiras": "https://palmeiras.com.br/wp-content/uploads/2021/10/escudos-inst_3.png",
+
+  "São Paulo": "https://www.spfcpedia.com.br/logos/vetores/sao-paulo-fc_1985.png"
+};
+
+function criarDestaqueCampeaoHTML(nomeClube, classe = "historico-campeao") {
+  const escudo = escudosOficiaisCampeoes[nomeClube];
+
+  if (!escudo) return "";
+
+  return `
+    <div class="${classe}">
+      <span class="trofeu-campeao">🏆</span>
+      <img
+        class="escudo-campeao"
+        src="${escudo}"
+        alt="Escudo de ${nomeClube}"
+      >
+    </div>
+  `;
+}
+  
 function limparHistorico() {
   areaHistorico.innerHTML = "";
 }
@@ -1095,7 +1119,7 @@ function criarChaveamentoCopaBrasil2023() {
     <div class="chave-coluna chave-final">
       <h4>GRANDE FINAL</h4>
       ${criarJogoChaveamento2023("Palmeiras", 3, "Fluminense", 0, "Palmeiras")}
-      <div class="chave-campeao">🏆 CAMPEÃO: PALMEIRAS</div>
+      ${criarDestaqueCampeaoHTML("Palmeiras", "chave-campeao")}
     </div>
   `;
 
@@ -1256,25 +1280,19 @@ function mostrarTemporada2023(nomeCompeticao) {
     return;
   }
 
-  if (competencia.observacao) {
-    const observacao = document.createElement("p");
-    observacao.className = "historico-texto";
-    observacao.textContent = competencia.observacao;
-    areaHistorico.appendChild(observacao);
-  }
-
   if (competencia.campeao) {
+  if (nomeCompeticao === "Copa do Brasil") {
+    areaHistorico.insertAdjacentHTML(
+      "beforeend",
+      criarDestaqueCampeaoHTML(competencia.campeao)
+    );
+  } else {
     const campeao = document.createElement("div");
     campeao.className = "historico-campeao";
     campeao.innerHTML = `<strong>🏆 CAMPEÃO: ${competencia.campeao}</strong>`;
     areaHistorico.appendChild(campeao);
   }
-
-  if (competencia.dados) {
-    areaHistorico.appendChild(
-      criarBlocoHistorico("CLASSIFICAÇÃO FINAL",competencia.dados)
-    );
-  }
+}
 
   if (competencia.grupos) {
     competencia.grupos.forEach(grupo => {
