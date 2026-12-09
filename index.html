@@ -1516,13 +1516,22 @@ function mostrarTemporada2024(nomeCompeticao) {
     });
   }
 
-  if (competencia.fases) {
+ if (competencia.fases) {
+  if (nomeCompeticao === "Copa do Brasil") {
+    areaHistorico.insertAdjacentHTML(
+      "beforeend",
+      criarChaveamentoCopaBrasil2024()
+    );
+
+    carregarEscudosCopaBrasil2023();
+  } else {
     competencia.fases.forEach(fase => {
       areaHistorico.appendChild(
         criarBlocoHistorico(fase.nome, fase.jogos)
       );
     });
   }
+}
 
   if (competencia.jogos) {
     areaHistorico.appendChild(
