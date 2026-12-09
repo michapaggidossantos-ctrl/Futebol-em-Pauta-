@@ -321,9 +321,35 @@ footer {
         <p id="mensagemCompeticao"></p>
     </div>
 
-    <div class="boas-vindas" style="margin-top:25px;">
+        <div class="boas-vindas" style="margin-top:25px;">
         <h2>Competições cadastradas</h2>
         <div id="listaCompeticoes"></div>
+    </div>
+
+    <div class="boas-vindas" style="margin-top:25px;">
+        <h2>Gerenciar temporadas</h2>
+        <p>Cadastre as edições de cada competição.</p>
+
+        <label for="competicaoTemporada">Competição</label>
+        <select id="competicaoTemporada"
+            style="width:100%; padding:13px; border:1px solid #d5dbe4; border-radius:7px;">
+            <option value="">Selecione uma competição</option>
+        </select>
+
+        <label for="anoTemporada">Ano da temporada</label>
+        <input type="number" id="anoTemporada" placeholder="Ex: 2024">
+
+        <label for="campeaoTemporada">Campeão</label>
+        <input type="text" id="campeaoTemporada" placeholder="Ex: Palmeiras">
+
+        <button onclick="salvarTemporada()">Salvar temporada</button>
+
+        <p id="mensagemTemporada"></p>
+    </div>
+
+    <div class="boas-vindas" style="margin-top:25px;">
+        <h2>Temporadas cadastradas</h2>
+        <div id="listaTemporadas"></div>
     </div>
 
 </section>
@@ -426,6 +452,7 @@ function abrirCompeticoes() {
     document.getElementById("areaNoticias").style.display = "none";
     document.getElementById("areaCompeticoes").style.display = "block";
     carregarCompeticoes();
+    carregarTemporadas();
 }
 
 function voltarPainel() {
@@ -484,6 +511,98 @@ async function salvarCompeticao() {
     carregarCompeticoes();
 }
 
+async function salvarTemporada() {
+    const competicaoId = document.getElementById("competicaoTemporada").value;
+    const ano = document.getElementById("anoTemporada").value;
+    const campeao = document.getElementById("campeaoTemporada").value.trim();
+    const mensagem = document.getElementById("mensagemTemporada");
+
+    if (!competicaoId || !ano) {
+        mensagem.textContent = "Selecione uma competição e informe o ano.";
+        return;
+    }
+
+    mensagem.textContent = "Salvando temporada...";
+
+    const { error } = await supabaseClient
+        .from("Temporadas")
+        .insert([{
+            competicao_id: Number(competicaoId),
+            ano: Number(ano),
+            campeao: campeao || null
+        }]);
+
+    if (error) {
+        console.error(error);
+        mensagem.textContent = "Erro ao salvar: " + error.message;
+        return;
+    }
+
+    mensagem.textContent = "Temporada cadastrada com sucesso!";
+
+    document.getElementById("anoTemporada").value = "";
+    document.getElementById("campeaoTemporada").value = "";
+
+    carregarTemporadas();
+}
+
+async function carregarTemporadas() {
+    const lista = document.getElementById("listaTemporadas");
+
+    lista.textContent = "Carregando temporadas...";
+
+    const { data: temporadas, error } = await supabaseClient
+        .from("Temporadas")
+        .select("*")
+        .order("ano", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        lista.textContent = "Erro ao carregar temporadas: " + error.message;
+        return;
+    }
+
+    const { data: competicoes, error: erroCompeticoes } = await supabaseClient
+        .from("competições")
+        .select("id, nome");
+
+    if (erroCompeticoes) {
+        console.error(erroCompeticoes);
+        lista.textContent = "Erro ao carregar competições: " + erroCompeticoes.message;
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    if (!temporadas || temporadas.length === 0) {
+        lista.textContent = "Nenhuma temporada cadastrada ainda.";
+        return;
+    }
+
+    temporadas.forEach(temporada => {
+        const competicao = competicoes.find(
+            c => c.id === temporada.competicao_id
+        );
+
+        const item = document.createElement("div");
+        item.style.padding = "15px";
+        item.style.marginTop = "10px";
+        item.style.background = "#f1f3f6";
+        item.style.borderRadius = "8px";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = (competicao ? competicao.nome : "Competição não encontrada")
+            + " — " + temporada.ano;
+
+        const campeao = document.createElement("p");
+        campeao.textContent = "Campeão: " + (temporada.campeao || "Não definido");
+
+        item.appendChild(titulo);
+        item.appendChild(campeao);
+        lista.appendChild(item);
+    });
+}
+    
 async function carregarCompeticoes() {
     const lista = document.getElementById("listaCompeticoes");
 
@@ -502,6 +621,19 @@ async function carregarCompeticoes() {
 
     lista.innerHTML = "";
 
+    const seletor = document.getElementById("competicaoTemporada");
+
+seletor.innerHTML = '<option value="">Selecione uma competição</option>';
+
+data.forEach(competicao => {
+    const opcao = document.createElement("option");
+
+    opcao.value = competicao.id;
+    opcao.textContent = competicao.nome;
+
+    seletor.appendChild(opcao);
+});
+    
     if (!data || data.length === 0) {
         lista.textContent = "Nenhuma competição cadastrada ainda.";
         return;
