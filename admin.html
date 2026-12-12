@@ -247,10 +247,10 @@ footer {
     <p>Partidas e resultados.</p>
 </div>
 
-            <div class="item">
-                <h3>Fases e grupos</h3>
-                <p>Organização das competições.</p>
-            </div>
+           <div class="item" onclick="abrirFasesGrupos()" style="cursor:pointer;">
+    <h3>Fases e grupos</h3>
+    <p>Organização das competições.</p>
+</div>
 
             <div class="item">
                 <h3>Artilharia</h3>
@@ -510,6 +510,66 @@ footer {
 
 </div>
     
+<div id="areaFasesGrupos" style="display:none;">
+
+    <h2>Gerenciar Fases e Grupos</h2>
+
+    <button onclick="voltarPainel()">Voltar ao painel</button>
+
+    <hr>
+
+    <h3>Cadastrar fase</h3>
+
+    <label>Temporada</label>
+    <select id="temporadaFase">
+        <option value="">Selecione a temporada</option>
+    </select>
+
+    <label>Nome da fase</label>
+    <input type="text" id="nomeFase" placeholder="Ex: Fase de grupos">
+
+    <label>Tipo da fase</label>
+    <select id="tipoFase">
+        <option value="">Selecione o tipo</option>
+        <option value="grupos">Fase de grupos</option>
+        <option value="mata_mata">Mata-mata</option>
+        <option value="pontos_corridos">Pontos corridos</option>
+    </select>
+
+    <label>Ordem</label>
+    <input type="number" id="ordemFase" value="0">
+
+    <button onclick="salvarFase()">Salvar fase</button>
+
+    <hr>
+
+    <h3>Fases cadastradas</h3>
+    <div id="listaFases"></div>
+
+    <hr>
+
+    <h3>Cadastrar grupo</h3>
+
+    <label>Fase</label>
+    <select id="faseGrupo">
+        <option value="">Selecione a fase</option>
+    </select>
+
+    <label>Nome do grupo</label>
+    <input type="text" id="nomeGrupo" placeholder="Ex: Grupo A">
+
+    <label>Ordem</label>
+    <input type="number" id="ordemGrupo" value="0">
+
+    <button onclick="salvarGrupo()">Salvar grupo</button>
+
+    <hr>
+
+    <h3>Grupos cadastrados</h3>
+    <div id="listaGrupos"></div>
+
+</div>
+
 </main>
 
 <footer>
@@ -641,6 +701,26 @@ function abrirJogadores() {
     carregarClubesNoSeletor();
     carregarJogadores();
 }
+
+
+function abrirFasesGrupos() {
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCompeticoes").style.display = "none";
+    document.getElementById("areaTemporadas").style.display = "none";
+    document.getElementById("areaClubes").style.display = "none";
+    document.getElementById("areaJogadores").style.display = "none";
+    document.getElementById("areaJogos").style.display = "none";
+    document.getElementById("areaFasesGrupos").style.display = "block";
+
+    carregarTemporadasNoSeletorDeFase();
+    carregarFases();
+    carregarGrupos();
+}
+document.getElementById("temporadaFase").addEventListener("change", function() {
+    carregarFases();
+    carregarGrupos();
+});
     function abrirJogos() {
     document.getElementById("painel").style.display = "none";
     document.getElementById("areaNoticias").style.display = "none";
@@ -1521,6 +1601,301 @@ lista.appendChild(item);
     });
 }
 
+async function carregarTemporadasNoSeletorDeFase() {
+    const seletor = document.getElementById("temporadaFase");
+
+    seletor.innerHTML = '<option value="">Selecione a temporada</option>';
+
+    const { data: temporadas, error } = await supabaseClient
+        .from("Temporadas")
+        .select("id, ano, competicao_id")
+        .order("ano", { ascending: false });
+
+    if (error) {
+        alert("Erro ao carregar temporadas: " + error.message);
+        return;
+    }
+
+    const { data: competicoes, error: erroCompeticoes } = await supabaseClient
+        .from("competições")
+        .select("id, nome");
+
+    if (erroCompeticoes) {
+        alert("Erro ao carregar competições: " + erroCompeticoes.message);
+        return;
+    }
+
+    temporadas.forEach(temporada => {
+        const competicao = competicoes.find(
+            c => c.id === temporada.competicao_id
+        );
+
+        const opcao = document.createElement("option");
+        opcao.value = temporada.id;
+        opcao.textContent =
+            `${competicao ? competicao.nome : "Competição"} — ${temporada.ano}`;
+
+        seletor.appendChild(opcao);
+    });
+}
+
+async function carregarFases() {
+    const lista = document.getElementById("listaFases");
+    const seletor = document.getElementById("faseGrupo");
+    const temporadaSelecionada = document.getElementById("temporadaFase").value;
+
+    lista.textContent = "Carregando fases...";
+
+    let consulta = supabaseClient
+    .from("fases")
+    .select("*")
+    .order("ordem", { ascending: true });
+
+if (temporadaSelecionada) {
+    consulta = consulta.eq("temporada_id", Number(temporadaSelecionada));
+}
+
+const { data: fases, error } = await consulta;
+
+    if (error) {
+        lista.textContent = "Erro ao carregar fases: " + error.message;
+        return;
+    }
+
+    seletor.innerHTML = '<option value="">Selecione a fase</option>';
+    lista.innerHTML = "";
+
+    if (!fases || fases.length === 0) {
+        lista.textContent = "Nenhuma fase cadastrada.";
+        return;
+    }
+
+    fases.forEach(fase => {
+        const opcao = document.createElement("option");
+        opcao.value = fase.id;
+        opcao.textContent = fase.nome;
+        seletor.appendChild(opcao);
+
+        const item = document.createElement("div");
+        item.style.padding = "12px";
+        item.style.marginTop = "10px";
+        item.style.background = "#f1f3f6";
+        item.style.borderRadius = "8px";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = fase.nome;
+
+        const detalhes = document.createElement("p");
+        detalhes.textContent =
+            `Tipo: ${fase.tipo || "Não definido"} | Ordem: ${fase.ordem}`;
+
+       const botaoExcluir = document.createElement("button");
+botaoExcluir.textContent = "Excluir fase";
+botaoExcluir.style.marginTop = "8px";
+botaoExcluir.style.background = "#c0392b";
+botaoExcluir.style.color = "white";
+botaoExcluir.style.border = "none";
+botaoExcluir.style.padding = "8px 12px";
+botaoExcluir.style.borderRadius = "6px";
+botaoExcluir.style.cursor = "pointer";
+
+botaoExcluir.onclick = () => excluirFase(fase.id);
+
+item.appendChild(titulo);
+item.appendChild(detalhes);
+item.appendChild(botaoExcluir);
+lista.appendChild(item);
+    });
+}
+async function salvarFase() {
+    const temporada_id = document.getElementById("temporadaFase").value;
+    const nome = document.getElementById("nomeFase").value.trim();
+    const tipo = document.getElementById("tipoFase").value;
+    const ordem = document.getElementById("ordemFase").value;
+
+    if (!temporada_id || !nome || !tipo) {
+        alert("Selecione a temporada e preencha o nome e o tipo da fase.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("fases")
+        .insert([{
+            temporada_id: Number(temporada_id),
+            nome: nome,
+            tipo: tipo,
+            ordem: ordem === "" ? 0 : Number(ordem)
+        }]);
+
+    if (error) {
+        alert("Erro ao salvar fase: " + error.message);
+        return;
+    }
+
+    alert("Fase cadastrada com sucesso!");
+
+    document.getElementById("nomeFase").value = "";
+    document.getElementById("tipoFase").value = "";
+    document.getElementById("ordemFase").value = "0";
+
+    carregarFases();
+}
+async function carregarGrupos() {
+    const lista = document.getElementById("listaGrupos");
+
+    lista.textContent = "Carregando grupos...";
+
+   const temporadaSelecionada = document.getElementById("temporadaFase").value;
+
+let consulta = supabaseClient
+    .from("grupos")
+    .select("*, fases!inner(nome, temporada_id)")
+    .order("ordem", { ascending: true });
+
+if (temporadaSelecionada) {
+    consulta = consulta.eq(
+        "fases.temporada_id",
+        Number(temporadaSelecionada)
+    );
+}
+
+const { data: grupos, error } = await consulta;
+
+    if (error) {
+        lista.textContent = "Erro ao carregar grupos: " + error.message;
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    if (!grupos || grupos.length === 0) {
+        lista.textContent = "Nenhum grupo cadastrado.";
+        return;
+    }
+
+    grupos.forEach(grupo => {
+        const item = document.createElement("div");
+
+        item.style.padding = "12px";
+        item.style.marginTop = "10px";
+        item.style.background = "#f1f3f6";
+        item.style.borderRadius = "8px";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = grupo.nome;
+
+        const detalhes = document.createElement("p");
+        detalhes.textContent =
+            `Fase: ${grupo.fases?.nome || "Não identificada"} | Ordem: ${grupo.ordem}`;
+
+        const botaoExcluir = document.createElement("button");
+botaoExcluir.textContent = "Excluir grupo";
+botaoExcluir.style.marginTop = "8px";
+botaoExcluir.style.background = "#c0392b";
+botaoExcluir.style.color = "white";
+botaoExcluir.style.border = "none";
+botaoExcluir.style.padding = "8px 12px";
+botaoExcluir.style.borderRadius = "6px";
+botaoExcluir.style.cursor = "pointer";
+
+botaoExcluir.onclick = () => excluirGrupo(grupo.id);
+
+item.appendChild(titulo);
+item.appendChild(detalhes);
+item.appendChild(botaoExcluir);
+
+lista.appendChild(item);
+    });
+}
+    async function salvarGrupo() {
+    const fase_id = document.getElementById("faseGrupo").value;
+    const nome = document.getElementById("nomeGrupo").value.trim();
+    const ordem = document.getElementById("ordemGrupo").value;
+
+    if (!fase_id || !nome) {
+        alert("Selecione uma fase e informe o nome do grupo.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("grupos")
+        .insert([{
+            fase_id: Number(fase_id),
+            nome: nome,
+            ordem: ordem === "" ? 0 : Number(ordem)
+        }]);
+
+    if (error) {
+        alert("Erro ao salvar grupo: " + error.message);
+        return;
+    }
+
+    alert("Grupo cadastrado com sucesso!");
+
+    document.getElementById("nomeGrupo").value = "";
+    document.getElementById("ordemGrupo").value = "0";
+
+    carregarGrupos();
+}
+    async function excluirGrupo(id) {
+    const confirmar = confirm(
+        "Tem certeza de que deseja excluir este grupo?"
+    );
+
+    if (!confirmar) return;
+
+    const { error } = await supabaseClient
+        .from("grupos")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        alert("Erro ao excluir grupo: " + error.message);
+        return;
+    }
+
+    alert("Grupo excluído com sucesso!");
+
+    carregarGrupos();
+}
+    async function excluirFase(id) {
+    const confirmar = confirm(
+        "Tem certeza de que deseja excluir esta fase?"
+    );
+
+    if (!confirmar) return;
+
+    // Verificar se existem grupos vinculados
+    const { data: grupos, error: erroGrupos } = await supabaseClient
+        .from("grupos")
+        .select("id")
+        .eq("fase_id", id);
+
+    if (erroGrupos) {
+        alert("Erro ao verificar grupos: " + erroGrupos.message);
+        return;
+    }
+
+    if (grupos && grupos.length > 0) {
+        alert("Não é possível excluir esta fase porque existem grupos vinculados a ela. Exclua os grupos primeiro.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("fases")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        alert("Erro ao excluir fase: " + error.message);
+        return;
+    }
+
+    alert("Fase excluída com sucesso!");
+
+    carregarFases();
+    carregarGrupos();
+}
 function editarTemporada(id, competicaoId, ano, campeao) {
     temporadaEditandoId = id;
 
