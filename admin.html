@@ -655,7 +655,8 @@ async function salvarJogador() {
             posicao,
             clube_id,
             clubes (
-                nome
+                nome,
+                escudo_url
             )
         `)
         .order("nome", { ascending: true });
@@ -706,7 +707,14 @@ async function salvarJogador() {
         <div style="flex:1;">
             <h3>${jogador.nome}</h3>
             <p>${jogador.nacionalidade}</p>
-            <p>Clube: ${jogador.clubes?.nome || "Clube não encontrado"}</p>
+           <div style="display:flex; align-items:center; gap:8px; margin-top:5px;">
+    ${
+        jogador.clubes?.escudo_url
+        ? `<img src="${jogador.clubes.escudo_url}" style="width:28px; height:28px; object-fit:contain;">`
+        : ""
+    }
+    <p>Clube: ${jogador.clubes?.nome || "Clube não encontrado"}</p>
+</div>
             <p>Posição: ${jogador.posicao}</p>
         </div>
 
