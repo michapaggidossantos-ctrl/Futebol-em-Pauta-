@@ -517,12 +517,22 @@ function abrirClubes() {
     document.getElementById("areaTemporadas").style.display = "none";
     document.getElementById("areaClubes").style.display = "block";
 
-    carregarClubes();
+       carregarClubes();
 }
-    
+
+function abrirJogadores() {
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCompeticoes").style.display = "none";
+    document.getElementById("areaTemporadas").style.display = "none";
+    document.getElementById("areaClubes").style.display = "none";
+    document.getElementById("areaJogadores").style.display = "block";
+}
+
 function voltarPainel() {
     document.getElementById("areaNoticias").style.display = "none";
     document.getElementById("areaCompeticoes").style.display = "none";
+    document.getElementById("areaJogadores").style.display = "none";
     document.getElementById("areaTemporadas").style.display = "none";
     document.getElementById("areaClubes").style.display = "none";
     document.getElementById("painel").style.display = "block";
