@@ -359,13 +359,37 @@ footer {
     </div>
 
 </section>
-    </section>
 
 <!-- ÁREA DE CLUBES -->
-<section id="areaClubes">
-    <!-- Aqui entra todo o código que te passei -->
-</section>
+<section id="areaClubes" style="display:none; max-width:1000px; margin:45px auto; padding:20px;">
 
+    <div class="boas-vindas">
+        <button class="sair" onclick="voltarPainel()">Voltar ao painel</button>
+
+        <h2 style="margin-top:20px;">Gerenciar clubes</h2>
+        <p>Cadastre, edite e organize os clubes do Futebol em Pauta.</p>
+
+        <label for="nomeClube">Nome do clube</label>
+        <input type="text" id="nomeClube" placeholder="Ex: Flamengo">
+
+        <label for="paisClube">País</label>
+        <input type="text" id="paisClube" placeholder="Ex: Brasil">
+
+        <label for="escudoClube">URL do escudo</label>
+        <input type="url" id="escudoClube" placeholder="https://...">
+
+        <button onclick="salvarClube()">Salvar clube</button>
+
+        <p id="mensagemClube"></p>
+    </div>
+
+    <div class="boas-vindas" style="margin-top:25px;">
+        <h2>Clubes cadastrados</h2>
+        <div id="listaClubes"></div>
+    </div>
+
+</section>
+    
 </main>
 
 <footer>
