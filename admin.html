@@ -389,7 +389,8 @@ footer {
     </div>
 
 </section>
-    <section id="areaJogadores" style="display:none; max-width:1000px; margin:45px auto; padding:20px;">
+    
+<section id="areaJogadores" style="display:none; max-width:1000px; margin:45px auto; padding:20px;">
 
     <div class="boas-vindas">
         <button class="sair" onclick="voltarPainel()">Voltar ao painel</button>
@@ -397,9 +398,39 @@ footer {
         <h2 style="margin-top:20px;">Gerenciar jogadores</h2>
         <p>Cadastre, edite e organize os jogadores do Futebol em Pauta.</p>
 
+        <label for="nomeJogador">Nome do jogador</label>
+        <input type="text" id="nomeJogador" placeholder="Ex: Luimo Boas Santos">
+
+        <label for="nacionalidadeJogador">Nacionalidade</label>
+        <input type="text" id="nacionalidadeJogador" placeholder="Ex: Brasil">
+
+        <label for="clubeJogador">Clube</label>
+        <select id="clubeJogador" style="width:100%; padding:13px; border:1px solid #d5dbe4; border-radius:7px;">
+            <option value="">Selecione um clube</option>
+        </select>
+
+        <label for="posicaoJogador">Posição</label>
+        <select id="posicaoJogador" style="width:100%; padding:13px; border:1px solid #d5dbe4; border-radius:7px;">
+            <option value="">Selecione uma posição</option>
+            <option value="Goleiro">Goleiro</option>
+            <option value="Zagueiro">Zagueiro</option>
+            <option value="Lateral">Lateral</option>
+            <option value="Meio-campista">Meio-campista</option>
+            <option value="Atacante">Atacante</option>
+        </select>
+
+        <button onclick="salvarJogador()">Salvar jogador</button>
+
+        <p id="mensagemJogador"></p>
+    </div>
+
+    <div class="boas-vindas" style="margin-top:25px;">
+        <h2>Jogadores cadastrados</h2>
+        <div id="listaJogadores"></div>
     </div>
 
 </section>
+
 </main>
 
 <footer>
@@ -527,8 +558,142 @@ function abrirJogadores() {
     document.getElementById("areaTemporadas").style.display = "none";
     document.getElementById("areaClubes").style.display = "none";
     document.getElementById("areaJogadores").style.display = "block";
-}
 
+    carregarClubesNoSeletor();
+    carregarJogadores();
+}
+async function carregarClubesNoSeletor() {
+    const seletor = document.getElementById("clubeJogador");
+
+    seletor.innerHTML = '<option value="">Carregando clubes...</option>';
+
+    const { data, error } = await supabaseClient
+        .from("clubes")
+        .select("id, nome")
+        .order("nome", { ascending: true });
+
+    if (error) {
+        console.error(error);
+        seletor.innerHTML = '<option value="">Erro ao carregar clubes</option>';
+        return;
+    }
+let jogadorEditandoId = null;
+
+async function salvarJogador() {
+    const nome = document.getElementById("nomeJogador").value.trim();
+    const nacionalidade = document.getElementById("nacionalidadeJogador").value.trim();
+    const clubeId = document.getElementById("clubeJogador").value;
+    const posicao = document.getElementById("posicaoJogador").value;
+    const mensagem = document.getElementById("mensagemJogador");
+
+    if (!nome || !nacionalidade || !clubeId || !posicao) {
+        mensagem.textContent = "Preencha todos os campos.";
+        return;
+    }
+
+    mensagem.textContent = "Salvando jogador...";
+
+    const dados = {
+        nome: nome,
+        nacionalidade: nacionalidade,
+        clube_id: Number(clubeId),
+        posicao: posicao
+    };
+
+    let resultado;
+
+    if (jogadorEditandoId !== null) {
+        resultado = await supabaseClient
+            .from("jogadores")
+            .update(dados)
+            .eq("id", jogadorEditandoId);
+    } else {
+        resultado = await supabaseClient
+            .from("jogadores")
+            .insert([dados]);
+    }
+
+    if (resultado.error) {
+        console.error(resultado.error);
+        mensagem.textContent = "Erro ao salvar: " + resultado.error.message;
+        return;
+    }
+
+    mensagem.textContent = jogadorEditandoId !== null
+        ? "Jogador atualizado com sucesso!"
+        : "Jogador cadastrado com sucesso!";
+
+    jogadorEditandoId = null;
+
+    document.getElementById("nomeJogador").value = "";
+    document.getElementById("nacionalidadeJogador").value = "";
+    document.getElementById("clubeJogador").value = "";
+    document.getElementById("posicaoJogador").value = "";
+
+    carregarJogadores();
+}
+    seletor.innerHTML = '<option value="">Selecione um clube</option>';
+
+    data.forEach(clube => {
+        const opcao = document.createElement("option");
+        opcao.value = clube.id;
+        opcao.textContent = clube.nome;
+        seletor.appendChild(opcao);
+    });
+}
+    async function carregarJogadores() {
+    const lista = document.getElementById("listaJogadores");
+
+    lista.innerHTML = "Carregando jogadores...";
+
+    const { data, error } = await supabaseClient
+        .from("jogadores")
+        .select(`
+            id,
+            nome,
+            nacionalidade,
+            posicao,
+            clube_id,
+            clubes (
+                nome
+            )
+        `)
+        .order("nome", { ascending: true });
+
+    if (error) {
+        console.error(error);
+        lista.innerHTML = "Erro ao carregar jogadores: " + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        lista.innerHTML = "Nenhum jogador cadastrado ainda.";
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    data.forEach(jogador => {
+        const card = document.createElement("div");
+
+        card.style.cssText = `
+            background: white;
+            padding: 18px;
+            margin-top: 12px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        `;
+
+        card.innerHTML = `
+            <h3>${jogador.nome}</h3>
+            <p>Nacionalidade: ${jogador.nacionalidade}</p>
+            <p>Clube: ${jogador.clubes?.nome || "Clube não encontrado"}</p>
+            <p>Posição: ${jogador.posicao}</p>
+        `;
+
+        lista.appendChild(card);
+    });
+}
 function voltarPainel() {
     document.getElementById("areaNoticias").style.display = "none";
     document.getElementById("areaCompeticoes").style.display = "none";
