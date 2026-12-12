@@ -685,18 +685,42 @@ async function salvarJogador() {
         `;
 
        card.innerHTML = `
-    <h3>${jogador.nome}</h3>
-    <p>Nacionalidade: ${jogador.nacionalidade}</p>
-    <p>Clube: ${jogador.clubes?.nome || "Clube não encontrado"}</p>
-    <p>Posição: ${jogador.posicao}</p>
+    <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
 
-    <button onclick="editarJogador(${jogador.id})">
-        Editar
-    </button>
+        <div style="
+            width:75px;
+            height:75px;
+            border-radius:50%;
+            background:#101b2d;
+            border:3px solid #e7b52c;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#e7b52c;
+            font-size:35px;
+            flex-shrink:0;
+        ">
+            <span>♟</span>
+        </div>
 
-    <button onclick="excluirJogador(${jogador.id})">
-        Excluir
-    </button>
+        <div style="flex:1;">
+            <h3>${jogador.nome}</h3>
+            <p>${jogador.nacionalidade}</p>
+            <p>Clube: ${jogador.clubes?.nome || "Clube não encontrado"}</p>
+            <p>Posição: ${jogador.posicao}</p>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+            <button onclick="editarJogador(${jogador.id})">
+                Editar
+            </button>
+
+            <button onclick="excluirJogador(${jogador.id})">
+                Excluir
+            </button>
+        </div>
+
+    </div>
 `;
 
         lista.appendChild(card);
