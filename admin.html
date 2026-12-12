@@ -577,6 +577,15 @@ async function carregarClubesNoSeletor() {
         seletor.innerHTML = '<option value="">Erro ao carregar clubes</option>';
         return;
     }
+    seletor.innerHTML = '<option value="">Selecione um clube</option>';
+
+data.forEach(clube => {
+    const opcao = document.createElement("option");
+    opcao.value = clube.id;
+    opcao.textContent = clube.nome;
+    seletor.appendChild(opcao);
+});
+}
 let jogadorEditandoId = null;
 
 async function salvarJogador() {
@@ -631,15 +640,6 @@ async function salvarJogador() {
     document.getElementById("posicaoJogador").value = "";
 
     carregarJogadores();
-}
-    seletor.innerHTML = '<option value="">Selecione um clube</option>';
-
-    data.forEach(clube => {
-        const opcao = document.createElement("option");
-        opcao.value = clube.id;
-        opcao.textContent = clube.nome;
-        seletor.appendChild(opcao);
-    });
 }
     async function carregarJogadores() {
     const lista = document.getElementById("listaJogadores");
