@@ -499,11 +499,22 @@ function abrirTemporadas() {
     carregarCompeticoes();
     carregarTemporadas();
 }
+
+function abrirClubes() {
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCompeticoes").style.display = "none";
+    document.getElementById("areaTemporadas").style.display = "none";
+    document.getElementById("areaClubes").style.display = "block";
+
+    carregarClubes();
+}
     
 function voltarPainel() {
     document.getElementById("areaNoticias").style.display = "none";
     document.getElementById("areaCompeticoes").style.display = "none";
     document.getElementById("areaTemporadas").style.display = "none";
+    document.getElementById("areaClubes").style.display = "none";
     document.getElementById("painel").style.display = "block";
 }
 
@@ -1031,6 +1042,184 @@ async function excluirNoticia(id) {
 
     
 verificarUsuario();
+
+
+let clubeEditandoId = null;
+
+async function salvarClube() {
+    const nome = document.getElementById("nomeClube").value.trim();
+    const pais = document.getElementById("paisClube").value.trim();
+    const escudo = document.getElementById("escudoClube").value.trim();
+    const mensagem = document.getElementById("mensagemClube");
+
+    if (!nome) {
+        mensagem.textContent = "Digite o nome do clube.";
+        return;
+    }
+
+    mensagem.textContent = "Salvando clube...";
+
+    const dados = {
+        nome: nome,
+        pais: pais || null,
+        escudo_url: escudo || null
+    };
+
+    let resultado;
+
+    if (clubeEditandoId !== null) {
+        resultado = await supabaseClient
+            .from("clubes")
+            .update(dados)
+            .eq("id", clubeEditandoId);
+    } else {
+        resultado = await supabaseClient
+            .from("clubes")
+            .insert([dados]);
+    }
+
+    if (resultado.error) {
+        console.error(resultado.error);
+        mensagem.textContent = "Erro ao salvar: " + resultado.error.message;
+        return;
+    }
+
+    mensagem.textContent = clubeEditandoId !== null
+        ? "Clube atualizado com sucesso!"
+        : "Clube cadastrado com sucesso!";
+
+    clubeEditandoId = null;
+
+    document.getElementById("nomeClube").value = "";
+    document.getElementById("paisClube").value = "";
+    document.getElementById("escudoClube").value = "";
+
+    carregarClubes();
+}
+
+async function carregarClubes() {
+    const lista = document.getElementById("listaClubes");
+
+    lista.textContent = "Carregando clubes...";
+
+    const { data, error } = await supabaseClient
+        .from("clubes")
+        .select("*")
+        .order("nome", { ascending: true });
+
+    if (error) {
+        console.error(error);
+        lista.textContent = "Erro ao carregar clubes: " + error.message;
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        lista.textContent = "Nenhum clube cadastrado ainda.";
+        return;
+    }
+
+    data.forEach(clube => {
+        const item = document.createElement("div");
+
+        item.style.padding = "15px";
+        item.style.marginTop = "12px";
+        item.style.background = "#f1f3f6";
+        item.style.borderRadius = "8px";
+
+        if (clube.escudo_url) {
+            const escudo = document.createElement("img");
+            escudo.src = clube.escudo_url;
+            escudo.alt = "Escudo do " + clube.nome;
+            escudo.style.width = "55px";
+            escudo.style.height = "55px";
+            escudo.style.objectFit = "contain";
+            escudo.style.display = "block";
+            escudo.style.marginBottom = "10px";
+
+            item.appendChild(escudo);
+        }
+
+        const nome = document.createElement("strong");
+        nome.textContent = clube.nome;
+
+        const pais = document.createElement("p");
+        pais.textContent = "País: " + (clube.pais || "Não informado");
+
+        item.appendChild(nome);
+        item.appendChild(pais);
+
+        const botaoEditar = document.createElement("button");
+        botaoEditar.textContent = "Editar";
+        botaoEditar.style.width = "auto";
+        botaoEditar.style.padding = "10px 20px";
+
+        botaoEditar.onclick = function() {
+            editarClube(
+                clube.id,
+                clube.nome,
+                clube.pais,
+                clube.escudo_url
+            );
+        };
+
+        item.appendChild(botaoEditar);
+
+        const botaoExcluir = document.createElement("button");
+        botaoExcluir.textContent = "Excluir";
+        botaoExcluir.style.width = "auto";
+        botaoExcluir.style.padding = "10px 20px";
+        botaoExcluir.style.marginLeft = "10px";
+        botaoExcluir.style.background = "#c0392b";
+        botaoExcluir.style.color = "#fff";
+
+        botaoExcluir.onclick = function() {
+            excluirClube(clube.id);
+        };
+
+        item.appendChild(botaoExcluir);
+
+        lista.appendChild(item);
+    });
+}
+
+function editarClube(id, nome, pais, escudo) {
+    clubeEditandoId = id;
+
+    document.getElementById("nomeClube").value = nome || "";
+    document.getElementById("paisClube").value = pais || "";
+    document.getElementById("escudoClube").value = escudo || "";
+
+    document.getElementById("mensagemClube").textContent =
+        "Editando clube: " + nome;
+
+    document.getElementById("nomeClube").focus();
+}
+
+async function excluirClube(id) {
+    const confirmar = confirm(
+        "Tem certeza de que deseja excluir este clube?"
+    );
+
+    if (!confirmar) return;
+
+    const { error } = await supabaseClient
+        .from("clubes")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        console.error(error);
+        alert("Erro ao excluir clube: " + error.message);
+        return;
+    }
+
+    alert("Clube excluído com sucesso!");
+
+    carregarClubes();
+}
+
     
 </script>
 
