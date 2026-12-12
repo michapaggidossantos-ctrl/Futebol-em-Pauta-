@@ -242,10 +242,10 @@ footer {
     <p>Cadastro de jogadores.</p>
 </div>
 
-            <div class="item">
-                <h3>Jogos</h3>
-                <p>Partidas e resultados.</p>
-            </div>
+           <div class="item">
+    <h3>Jogos</h3>
+    <p>Partidas e resultados.</p>
+</div>
 
             <div class="item">
                 <h3>Fases e grupos</h3>
@@ -431,6 +431,53 @@ footer {
 
 </section>
 
+<div id="areaJogos" style="display:none;">
+
+    <h2>Gerenciar Jogos</h2>
+
+    <button onclick="voltarPainel()">Voltar ao painel</button>
+
+    <hr>
+
+    <h3>Cadastrar partida</h3>
+
+    <label>Temporada</label>
+    <select id="temporadaJogo">
+        <option value="">Selecione a temporada</option>
+    </select>
+
+    <label>Mandante</label>
+    <select id="mandanteJogo">
+        <option value="">Selecione o mandante</option>
+    </select>
+
+    <label>Visitante</label>
+    <select id="visitanteJogo">
+        <option value="">Selecione o visitante</option>
+    </select>
+
+    <label>Gols do mandante</label>
+    <input type="number" id="golsMandante" min="0" placeholder="Ex: 2">
+
+    <label>Gols do visitante</label>
+    <input type="number" id="golsVisitante" min="0" placeholder="Ex: 1">
+
+    <label>Rodada ou fase</label>
+    <input type="text" id="faseJogo" placeholder="Ex: 1ª rodada ou Final">
+
+    <label>Data da partida</label>
+    <input type="date" id="dataJogo">
+
+    <button onclick="salvarJogo()">Salvar partida</button>
+
+    <hr>
+
+    <h3>Partidas cadastradas</h3>
+
+    <div id="listaJogos"></div>
+
+</div>
+    
 </main>
 
 <footer>
@@ -561,6 +608,103 @@ function abrirJogadores() {
 
     carregarClubesNoSeletor();
     carregarJogadores();
+}
+    function abrirJogos() {
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCompeticoes").style.display = "none";
+    document.getElementById("areaTemporadas").style.display = "none";
+    document.getElementById("areaClubes").style.display = "none";
+    document.getElementById("areaJogadores").style.display = "none";
+    document.getElementById("areaJogos").style.display = "block";
+
+    carregarTemporadasNoSeletorDeJogo();
+        async function salvarJogo() {
+    const temporada_id = document.getElementById("temporadaJogo").value;
+    const mandante_id = document.getElementById("mandanteJogo").value;
+    const visitante_id = document.getElementById("visitanteJogo").value;
+
+    const golsMandante = document.getElementById("golsMandante").value;
+    const golsVisitante = document.getElementById("golsVisitante").value;
+
+    const fase = document.getElementById("faseJogo").value.trim();
+    const data_jogo = document.getElementById("dataJogo").value;
+
+    if (!temporada_id || !mandante_id || !visitante_id) {
+        alert("Selecione a temporada, o mandante e o visitante.");
+        return;
+    }
+
+    if (mandante_id === visitante_id) {
+        alert("O mandante e o visitante não podem ser o mesmo clube.");
+        return;
+    }
+
+    if ((golsMandante === "") !== (golsVisitante === "")) {
+        alert("Preencha os gols das duas equipes ou deixe ambos vazios.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("jogos")
+        .insert([{
+            temporada_id: Number(temporada_id),
+            mandante_id: Number(mandante_id),
+            visitante_id: Number(visitante_id),
+            gols_mandante: golsMandante === "" ? null : Number(golsMandante),
+            gols_visitante: golsVisitante === "" ? null : Number(golsVisitante),
+            fase: fase || null,
+            data_jogo: data_jogo || null
+        }]);
+
+    if (error) {
+        alert("Erro ao salvar partida: " + error.message);
+        return;
+    }
+
+    alert("Partida cadastrada com sucesso!");
+
+    document.getElementById("mandanteJogo").value = "";
+    document.getElementById("visitanteJogo").value = "";
+    document.getElementById("golsMandante").value = "";
+    document.getElementById("golsVisitante").value = "";
+    document.getElementById("faseJogo").value = "";
+    document.getElementById("dataJogo").value = "";
+
+    carregarJogos();
+}
+        async function carregarClubesNosSeletoresDeJogo() {
+    const mandante = document.getElementById("mandanteJogo");
+    const visitante = document.getElementById("visitanteJogo");
+
+    mandante.innerHTML = '<option value="">Selecione o mandante</option>';
+    visitante.innerHTML = '<option value="">Selecione o visitante</option>';
+
+    const { data: clubes, error } = await supabaseClient
+        .from("clubes")
+        .select("id, nome")
+        .order("nome", { ascending: true });
+
+    if (error) {
+        alert("Erro ao carregar clubes: " + error.message);
+        return;
+    }
+
+    clubes.forEach(clube => {
+        const opcaoMandante = document.createElement("option");
+        opcaoMandante.value = clube.id;
+        opcaoMandante.textContent = clube.nome;
+
+        const opcaoVisitante = document.createElement("option");
+        opcaoVisitante.value = clube.id;
+        opcaoVisitante.textContent = clube.nome;
+
+        mandante.appendChild(opcaoMandante);
+        visitante.appendChild(opcaoVisitante);
+    });
+}
+    carregarClubesNosSeletoresDeJogo();
+    carregarJogos();
 }
 async function carregarClubesNoSeletor() {
     const seletor = document.getElementById("clubeJogador");
@@ -787,6 +931,7 @@ function voltarPainel() {
     document.getElementById("areaNoticias").style.display = "none";
     document.getElementById("areaCompeticoes").style.display = "none";
     document.getElementById("areaJogadores").style.display = "none";
+    document.getElementById("areaJogos").style.display = "none";
     document.getElementById("areaTemporadas").style.display = "none";
     document.getElementById("areaClubes").style.display = "none";
     document.getElementById("painel").style.display = "block";
@@ -975,6 +1120,40 @@ botaoExcluir.onclick = function() {
 
 item.appendChild(botaoExcluir);
 lista.appendChild(item);
+    });
+}
+    async function carregarTemporadasNoSeletorDeJogo() {
+    const seletor = document.getElementById("temporadaJogo");
+
+    seletor.innerHTML = '<option value="">Selecione a temporada</option>';
+
+    const { data: temporadas, error } = await supabaseClient
+        .from("Temporadas")
+        .select("*")
+        .order("ano", { ascending: false });
+
+    if (error) {
+        alert("Erro ao carregar temporadas: " + error.message);
+        return;
+    }
+
+    const { data: competicoes, error: erroCompeticoes } = await supabaseClient
+        .from("competições")
+        .select("id,nome");
+
+    if (erroCompeticoes) {
+        alert("Erro ao carregar competições: " + erroCompeticoes.message);
+        return;
+    }
+
+    temporadas.forEach(temporada => {
+        const competicao = competicoes.find(c => c.id === temporada.competicao_id);
+
+        const opcao = document.createElement("option");
+        opcao.value = temporada.id;
+        opcao.textContent = `${competicao ? competicao.nome : "Competição"} — ${temporada.ano}`;
+
+        seletor.appendChild(opcao);
     });
 }
 
