@@ -684,15 +684,72 @@ async function salvarJogador() {
             border: 1px solid #ddd;
         `;
 
-        card.innerHTML = `
-            <h3>${jogador.nome}</h3>
-            <p>Nacionalidade: ${jogador.nacionalidade}</p>
-            <p>Clube: ${jogador.clubes?.nome || "Clube não encontrado"}</p>
-            <p>Posição: ${jogador.posicao}</p>
-        `;
+       card.innerHTML = `
+    <h3>${jogador.nome}</h3>
+    <p>Nacionalidade: ${jogador.nacionalidade}</p>
+    <p>Clube: ${jogador.clubes?.nome || "Clube não encontrado"}</p>
+    <p>Posição: ${jogador.posicao}</p>
+
+    <button onclick="editarJogador(${jogador.id})">
+        Editar
+    </button>
+
+    <button onclick="excluirJogador(${jogador.id})">
+        Excluir
+    </button>
+`;
 
         lista.appendChild(card);
     });
+}
+    async function editarJogador(id) {
+    const { data, error } = await supabaseClient
+        .from("jogadores")
+        .select("*")
+        .eq("id", id)
+        .single();
+
+    if (error) {
+        alert("Erro ao carregar jogador: " + error.message);
+        return;
+    }
+
+    jogadorEditandoId = data.id;
+
+    document.getElementById("nomeJogador").value = data.nome;
+    document.getElementById("nacionalidadeJogador").value = data.nacionalidade;
+    document.getElementById("clubeJogador").value = data.clube_id;
+    document.getElementById("posicaoJogador").value = data.posicao;
+
+    document.getElementById("mensagemJogador").textContent =
+        "Editando jogador: " + data.nome;
+
+    document.getElementById("nomeJogador").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+    async function excluirJogador(id) {
+    const confirmar = confirm("Tem certeza que deseja excluir este jogador?");
+
+    if (!confirmar) {
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("jogadores")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        console.error(error);
+        alert("Erro ao excluir jogador: " + error.message);
+        return;
+    }
+
+    alert("Jogador excluído com sucesso!");
+
+    carregarJogadores();
 }
 function voltarPainel() {
     document.getElementById("areaNoticias").style.display = "none";
