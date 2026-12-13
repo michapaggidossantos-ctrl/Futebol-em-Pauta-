@@ -857,7 +857,7 @@ document.getElementById("faseParticipante").addEventListener("change", function(
         return;
     }
 
-    const { error } = await supabase
+    const { error } = await supabaseClient
         .from("artilharia")
         .insert([{
             temporada_id,
@@ -886,7 +886,7 @@ document.getElementById("faseParticipante").addEventListener("change", function(
 
     lista.innerHTML = "<p>Carregando artilharia...</p>";
 
-    const { data, error } = await supabase
+    const { data, error } = await supabaseClient
         .from("artilharia")
         .select(`
             id,
