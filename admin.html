@@ -567,7 +567,41 @@ footer {
 
     <h3>Grupos cadastrados</h3>
     <div id="listaGrupos"></div>
+<hr>
 
+<h3>Vincular clubes aos grupos</h3>
+
+<label>Temporada</label>
+<select id="temporadaParticipante">
+    <option value="">Selecione a temporada</option>
+</select>
+
+<label>Fase</label>
+<select id="faseParticipante">
+    <option value="">Selecione a fase</option>
+</select>
+
+<label>Grupo</label>
+<select id="grupoParticipante">
+    <option value="">Selecione o grupo</option>
+</select>
+
+<label>Clube</label>
+<select id="clubeParticipante">
+    <option value="">Selecione o clube</option>
+</select>
+
+<label>Posição</label>
+<input type="number" id="posicaoParticipante" value="0">
+
+<button onclick="salvarParticipante()">
+    Vincular clube ao grupo
+</button>
+
+<hr>
+
+<h3>Clubes participantes</h3>
+<div id="listaParticipantes"></div>
 </div>
 
 </main>
