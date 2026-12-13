@@ -737,7 +737,7 @@ function abrirJogadores() {
 }
 
 
-function abrirFasesGrupos() {
+async function abrirFasesGrupos() {
     document.getElementById("painel").style.display = "none";
     document.getElementById("areaNoticias").style.display = "none";
     document.getElementById("areaCompeticoes").style.display = "none";
@@ -747,13 +747,22 @@ function abrirFasesGrupos() {
     document.getElementById("areaJogos").style.display = "none";
     document.getElementById("areaFasesGrupos").style.display = "block";
 
-    carregarTemporadasNoSeletorDeFase();
-    carregarFases();
-    carregarGrupos();
+    await carregarTemporadasNoSeletorDeFase();
+    await carregarFases();
+    await carregarGrupos();
+    await carregarTemporadasParticipantes();
+    await carregarClubesParticipantes();
 }
 document.getElementById("temporadaFase").addEventListener("change", function() {
     carregarFases();
     carregarGrupos();
+});
+document.getElementById("temporadaParticipante").addEventListener("change", function() {
+    carregarFasesParticipantes();
+    carregarParticipantes();
+});
+document.getElementById("faseParticipante").addEventListener("change", function() {
+    carregarGruposParticipantes();
 });
     function abrirJogos() {
     document.getElementById("painel").style.display = "none";
@@ -1672,7 +1681,228 @@ async function carregarTemporadasNoSeletorDeFase() {
         seletor.appendChild(opcao);
     });
 }
+async function carregarFasesParticipantes() {
+    const temporadaId = document.getElementById("temporadaParticipante").value;
+    const seletor = document.getElementById("faseParticipante");
 
+    seletor.innerHTML = '<option value="">Selecione a fase</option>';
+    document.getElementById("grupoParticipante").innerHTML =
+        '<option value="">Selecione o grupo</option>';
+
+    if (!temporadaId) return;
+
+    const { data: fases, error } = await supabaseClient
+        .from("fases")
+        .select("id, nome")
+        .eq("temporada_id", Number(temporadaId))
+        .order("ordem", { ascending: true });
+
+    if (error) {
+        alert("Erro ao carregar fases: " + error.message);
+        return;
+    }
+
+    fases.forEach(fase => {
+        const opcao = document.createElement("option");
+        opcao.value = fase.id;
+        opcao.textContent = fase.nome;
+        seletor.appendChild(opcao);
+    });
+}
+    async function carregarGruposParticipantes() {
+    const faseId = document.getElementById("faseParticipante").value;
+    const seletor = document.getElementById("grupoParticipante");
+
+    seletor.innerHTML = '<option value="">Selecione o grupo</option>';
+
+    if (!faseId) return;
+
+    const { data: grupos, error } = await supabaseClient
+        .from("grupos")
+        .select("id, nome")
+        .eq("fase_id", Number(faseId))
+        .order("ordem", { ascending: true });
+
+    if (error) {
+        alert("Erro ao carregar grupos: " + error.message);
+        return;
+    }
+
+    grupos.forEach(grupo => {
+        const opcao = document.createElement("option");
+        opcao.value = grupo.id;
+        opcao.textContent = grupo.nome;
+        seletor.appendChild(opcao);
+    });
+}
+    async function carregarClubesParticipantes() {
+    const seletor = document.getElementById("clubeParticipante");
+
+    seletor.innerHTML = '<option value="">Selecione o clube</option>';
+
+    const { data: clubes, error } = await supabaseClient
+        .from("clubes")
+        .select("id, nome")
+        .order("nome", { ascending: true });
+
+    if (error) {
+        alert("Erro ao carregar clubes: " + error.message);
+        return;
+    }
+
+    clubes.forEach(clube => {
+        const opcao = document.createElement("option");
+        opcao.value = clube.id;
+        opcao.textContent = clube.nome;
+        seletor.appendChild(opcao);
+    });
+}
+    async function salvarParticipante() {
+    const temporada_id = document.getElementById("temporadaParticipante").value;
+    const grupo_id = document.getElementById("grupoParticipante").value;
+    const clube_id = document.getElementById("clubeParticipante").value;
+    const posicao = document.getElementById("posicaoParticipante").value;
+
+    if (!temporada_id || !grupo_id || !clube_id) {
+        alert("Selecione a temporada, o grupo e o clube.");
+        return;
+    }
+
+    const { data: existente, error: erroConsulta } = await supabaseClient
+        .from("participantes")
+        .select("id")
+        .eq("temporada_id", Number(temporada_id))
+        .eq("grupo_id", Number(grupo_id))
+        .eq("clube_id", Number(clube_id));
+
+    if (erroConsulta) {
+        alert("Erro ao verificar participante: " + erroConsulta.message);
+        return;
+    }
+
+    if (existente && existente.length > 0) {
+        alert("Esse clube já está vinculado a esse grupo.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("participantes")
+        .insert([{
+            temporada_id: Number(temporada_id),
+            grupo_id: Number(grupo_id),
+            clube_id: Number(clube_id),
+            posicao: posicao === "" ? 0 : Number(posicao)
+        }]);
+
+    if (error) {
+        alert("Erro ao vincular clube: " + error.message);
+        return;
+    }
+
+    alert("Clube vinculado ao grupo com sucesso!");
+
+    document.getElementById("clubeParticipante").value = "";
+    document.getElementById("posicaoParticipante").value = "0";
+
+    carregarParticipantes();
+}
+    async function carregarParticipantes() {
+    const lista = document.getElementById("listaParticipantes");
+    const temporadaId = document.getElementById("temporadaParticipante").value;
+
+    lista.textContent = "Carregando participantes...";
+
+    if (!temporadaId) {
+        lista.textContent = "Selecione uma temporada para visualizar os participantes.";
+        return;
+    }
+
+    const { data: participantes, error } = await supabaseClient
+        .from("participantes")
+        .select("*")
+        .eq("temporada_id", Number(temporadaId))
+        .order("posicao", { ascending: true });
+
+    if (error) {
+        lista.textContent = "Erro ao carregar participantes: " + error.message;
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    if (!participantes || participantes.length === 0) {
+        lista.textContent = "Nenhum clube vinculado nesta temporada.";
+        return;
+    }
+
+    const clubeIds = [...new Set(participantes.map(p => p.clube_id))];
+    const grupoIds = [...new Set(participantes.map(p => p.grupo_id).filter(Boolean))];
+
+    const { data: clubes, error: erroClubes } = await supabaseClient
+        .from("clubes")
+        .select("id, nome")
+        .in("id", clubeIds);
+
+    if (erroClubes) {
+        lista.textContent = "Erro ao carregar clubes: " + erroClubes.message;
+        return;
+    }
+
+    const { data: grupos, error: erroGrupos } = await supabaseClient
+        .from("grupos")
+        .select("id, nome")
+        .in("id", grupoIds);
+
+    if (erroGrupos) {
+        lista.textContent = "Erro ao carregar grupos: " + erroGrupos.message;
+        return;
+    }
+
+    participantes.forEach(participante => {
+        const clube = clubes.find(c => c.id === participante.clube_id);
+        const grupo = grupos.find(g => g.id === participante.grupo_id);
+
+        const item = document.createElement("div");
+        item.style.padding = "12px";
+        item.style.marginTop = "10px";
+        item.style.background = "#f1f3f6";
+        item.style.borderRadius = "8px";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = clube ? clube.nome : "Clube não encontrado";
+
+        const detalhes = document.createElement("p");
+        detalhes.textContent =
+            `Grupo: ${grupo ? grupo.nome : "Não definido"} | Posição: ${participante.posicao}`;
+
+        item.appendChild(titulo);
+        item.appendChild(detalhes);
+
+        lista.appendChild(item);
+    });
+}
+    async function carregarClubesParticipantes() {
+    const seletor = document.getElementById("clubeParticipante");
+
+    seletor.innerHTML = '<option value="">Selecione o clube</option>';
+
+    const { data: clubes, error } = await supabaseClient
+        .from("clubes")
+        .select("id, nome")
+        .order("nome", { ascending: true });
+
+    if (error) {
+        alert("Erro ao carregar clubes: " + error.message);
+        return;
+    }
+
+    clubes.forEach(clube => {
+        const opcao = document.createElement("option");
+        opcao.value = clube.id;
+        opcao.textContent = clube.nome;
+        seletor.appendChild(opcao);
+    });
+}
 async function carregarFases() {
     const lista = document.getElementById("listaFases");
     const seletor = document.getElementById("faseGrupo");
