@@ -1681,6 +1681,42 @@ async function carregarTemporadasNoSeletorDeFase() {
         seletor.appendChild(opcao);
     });
 }
+    async function carregarTemporadasParticipantes() {
+    const seletor = document.getElementById("temporadaParticipante");
+
+    seletor.innerHTML = '<option value="">Selecione a temporada</option>';
+
+    const { data: temporadas, error } = await supabaseClient
+        .from("Temporadas")
+        .select("id, ano, competicao_id")
+        .order("ano", { ascending: false });
+
+    if (error) {
+        alert("Erro ao carregar temporadas dos participantes: " + error.message);
+        return;
+    }
+
+    const { data: competicoes, error: erroCompeticoes } = await supabaseClient
+        .from("competições")
+        .select("id, nome");
+
+    if (erroCompeticoes) {
+        alert("Erro ao carregar competições: " + erroCompeticoes.message);
+        return;
+    }
+
+    temporadas.forEach(temporada => {
+        const competicao = competicoes.find(
+            c => c.id === temporada.competicao_id
+        );
+
+        const opcao = document.createElement("option");
+        opcao.value = temporada.id;
+        opcao.textContent = `${competicao ? competicao.nome : "Competição"} — ${temporada.ano}`;
+
+        seletor.appendChild(opcao);
+    });
+}
 async function carregarFasesParticipantes() {
     const temporadaId = document.getElementById("temporadaParticipante").value;
     const seletor = document.getElementById("faseParticipante");
