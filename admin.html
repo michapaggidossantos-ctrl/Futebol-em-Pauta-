@@ -899,10 +899,11 @@ document.getElementById("faseParticipante").addEventListener("change", function(
         `)
         .order("gols", { ascending: false });
 
-    if (error) {
-        lista.textContent = "Erro ao carregar artilharia: " + error.message;
-        return;
-    }
+   if (error) {
+    console.error("Erro na artilharia:", error);
+    lista.textContent = "Erro ao carregar artilharia: " + error.message;
+    return;
+}
 
     if (!data || data.length === 0) {
         lista.textContent = "Nenhuma estatística cadastrada ainda.";
