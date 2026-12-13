@@ -819,6 +819,7 @@ document.getElementById("faseParticipante").addEventListener("change", function(
     await carregarTemporadasArtilharia();
     await carregarJogadoresArtilharia();
     await carregarClubesArtilharia();
+    await carregarArtilharia();
 }
     function abrirJogos() {
     document.getElementById("painel").style.display = "none";
@@ -832,6 +833,106 @@ document.getElementById("faseParticipante").addEventListener("change", function(
     carregarTemporadasNoSeletorDeJogo();
     carregarClubesNosSeletoresDeJogo();
     carregarJogos();
+}
+    async function salvarArtilharia() {
+    const temporada_id = Number(document.getElementById("temporadaArtilharia").value);
+    const jogador_id = Number(document.getElementById("jogadorArtilharia").value);
+    const clube_id = Number(document.getElementById("clubeArtilharia").value);
+
+    const gols = Number(document.getElementById("golsArtilharia").value);
+    const assistencias = Number(document.getElementById("assistenciasArtilharia").value);
+    const jogos = Number(document.getElementById("jogosArtilharia").value);
+
+    if (!temporada_id || !jogador_id || !clube_id) {
+        alert("Selecione a temporada, o jogador e o clube.");
+        return;
+    }
+
+    if (
+        !Number.isInteger(gols) || gols < 0 ||
+        !Number.isInteger(assistencias) || assistencias < 0 ||
+        !Number.isInteger(jogos) || jogos < 0
+    ) {
+        alert("Informe estatísticas válidas, com números inteiros iguais ou maiores que zero.");
+        return;
+    }
+
+    const { error } = await supabase
+        .from("artilharia")
+        .insert([{
+            temporada_id,
+            jogador_id,
+            clube_id,
+            gols,
+            assistencias,
+            jogos
+        }]);
+
+    if (error) {
+        alert("Erro ao salvar artilharia: " + error.message);
+        return;
+    }
+
+    alert("Estatísticas cadastradas com sucesso!");
+
+    document.getElementById("golsArtilharia").value = "";
+    document.getElementById("assistenciasArtilharia").value = "";
+    document.getElementById("jogosArtilharia").value = "";
+
+    await carregarArtilharia();
+}
+    async function carregarArtilharia() {
+    const lista = document.getElementById("listaArtilharia");
+
+    lista.innerHTML = "<p>Carregando artilharia...</p>";
+
+    const { data, error } = await supabase
+        .from("artilharia")
+        .select(`
+            id,
+            gols,
+            assistencias,
+            jogos,
+            jogadores (nome),
+            clubes (nome),
+            Temporadas (ano)
+        `)
+        .order("gols", { ascending: false });
+
+    if (error) {
+        lista.textContent = "Erro ao carregar artilharia: " + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        lista.textContent = "Nenhuma estatística cadastrada ainda.";
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    data.forEach((registro, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = `${index + 1}º - ${registro.jogadores?.nome || "Jogador não encontrado"}`;
+
+        const detalhes = document.createElement("p");
+        detalhes.textContent =
+            `Clube: ${registro.clubes?.nome || "Não informado"} | ` +
+            `Temporada: ${registro.Temporadas?.ano || "Não informada"}`;
+
+        const estatisticas = document.createElement("p");
+        estatisticas.textContent =
+            `Gols: ${registro.gols} | Assistências: ${registro.assistencias} | Jogos: ${registro.jogos}`;
+
+        card.appendChild(titulo);
+        card.appendChild(detalhes);
+        card.appendChild(estatisticas);
+
+        lista.appendChild(card);
+    });
 }
 async function carregarTemporadasArtilharia() {
     const seletor = document.getElementById("temporadaArtilharia");
