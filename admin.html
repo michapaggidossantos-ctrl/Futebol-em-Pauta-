@@ -252,10 +252,10 @@ footer {
     <p>Organização das competições.</p>
 </div>
 
-            <div class="item">
-                <h3>Artilharia</h3>
-                <p>Gols e assistências.</p>
-            </div>
+            <div class="item" onclick="abrirArtilharia()" style="cursor:pointer;">
+    <h3>Artilharia</h3>
+    <p>Gols e assistências.</p>
+</div>
         </div>
     </section>
 
@@ -603,7 +603,48 @@ footer {
 <h3>Clubes participantes</h3>
 <div id="listaParticipantes"></div>
 </div>
+<div id="areaArtilharia" style="display:none;">
 
+    <h2>Gerenciar Artilharia</h2>
+
+    <button onclick="voltarPainel()">Voltar ao painel</button>
+
+    <hr>
+
+    <h3>Cadastrar estatísticas</h3>
+
+    <label>Temporada</label>
+    <select id="temporadaArtilharia">
+        <option value="">Selecione a temporada</option>
+    </select>
+
+    <label>Jogador</label>
+    <select id="jogadorArtilharia">
+        <option value="">Selecione o jogador</option>
+    </select>
+
+    <label>Clube</label>
+    <select id="clubeArtilharia">
+        <option value="">Selecione o clube</option>
+    </select>
+
+    <label>Gols</label>
+    <input type="number" id="golsArtilharia" min="0" value="0">
+
+    <label>Assistências</label>
+    <input type="number" id="assistenciasArtilharia" min="0" value="0">
+
+    <label>Jogos</label>
+    <input type="number" id="jogosArtilharia" min="0" value="0">
+
+    <button onclick="salvarArtilharia()">Salvar estatísticas</button>
+
+    <hr>
+
+    <h3>Artilharia cadastrada</h3>
+    <div id="listaArtilharia"></div>
+
+</div>
 </main>
 
 <footer>
@@ -764,6 +805,21 @@ document.getElementById("temporadaParticipante").addEventListener("change", func
 document.getElementById("faseParticipante").addEventListener("change", function() {
     carregarGruposParticipantes();
 });
+    async function abrirArtilharia() {
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCompeticoes").style.display = "none";
+    document.getElementById("areaTemporadas").style.display = "none";
+    document.getElementById("areaClubes").style.display = "none";
+    document.getElementById("areaJogadores").style.display = "none";
+    document.getElementById("areaJogos").style.display = "none";
+    document.getElementById("areaFasesGrupos").style.display = "none";
+    document.getElementById("areaArtilharia").style.display = "block";
+
+    await carregarTemporadasArtilharia();
+    await carregarJogadoresArtilharia();
+    await carregarClubesArtilharia();
+}
     function abrirJogos() {
     document.getElementById("painel").style.display = "none";
     document.getElementById("areaNoticias").style.display = "none";
@@ -777,7 +833,98 @@ document.getElementById("faseParticipante").addEventListener("change", function(
     carregarClubesNosSeletoresDeJogo();
     carregarJogos();
 }
+async function carregarTemporadasArtilharia() {
+    const seletor = document.getElementById("temporadaArtilharia");
 
+    seletor.innerHTML = '<option value="">Selecione a temporada</option>';
+
+    const { data: temporadas, error } = await supabaseClient
+        .from("Temporadas")
+        .select("id, ano")
+        .order("ano", { ascending: false });
+
+    if (error) {
+        alert("Erro ao carregar temporadas: " + error.message);
+        return;
+    }
+
+    temporadas.forEach(temporada => {
+        seletor.innerHTML += `
+            <option value="${temporada.id}">
+                ${temporada.ano}
+            </option>
+        `;
+    });
+}
+    async function carregarJogadoresArtilharia() {
+    const seletor = document.getElementById("jogadorArtilharia");
+
+    seletor.innerHTML = '<option value="">Selecione o jogador</option>';
+
+    const { data: jogadores, error } = await supabaseClient
+        .from("jogadores")
+        .select("id, nome")
+        .order("nome", { ascending: true });
+
+    if (error) {
+        alert("Erro ao carregar jogadores: " + error.message);
+        return;
+    }
+
+    jogadores.forEach(jogador => {
+        seletor.innerHTML += `
+            <option value="${jogador.id}">
+                ${jogador.nome}
+            </option>
+        `;
+    });
+}
+    async function carregarClubesArtilharia() {
+    const seletor = document.getElementById("clubeArtilharia");
+
+    seletor.innerHTML = '<option value="">Selecione o clube</option>';
+
+    const { data: clubes, error } = await supabaseClient
+        .from("clubes")
+        .select("id, nome")
+        .order("nome", { ascending: true });
+
+    if (error) {
+        alert("Erro ao carregar clubes: " + error.message);
+        return;
+    }
+
+    clubes.forEach(clube => {
+        seletor.innerHTML += `
+            <option value="${clube.id}">
+                ${clube.nome}
+            </option>
+        `;
+    });
+}
+    async function carregarClubesArtilharia() {
+    const seletor = document.getElementById("clubeArtilharia");
+
+    seletor.innerHTML = '<option value="">Selecione o clube</option>';
+
+    const { data: clubes, error } = await supabaseClient
+        .from("clubes")
+        .select("id, nome")
+        .order("nome", { ascending: true });
+
+    if (error) {
+        alert("Erro ao carregar clubes: " + error.message);
+        return;
+    }
+
+    clubes.forEach(clube => {
+        seletor.innerHTML += `
+            <option value="${clube.id}">
+                ${clube.nome}
+            </option>
+        `;
+    });
+}
 async function salvarJogo() {
     const temporada_id = document.getElementById("temporadaJogo").value;
     const mandante_id = document.getElementById("mandanteJogo").value;
