@@ -1029,7 +1029,18 @@ async function salvarJogo() {
         alert("Preencha os gols das duas equipes ou deixe ambos vazios.");
         return;
     }
-
+    if (
+    golsMandante !== "" &&
+    (
+        !Number.isInteger(Number(golsMandante)) ||
+        Number(golsMandante) < 0 ||
+        !Number.isInteger(Number(golsVisitante)) ||
+        Number(golsVisitante) < 0
+    )
+) {
+    alert("Os gols devem ser números inteiros e não negativos.");
+    return;
+}
     const { error } = await supabaseClient
         .from("jogos")
         .insert([{
@@ -1088,8 +1099,6 @@ async function salvarJogo() {
         visitante.appendChild(opcaoVisitante);
     });
 }
-    carregarClubesNosSeletoresDeJogo();
-    carregarJogos();
 async function carregarClubesNoSeletor() {
     const seletor = document.getElementById("clubeJogador");
 
@@ -1352,6 +1361,18 @@ async function atualizarJogo() {
         alert("Preencha os gols das duas equipes ou deixe ambos vazios.");
         return;
     }
+    if (
+    golsMandante !== "" &&
+    (
+        !Number.isInteger(Number(golsMandante)) ||
+        Number(golsMandante) < 0 ||
+        !Number.isInteger(Number(golsVisitante)) ||
+        Number(golsVisitante) < 0
+    )
+) {
+    alert("Os gols devem ser números inteiros e não negativos.");
+    return;
+}
 
     const { error } = await supabaseClient
         .from("jogos")
@@ -2060,7 +2081,10 @@ async function carregarFasesParticipantes() {
         return;
     }
 
-    const { data: grupos, error: erroGrupos } = await supabaseClient
+    let grupos = [];
+
+if (grupoIds.length > 0) {
+    const { data, error: erroGrupos } = await supabaseClient
         .from("grupos")
         .select("id, nome")
         .in("id", grupoIds);
@@ -2069,6 +2093,9 @@ async function carregarFasesParticipantes() {
         lista.textContent = "Erro ao carregar grupos: " + erroGrupos.message;
         return;
     }
+
+    grupos = data || [];
+}
 
     participantes.forEach(participante => {
         const clube = clubes.find(c => c.id === participante.clube_id);
@@ -2430,6 +2457,11 @@ async function carregarCompeticoes() {
 
 seletor.innerHTML = '<option value="">Selecione uma competição</option>';
 
+if (!data || data.length === 0) {
+    lista.textContent = "Nenhuma competição cadastrada ainda.";
+    return;
+}
+
 data.forEach(competicao => {
     const opcao = document.createElement("option");
 
@@ -2438,11 +2470,6 @@ data.forEach(competicao => {
 
     seletor.appendChild(opcao);
 });
-    
-    if (!data || data.length === 0) {
-        lista.textContent = "Nenhuma competição cadastrada ainda.";
-        return;
-    }
 
     data.forEach(competicao => {
         const item = document.createElement("div");
