@@ -1114,6 +1114,7 @@ function criarJogoChaveamento2023(time1, placar1, time2, placar2, vencedor, pena
 
 // Busca os escudos nas páginas de referência dos próprios clubes.
 async function carregarEscudosCopaBrasil2023() {
+  console.log("Athlético-PR:", dados);
   const imagens = document.querySelectorAll("#historico-conteudo .chave-escudo");
 
   imagens.forEach(async imagem => {
