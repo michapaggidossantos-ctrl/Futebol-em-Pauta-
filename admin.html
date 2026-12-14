@@ -2115,9 +2115,62 @@ if (grupoIds.length > 0) {
             `Grupo: ${grupo ? grupo.nome : "Não definido"} | Posição: ${participante.posicao}`;
 
         item.appendChild(titulo);
-        item.appendChild(detalhes);
+item.appendChild(detalhes);
 
-        lista.appendChild(item);
+// Área dos botões
+const botoes = document.createElement("div");
+botoes.style.display = "flex";
+botoes.style.gap = "10px";
+botoes.style.marginTop = "10px";
+
+// Botão editar
+const btnEditar = document.createElement("button");
+btnEditar.textContent = "Editar";
+btnEditar.style.padding = "8px 14px";
+btnEditar.style.background = "#e7b52c";
+btnEditar.style.color = "#101b2d";
+btnEditar.style.border = "none";
+btnEditar.style.borderRadius = "6px";
+btnEditar.style.cursor = "pointer";
+
+// Botão excluir
+const btnExcluir = document.createElement("button");
+btnExcluir.textContent = "Excluir";
+btnExcluir.style.padding = "8px 14px";
+btnExcluir.style.background = "#dc3545";
+btnExcluir.style.color = "#ffffff";
+btnExcluir.style.border = "none";
+btnExcluir.style.borderRadius = "6px";
+btnExcluir.style.cursor = "pointer";
+
+botoes.appendChild(btnEditar);
+botoes.appendChild(btnExcluir);
+
+item.appendChild(botoes);
+        
+btnExcluir.onclick = async () => {
+    const confirmar = confirm(
+        `Deseja realmente excluir ${clube ? clube.nome : "este participante"} desta temporada?`
+    );
+
+    if (!confirmar) return;
+
+    const { error } = await supabaseClient
+        .from("participantes")
+        .delete()
+        .eq("id", participante.id);
+
+    if (error) {
+        alert("Erro ao excluir participante: " + error.message);
+        return;
+    }
+
+    alert("Participante excluído com sucesso!");
+    carregarParticipantes();
+};
+
+lista.appendChild(item);
+        
     });
 }
     async function carregarClubesParticipantes() {
