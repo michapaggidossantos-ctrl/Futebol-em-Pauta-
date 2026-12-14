@@ -834,6 +834,7 @@ document.getElementById("faseParticipante").addEventListener("change", function(
     carregarClubesNosSeletoresDeJogo();
     carregarJogos();
 }
+    let artilhariaEditandoId = null;
     async function salvarArtilharia() {
     const temporada_id = Number(document.getElementById("temporadaArtilharia").value);
     const jogador_id = Number(document.getElementById("jogadorArtilharia").value);
@@ -857,7 +858,22 @@ document.getElementById("faseParticipante").addEventListener("change", function(
         return;
     }
 
-    const { error } = await supabaseClient
+    let resultado;
+
+if (artilhariaEditandoId !== null) {
+    resultado = await supabaseClient
+        .from("artilharia")
+        .update({
+            temporada_id,
+            jogador_id,
+            clube_id,
+            gols,
+            assistencias,
+            jogos
+        })
+        .eq("id", artilhariaEditandoId);
+} else {
+    resultado = await supabaseClient
         .from("artilharia")
         .insert([{
             temporada_id,
@@ -867,13 +883,22 @@ document.getElementById("faseParticipante").addEventListener("change", function(
             assistencias,
             jogos
         }]);
+}
+
+const { error } = resultado;
 
     if (error) {
         alert("Erro ao salvar artilharia: " + error.message);
         return;
     }
 
+    if (artilhariaEditandoId !== null) {
+    alert("Estatísticas atualizadas com sucesso!");
+} else {
     alert("Estatísticas cadastradas com sucesso!");
+}
+
+artilhariaEditandoId = null;
 
     document.getElementById("golsArtilharia").value = "";
     document.getElementById("assistenciasArtilharia").value = "";
@@ -890,6 +915,9 @@ document.getElementById("faseParticipante").addEventListener("change", function(
         .from("artilharia")
         .select(`
             id,
+            temporada_id,
+            jogador_id,
+            clube_id,
             gols,
             assistencias,
             jogos,
@@ -928,11 +956,78 @@ document.getElementById("faseParticipante").addEventListener("change", function(
         estatisticas.textContent =
             `Gols: ${registro.gols} | Assistências: ${registro.assistencias} | Jogos: ${registro.jogos}`;
 
-        card.appendChild(titulo);
-        card.appendChild(detalhes);
-        card.appendChild(estatisticas);
+       
+card.appendChild(titulo);
+card.appendChild(detalhes);
+card.appendChild(estatisticas);
 
-        lista.appendChild(card);
+// Área dos botões
+const botoes = document.createElement("div");
+botoes.style.display = "flex";
+botoes.style.gap = "10px";
+botoes.style.marginTop = "10px";
+
+// Botão editar
+const btnEditar = document.createElement("button");
+btnEditar.textContent = "Editar";
+btnEditar.style.padding = "8px 14px";
+btnEditar.style.background = "#e7b52c";
+btnEditar.style.color = "#101b2d";
+btnEditar.style.border = "none";
+btnEditar.style.borderRadius = "6px";
+btnEditar.style.cursor = "pointer";
+
+btnEditar.onclick = () => {
+    document.getElementById("temporadaArtilharia").value = registro.temporada_id;
+    document.getElementById("jogadorArtilharia").value = registro.jogador_id;
+    document.getElementById("clubeArtilharia").value = registro.clube_id;
+
+    document.getElementById("golsArtilharia").value = registro.gols;
+    document.getElementById("assistenciasArtilharia").value = registro.assistencias;
+    document.getElementById("jogosArtilharia").value = registro.jogos;
+
+    artilhariaEditandoId = registro.id;
+
+    alert("Dados carregados! Altere as informações e clique em salvar.");
+};
+
+// Botão excluir
+const btnExcluir = document.createElement("button");
+btnExcluir.textContent = "Excluir";
+btnExcluir.style.padding = "8px 14px";
+btnExcluir.style.background = "#dc3545";
+btnExcluir.style.color = "#ffffff";
+btnExcluir.style.border = "none";
+btnExcluir.style.borderRadius = "6px";
+btnExcluir.style.cursor = "pointer";
+
+btnExcluir.onclick = async () => {
+    const confirmar = confirm(
+        `Deseja excluir as estatísticas de ${registro.jogadores?.nome || "este jogador"}?`
+    );
+
+    if (!confirmar) return;
+
+    const { error } = await supabaseClient
+        .from("artilharia")
+        .delete()
+        .eq("id", registro.id);
+
+    if (error) {
+        alert("Erro ao excluir registro: " + error.message);
+        return;
+    }
+
+    alert("Registro excluído com sucesso!");
+    carregarArtilharia();
+};
+
+botoes.appendChild(btnEditar);
+botoes.appendChild(btnExcluir);
+
+card.appendChild(botoes);
+lista.appendChild(card);
+
     });
 }
 async function carregarTemporadasArtilharia() {
