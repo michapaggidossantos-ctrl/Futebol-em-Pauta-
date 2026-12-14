@@ -262,7 +262,7 @@ footer {
 <section id="areaNoticias" style="display:none; max-width:1000px; margin:45px auto; padding:20px;">
 
     <div class="boas-vindas">
-        <button class="sair" onclick="voltarPainel()">Voltar ao painel</button>
+        <button class="sair" onclick="()">Voltar ao painel</button>
 
         <h2 style="margin-top:20px;">Gerenciar notícias</h2>
         <p>Cadastre, edite e publique notícias do Futebol em Pauta.</p>
@@ -1004,29 +1004,6 @@ async function carregarTemporadasArtilharia() {
         `;
     });
 }
-    async function carregarClubesArtilharia() {
-    const seletor = document.getElementById("clubeArtilharia");
-
-    seletor.innerHTML = '<option value="">Selecione o clube</option>';
-
-    const { data: clubes, error } = await supabaseClient
-        .from("clubes")
-        .select("id, nome")
-        .order("nome", { ascending: true });
-
-    if (error) {
-        alert("Erro ao carregar clubes: " + error.message);
-        return;
-    }
-
-    clubes.forEach(clube => {
-        seletor.innerHTML += `
-            <option value="${clube.id}">
-                ${clube.nome}
-            </option>
-        `;
-    });
-}
 async function salvarJogo() {
     const temporada_id = document.getElementById("temporadaJogo").value;
     const mandante_id = document.getElementById("mandanteJogo").value;
@@ -1080,37 +1057,6 @@ async function salvarJogo() {
     document.getElementById("dataJogo").value = "";
 
     carregarJogos();
-}
-
-async function carregarClubesNosSeletoresDeJogo() {
-    const mandante = document.getElementById("mandanteJogo");
-    const visitante = document.getElementById("visitanteJogo");
-
-    mandante.innerHTML = '<option value="">Selecione o mandante</option>';
-    visitante.innerHTML = '<option value="">Selecione o visitante</option>';
-
-    const { data: clubes, error } = await supabaseClient
-        .from("clubes")
-        .select("id, nome")
-        .order("nome", { ascending: true });
-
-    if (error) {
-        alert("Erro ao carregar clubes: " + error.message);
-        return;
-    }
-
-    clubes.forEach(clube => {
-        const opcaoMandante = document.createElement("option");
-        opcaoMandante.value = clube.id;
-        opcaoMandante.textContent = clube.nome;
-
-        const opcaoVisitante = document.createElement("option");
-        opcaoVisitante.value = clube.id;
-        opcaoVisitante.textContent = clube.nome;
-
-        mandante.appendChild(opcaoMandante);
-        visitante.appendChild(opcaoVisitante);
-    });
 }
         async function carregarClubesNosSeletoresDeJogo() {
     const mandante = document.getElementById("mandanteJogo");
@@ -1670,6 +1616,9 @@ function voltarPainel() {
     document.getElementById("areaJogos").style.display = "none";
     document.getElementById("areaTemporadas").style.display = "none";
     document.getElementById("areaClubes").style.display = "none";
+    document.getElementById("areaFasesGrupos").style.display = "none";
+    document.getElementById("areaArtilharia").style.display = "none";
+
     document.getElementById("painel").style.display = "block";
 }
 
@@ -2017,28 +1966,6 @@ async function carregarFasesParticipantes() {
         const opcao = document.createElement("option");
         opcao.value = grupo.id;
         opcao.textContent = grupo.nome;
-        seletor.appendChild(opcao);
-    });
-}
-    async function carregarClubesParticipantes() {
-    const seletor = document.getElementById("clubeParticipante");
-
-    seletor.innerHTML = '<option value="">Selecione o clube</option>';
-
-    const { data: clubes, error } = await supabaseClient
-        .from("clubes")
-        .select("id, nome")
-        .order("nome", { ascending: true });
-
-    if (error) {
-        alert("Erro ao carregar clubes: " + error.message);
-        return;
-    }
-
-    clubes.forEach(clube => {
-        const opcao = document.createElement("option");
-        opcao.value = clube.id;
-        opcao.textContent = clube.nome;
         seletor.appendChild(opcao);
     });
 }
@@ -2620,7 +2547,7 @@ async function salvarNoticia() {
         conteudo: conteudo,
         imagem_url: imagem,
         status: status,
-        data_publicacao: status === "publicada"
+        data_publicacao: status === "publicado"
             ? new Date().toISOString()
             : null
     };
