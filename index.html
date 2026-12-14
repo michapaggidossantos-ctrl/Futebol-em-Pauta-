@@ -1351,7 +1351,7 @@ function mostrarTemporadas(nomeCompeticao) {
   const ano2024 = document.createElement("button");
   ano2024.className = "ano-item";
   ano2024.textContent = "2024";
-  ano2024.onclick = () => mostrarTemporada2024(nomeCompeticao);
+  ano2024.onclick = () => (nomeCompeticao);
   anos.appendChild(ano2024);
 
   areaHistorico.appendChild(anos);
@@ -1470,7 +1470,7 @@ function mostrarTemporada2024(nomeCompeticao) {
     "Copa Brazuca":"Copa Brazuca",
     "Copa BR":"Copa BR",
     "Super Taça":"Super Taça",
-    "UEFA Champions League":"UEFA Champions League",
+    "Champions League":"UEFA Champions League",
     "Mundial de Clubes":"Mundial de Clubes"
   };
 
