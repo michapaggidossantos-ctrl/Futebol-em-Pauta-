@@ -1075,7 +1075,7 @@ const paginasEscudos2023 = {
   "São Paulo": { idioma: "pt", pagina: "São Paulo Futebol Clube" },
   "Fortaleza": { idioma: "pt", pagina: "Fortaleza Esporte Clube" },
   "RB Bragantino": { idioma: "pt", pagina: "Red Bull Bragantino" },
-  "Athlético-PR": { idioma: "pt", pagina: "Club Athlético Paranaense" },
+  "Athlético-PR": { idioma: "pt", pagina: "Athletico Paranaense" },
   "Corinthians": { idioma: "pt", pagina: "Sport Club Corinthians Paulista" },
   "Cuiabá": { idioma: "pt", pagina: "Cuiabá Esporte Clube" },
   "Palmeiras": { idioma: "pt", pagina: "Sociedade Esportiva Palmeiras" },
@@ -1114,7 +1114,6 @@ function criarJogoChaveamento2023(time1, placar1, time2, placar2, vencedor, pena
 
 // Busca os escudos nas páginas de referência dos próprios clubes.
 async function carregarEscudosCopaBrasil2023() {
-  console.log("Athlético-PR:", dados);
   const imagens = document.querySelectorAll("#historico-conteudo .chave-escudo");
 
   imagens.forEach(async imagem => {
