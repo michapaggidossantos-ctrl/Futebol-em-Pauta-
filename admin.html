@@ -251,7 +251,12 @@ footer {
     <h3>Campanhas dos Clubes</h3>
     <p>Registrar vitórias, empates, derrotas e pontuação por temporada.</p>
 </div>
-
+            
+<div class="item" onclick="abrirImportacaoHistorico()" style="cursor:pointer;">
+    <h3>Importar histórico</h3>
+    <p>Importar campanhas dos clubes a partir dos dados históricos.</p>
+</div>
+            
             <div class="item" onclick="abrirArtilharia()" style="cursor:pointer;">
     <h3>Artilharia</h3>
     <p>Gols e assistências.</p>
@@ -603,7 +608,26 @@ footer {
     <div id="listaCampanhas"></div>
 
 </div>
+<div id="areaImportacaoHistorico" style="display:none;">
 
+    <h2>Importar histórico de campanhas</h2>
+
+    <button onclick="voltarPainel()">Voltar ao painel</button>
+
+    <hr>
+
+    <p>
+        Selecione a temporada para analisar os dados históricos
+        e calcular as campanhas dos clubes.
+    </p>
+
+    <button onclick="analisarHistorico(2023)">Analisar temporada 2023</button>
+
+    <button onclick="analisarHistorico(2024)">Analisar temporada 2024</button>
+
+    <div id="resultadoImportacao" style="margin-top:25px;"></div>
+
+</div>
 </main>
 
 <footer>
@@ -782,6 +806,18 @@ async function abrirCampanhas() {
     await carregarTemporadasCampanha();
     await carregarClubesCampanha();
     await carregarCampanhas();
+}
+    async function abrirImportacaoHistorico() {
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCompeticoes").style.display = "none";
+    document.getElementById("areaTemporadas").style.display = "none";
+    document.getElementById("areaClubes").style.display = "none";
+    document.getElementById("areaJogadores").style.display = "none";
+    document.getElementById("areaFasesGrupos").style.display = "none";
+    document.getElementById("areaArtilharia").style.display = "none";
+    document.getElementById("areaCampanhas").style.display = "none";
+    document.getElementById("areaImportacaoHistorico").style.display = "block";
 }
     async function abrirArtilharia() {
     document.getElementById("painel").style.display = "none";
