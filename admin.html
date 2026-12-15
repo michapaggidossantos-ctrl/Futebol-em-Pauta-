@@ -251,6 +251,11 @@ footer {
     <h3>Fases e grupos</h3>
     <p>Organização das competições.</p>
 </div>
+            
+<div class="item" onclick="abrirCampanhas()" style="cursor:pointer;">
+    <h3>Campanhas dos Clubes</h3>
+    <p>Registrar vitórias, empates, derrotas e pontuação por temporada.</p>
+</div>
 
             <div class="item" onclick="abrirArtilharia()" style="cursor:pointer;">
     <h3>Artilharia</h3>
@@ -645,6 +650,44 @@ footer {
     <div id="listaArtilharia"></div>
 
 </div>
+
+<div id="areaCampanhas" style="display:none;">
+
+    <h2>Gerenciar Campanhas dos Clubes</h2>
+
+    <button onclick="voltarPainel()">Voltar ao painel</button>
+
+    <hr>
+
+    <h3>Registrar campanha</h3>
+
+    <label>Temporada</label>
+    <select id="temporadaCampanha">
+        <option value="">Selecione a temporada</option>
+    </select>
+
+    <label>Clube</label>
+    <select id="clubeCampanha">
+        <option value="">Selecione o clube</option>
+    </select>
+
+    <input type="number" id="vitoriasCampanha" min="0" value="0" oninput="calcularPontosCampanha()">
+<input type="number" id="empatesCampanha" min="0" value="0" oninput="calcularPontosCampanha()">
+<input type="number" id="derrotasCampanha" min="0" value="0" oninput="calcularPontosCampanha()">
+
+    <p id="pontosCampanha">
+        Pontuação calculada: 0 pontos
+    </p>
+
+    <button onclick="salvarCampanha()">Salvar campanha</button>
+
+    <hr>
+
+    <h3>Campanhas cadastradas</h3>
+    <div id="listaCampanhas"></div>
+
+</div>
+
 </main>
 
 <footer>
@@ -732,6 +775,7 @@ async function sair() {
    
 function abrirNoticias() {
     document.getElementById("painel").style.display = "none";
+    document.getElementById("areaCampanhas").style.display = "none";
     document.getElementById("areaNoticias").style.display = "block";
     carregarNoticias();
 }
@@ -740,6 +784,7 @@ function abrirNoticias() {
 function abrirCompeticoes() {
     document.getElementById("painel").style.display = "none";
     document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCampanhas").style.display = "none";
     document.getElementById("areaCompeticoes").style.display = "block";
     carregarCompeticoes();
     carregarTemporadas();
@@ -760,6 +805,7 @@ function abrirClubes() {
     document.getElementById("areaNoticias").style.display = "none";
     document.getElementById("areaCompeticoes").style.display = "none";
     document.getElementById("areaTemporadas").style.display = "none";
+    document.getElementById("areaCampanhas").style.display = "none";
     document.getElementById("areaClubes").style.display = "block";
 
        carregarClubes();
@@ -771,6 +817,7 @@ function abrirJogadores() {
     document.getElementById("areaCompeticoes").style.display = "none";
     document.getElementById("areaTemporadas").style.display = "none";
     document.getElementById("areaClubes").style.display = "none";
+    document.getElementById("areaCampanhas").style.display = "none";
     document.getElementById("areaJogadores").style.display = "block";
 
     carregarClubesNoSeletor();
@@ -786,6 +833,7 @@ async function abrirFasesGrupos() {
     document.getElementById("areaClubes").style.display = "none";
     document.getElementById("areaJogadores").style.display = "none";
     document.getElementById("areaJogos").style.display = "none";
+    document.getElementById("areaCampanhas").style.display = "none";
     document.getElementById("areaFasesGrupos").style.display = "block";
 
     await carregarTemporadasNoSeletorDeFase();
@@ -805,6 +853,22 @@ document.getElementById("temporadaParticipante").addEventListener("change", func
 document.getElementById("faseParticipante").addEventListener("change", function() {
     carregarGruposParticipantes();
 });
+async function abrirCampanhas() {
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("areaNoticias").style.display = "none";
+    document.getElementById("areaCompeticoes").style.display = "none";
+    document.getElementById("areaTemporadas").style.display = "none";
+    document.getElementById("areaClubes").style.display = "none";
+    document.getElementById("areaJogadores").style.display = "none";
+    document.getElementById("areaJogos").style.display = "none";
+    document.getElementById("areaFasesGrupos").style.display = "none";
+    document.getElementById("areaArtilharia").style.display = "none";
+    document.getElementById("areaCampanhas").style.display = "block";
+
+    await carregarTemporadasCampanha();
+    await carregarClubesCampanha();
+    await carregarCampanhas();
+}
     async function abrirArtilharia() {
     document.getElementById("painel").style.display = "none";
     document.getElementById("areaNoticias").style.display = "none";
@@ -814,6 +878,7 @@ document.getElementById("faseParticipante").addEventListener("change", function(
     document.getElementById("areaJogadores").style.display = "none";
     document.getElementById("areaJogos").style.display = "none";
     document.getElementById("areaFasesGrupos").style.display = "none";
+    document.getElementById("areaCampanhas").style.display = "none";
     document.getElementById("areaArtilharia").style.display = "block";
 
     await carregarTemporadasArtilharia();
@@ -828,6 +893,7 @@ document.getElementById("faseParticipante").addEventListener("change", function(
     document.getElementById("areaTemporadas").style.display = "none";
     document.getElementById("areaClubes").style.display = "none";
     document.getElementById("areaJogadores").style.display = "none";
+    document.getElementById("areaCampanhas").style.display = "none";
     document.getElementById("areaJogos").style.display = "block";
 
     carregarTemporadasNoSeletorDeJogo();
@@ -1053,6 +1119,65 @@ async function carregarTemporadasArtilharia() {
         `;
     });
 }
+async function carregarTemporadasCampanha() {
+    const seletor = document.getElementById("temporadaCampanha");
+
+    seletor.innerHTML = '<option value="">Selecione a temporada</option>';
+
+    const { data, error } = await supabaseClient
+        .from("Temporadas")
+        .select("id, ano")
+        .order("ano", { ascending: false });
+
+    if (error) {
+        alert("Erro ao carregar temporadas: " + error.message);
+        return;
+    }
+
+    data.forEach(temporada => {
+        seletor.innerHTML += `
+            <option value="${temporada.id}">
+                ${temporada.ano}
+            </option>
+        `;
+    });
+}
+
+async function carregarClubesCampanha() {
+    const seletor = document.getElementById("clubeCampanha");
+
+    seletor.innerHTML = '<option value="">Selecione o clube</option>';
+
+    const { data, error } = await supabaseClient
+        .from("clubes")
+        .select("id, nome")
+        .order("nome");
+
+    if (error) {
+        alert("Erro ao carregar clubes: " + error.message);
+        return;
+    }
+
+    data.forEach(clube => {
+        seletor.innerHTML += `
+            <option value="${clube.id}">
+                ${clube.nome}
+            </option>
+        `;
+    });
+}
+function calcularPontosCampanha() {
+    const vitorias = Number(document.getElementById("vitoriasCampanha").value) || 0;
+    const empates = Number(document.getElementById("empatesCampanha").value) || 0;
+    const derrotas = Number(document.getElementById("derrotasCampanha").value) || 0;
+
+    const pontos = (vitorias * 10) + (empates * 3) - (derrotas * 5);
+
+    document.getElementById("pontosCampanha").textContent =
+        `Pontuação calculada: ${pontos} pontos`;
+
+    return pontos;
+}
     async function carregarJogadoresArtilharia() {
     const seletor = document.getElementById("jogadorArtilharia");
 
@@ -1076,6 +1201,133 @@ async function carregarTemporadasArtilharia() {
         `;
     });
 }
+
+async function salvarCampanha() {
+    const temporada_id = Number(document.getElementById("temporadaCampanha").value);
+    const clube_id = Number(document.getElementById("clubeCampanha").value);
+
+    const vitorias = Number(document.getElementById("vitoriasCampanha").value);
+    const empates = Number(document.getElementById("empatesCampanha").value);
+    const derrotas = Number(document.getElementById("derrotasCampanha").value);
+
+    if (!temporada_id || !clube_id) {
+        alert("Selecione a temporada e o clube.");
+        return;
+    }
+
+    if (
+        !Number.isInteger(vitorias) || vitorias < 0 ||
+        !Number.isInteger(empates) || empates < 0 ||
+        !Number.isInteger(derrotas) || derrotas < 0
+    ) {
+        alert("Informe resultados válidos.");
+        return;
+    }
+
+    const { data: jogos, error: erroJogos } = await supabaseClient
+        .from("jogos")
+        .select("id")
+        .eq("temporada_id", temporada_id)
+        .or(`mandante_id.eq.${clube_id},visitante_id.eq.${clube_id}`);
+
+    if (erroJogos) {
+        alert("Erro ao verificar jogos: " + erroJogos.message);
+        return;
+    }
+
+    if (jogos && jogos.length > 0) {
+        alert("Este clube já possui jogos individuais nesta temporada. Não é possível cadastrar uma campanha para evitar duplicidade de pontuação.");
+        return;
+    }
+
+    const pontos_calculados =
+        (vitorias * 10) + (empates * 3) - (derrotas * 5);
+
+    const { error } = await supabaseClient
+        .from("campanhas_clubes")
+        .insert([{
+            temporada_id,
+            clube_id,
+            vitorias,
+            empates,
+            derrotas,
+            pontos_calculados
+        }]);
+
+    if (error) {
+        alert("Erro ao salvar campanha: " + error.message);
+        return;
+    }
+
+    alert("Campanha cadastrada com sucesso!");
+
+    document.getElementById("vitoriasCampanha").value = 0;
+    document.getElementById("empatesCampanha").value = 0;
+    document.getElementById("derrotasCampanha").value = 0;
+
+    calcularPontosCampanha();
+    await carregarCampanhas();
+}
+
+async function carregarCampanhas() {
+    const lista = document.getElementById("listaCampanhas");
+
+    lista.innerHTML = "<p>Carregando campanhas...</p>";
+
+    const { data, error } = await supabaseClient
+        .from("campanhas_clubes")
+        .select(`
+            id,
+            temporada_id,
+            clube_id,
+            vitorias,
+            empates,
+            derrotas,
+            pontos_calculados,
+            clubes (nome),
+            Temporadas (ano)
+        `)
+        .order("pontos_calculados", { ascending: false });
+
+    if (error) {
+        console.error("Erro ao carregar campanhas:", error);
+        lista.textContent = "Erro ao carregar campanhas: " + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        lista.textContent = "Nenhuma campanha cadastrada ainda.";
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    data.forEach(registro => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = registro.clubes?.nome || "Clube não encontrado";
+
+        const detalhes = document.createElement("p");
+        detalhes.textContent = `Temporada: ${registro.Temporadas?.ano || "Não informada"}`;
+
+        const resultados = document.createElement("p");
+        resultados.textContent =
+            `Vitórias: ${registro.vitorias} | Empates: ${registro.empates} | Derrotas: ${registro.derrotas}`;
+
+        const pontos = document.createElement("p");
+        pontos.textContent = `Pontuação: ${registro.pontos_calculados} pontos`;
+
+        card.appendChild(titulo);
+        card.appendChild(detalhes);
+        card.appendChild(resultados);
+        card.appendChild(pontos);
+
+        lista.appendChild(card);
+    });
+}
+
     async function carregarClubesArtilharia() {
     const seletor = document.getElementById("clubeArtilharia");
 
@@ -1734,6 +1986,7 @@ function voltarPainel() {
     document.getElementById("areaClubes").style.display = "none";
     document.getElementById("areaFasesGrupos").style.display = "none";
     document.getElementById("areaArtilharia").style.display = "none";
+    document.getElementById("areaCampanhas").style.display = "none";
 
     document.getElementById("painel").style.display = "block";
 }
