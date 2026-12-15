@@ -1316,7 +1316,7 @@ function mostrarHistoricoInicio() {
     const card = document.createElement("button");
     card.className = "historico-card";
     card.innerHTML = `<strong>${nome}</strong><span>Consultar temporadas</span>`;
-    card.onclick = () => (nome);
+    card.onclick = () => mostrarTemporadas(nome);
     lista.appendChild(card);
   });
 
