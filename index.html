@@ -242,7 +242,29 @@ footer{background:#101b2d;color:#c8d0dc;text-align:center;padding:30px 15px;marg
 footer strong{color:white}
 [hidden]{display:none!important}
     /* RANKING HISTÓRICO */
+.ranking-temporadas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
 
+.ranking-temporadas button {
+  padding: 12px 25px;
+  background: #1c2d48;
+  color: white;
+  border: 1px solid #344966;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.ranking-temporadas button:hover {
+  background: #e7b52c;
+  color: #101b2d;
+  border-color: #e7b52c;
+}
 .ranking-linha {
   display: flex;
   align-items: center;
@@ -501,9 +523,15 @@ footer strong{color:white}
     Classificação geral dos clubes conforme resultados e títulos conquistados.
   </p>
 
-  <div id="ranking-conteudo">
-    <p>Carregando ranking...</p>
-  </div>
+  <div class="ranking-temporadas">
+    <button onclick="carregarRankingHistorico()">GERAL</button>
+    <button onclick="carregarRankingTemporada(2023)">2023</button>
+    <button onclick="carregarRankingTemporada(2024)">2024</button>
+</div>
+
+<div id="ranking-conteudo">
+    <p>Selecione uma temporada.</p>
+</div>
 
 </section>
 <footer>
@@ -1699,6 +1727,59 @@ async function carregarRankingHistorico() {
         const escudo = document.createElement("img");
         escudo.className = "ranking-escudo";
         escudo.src = escudos.get(String(clube.clube_id)) || "";
+        escudo.alt = `Escudo do ${clube.clube}`;
+        escudo.onerror = () => escudo.style.display = "none";
+
+        const nome = document.createElement("span");
+        nome.className = "ranking-clube";
+        nome.textContent = clube.clube;
+
+        const pontos = document.createElement("strong");
+        pontos.className = "ranking-pontos";
+        pontos.textContent = `${clube.pontuacao_total} pontos`;
+
+        linha.append(posicao, escudo, nome, pontos);
+        container.appendChild(linha);
+    });
+}
+  async function carregarRankingTemporada(ano) {
+    const container = document.getElementById("ranking-conteudo");
+
+    if (!container || !supabaseClient) return;
+
+    container.textContent = `Carregando ranking de ${ano}...`;
+
+    const { data, error } = await supabaseClient
+        .from("ranking_pontuacao_temporadas")
+        .select("clube_id, clube, escudo_url, pontuacao_total")
+        .eq("ano", ano)
+        .order("pontuacao_total", { ascending: false })
+        .order("clube", { ascending: true });
+
+    if (error) {
+        console.error("Erro ao carregar ranking:", error);
+        container.textContent = `Erro ao carregar o ranking de ${ano}.`;
+        return;
+    }
+
+    container.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        container.textContent = `Nenhum clube encontrado em ${ano}.`;
+        return;
+    }
+
+    data.forEach((clube, index) => {
+        const linha = document.createElement("div");
+        linha.className = "ranking-linha";
+
+        const posicao = document.createElement("strong");
+        posicao.className = "ranking-posicao";
+        posicao.textContent = `${index + 1}º`;
+
+        const escudo = document.createElement("img");
+        escudo.className = "ranking-escudo";
+        escudo.src = clube.escudo_url || "";
         escudo.alt = `Escudo do ${clube.clube}`;
         escudo.onerror = () => escudo.style.display = "none";
 
