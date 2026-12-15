@@ -627,6 +627,12 @@ footer {
 
     <div id="resultadoImportacao" style="margin-top:25px;"></div>
 
+    <iframe
+    id="iframeHistorico"
+    src="./index.html"
+    style="display:none;">
+</iframe>
+
 </div>
 </main>
 
@@ -818,6 +824,31 @@ async function abrirCampanhas() {
     document.getElementById("areaArtilharia").style.display = "none";
     document.getElementById("areaCampanhas").style.display = "none";
     document.getElementById("areaImportacaoHistorico").style.display = "block";
+}
+    function analisarHistorico(ano) {
+    const iframe = document.getElementById("iframeHistorico");
+
+    if (!iframe || !iframe.contentWindow) {
+        alert("Não foi possível acessar o histórico do site.");
+        return;
+    }
+
+    const historico = iframe.contentWindow["historico" + ano];
+
+    if (!historico || !Array.isArray(historico)) {
+        alert("Histórico de " + ano + " não encontrado.");
+        return;
+    }
+
+    const resultado = document.getElementById("resultadoImportacao");
+
+    resultado.innerHTML = `
+        <h3>Histórico de ${ano} encontrado!</h3>
+        <p>Competições identificadas: ${historico.length}</p>
+        <ul>
+            ${historico.map(comp => `<li>${comp.nome}</li>`).join("")}
+        </ul>
+    `;
 }
     async function abrirArtilharia() {
     document.getElementById("painel").style.display = "none";
