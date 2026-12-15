@@ -242,11 +242,6 @@ footer {
     <p>Cadastro de jogadores.</p>
 </div>
 
-         <div class="item" onclick="abrirJogos()" style="cursor:pointer;">
-    <h3>Jogos</h3>
-    <p>Partidas e resultados.</p>
-</div>
-
            <div class="item" onclick="abrirFasesGrupos()" style="cursor:pointer;">
     <h3>Fases e grupos</h3>
     <p>Organização das competições.</p>
@@ -435,85 +430,6 @@ footer {
     </div>
 
 </section>
-
-<div id="areaJogos" style="display:none;">
-
-    <h2>Gerenciar Jogos</h2>
-
-    <button onclick="voltarPainel()">Voltar ao painel</button>
-
-    <hr>
-
-    <h3>Cadastrar partida</h3>
-
-    <label>Temporada</label>
-    <select id="temporadaJogo">
-        <option value="">Selecione a temporada</option>
-    </select>
-
-    <label>Mandante</label>
-    <select id="mandanteJogo">
-        <option value="">Selecione o mandante</option>
-    </select>
-
-    <label>Visitante</label>
-    <select id="visitanteJogo">
-        <option value="">Selecione o visitante</option>
-    </select>
-
-    <label>Gols do mandante</label>
-    <input type="number" id="golsMandante" min="0" placeholder="Ex: 2">
-
-    <label>Gols do visitante</label>
-    <input type="number" id="golsVisitante" min="0" placeholder="Ex: 1">
-
-    <label>Rodada ou fase</label>
-    <input type="text" id="faseJogo" placeholder="Ex: 1ª rodada ou Final">
-
-    <label>Data da partida</label>
-    <input type="date" id="dataJogo">
-
-    <button onclick="salvarJogo()">Salvar partida</button>
-
-    <hr>
-
-    <h3>Partidas cadastradas</h3>
-
-    <div id="listaJogos"></div>
-
-<div id="formularioEdicaoJogo" style="display:none; margin-top:25px; padding:20px; background:#f1f3f6; border-radius:10px;">
-
-    <h3>Editar partida</h3>
-
-    <input type="hidden" id="editarIdJogo">
-
-    <label>Temporada</label>
-    <select id="editarTemporadaJogo"></select>
-
-    <label>Mandante</label>
-    <select id="editarMandanteJogo"></select>
-
-    <label>Visitante</label>
-    <select id="editarVisitanteJogo"></select>
-
-    <label>Gols do mandante</label>
-    <input type="number" id="editarGolsMandante" min="0">
-
-    <label>Gols do visitante</label>
-    <input type="number" id="editarGolsVisitante" min="0">
-
-    <label>Rodada ou fase</label>
-    <input type="text" id="editarFaseJogo">
-
-    <label>Data da partida</label>
-    <input type="date" id="editarDataJogo">
-
-    <button onclick="atualizarJogo()">Salvar alterações</button>
-    <button onclick="cancelarEdicaoJogo()">Cancelar</button>
-
-</div>
-
-</div>
     
 <div id="areaFasesGrupos" style="display:none;">
 
