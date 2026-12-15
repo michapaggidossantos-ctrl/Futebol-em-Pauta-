@@ -241,6 +241,75 @@ nav button:hover{color:#e7b52c}
 footer{background:#101b2d;color:#c8d0dc;text-align:center;padding:30px 15px;margin-top:50px;font-size:13px}
 footer strong{color:white}
 [hidden]{display:none!important}
+    /* RANKING HISTÓRICO */
+
+.ranking-linha {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 18px;
+  margin: 9px 0;
+  background: #1c2d48;
+  border: 1px solid #344966;
+  border-radius: 7px;
+  transition: .2s;
+}
+
+.ranking-linha:hover {
+  background: #294263;
+  border-color: #e7b52c;
+}
+
+.ranking-posicao {
+  min-width: 35px;
+  color: #e7b52c;
+  font-size: 18px;
+}
+
+.ranking-escudo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  padding: 3px;
+}
+
+.ranking-clube {
+  flex: 1;
+  font-weight: bold;
+  color: white;
+}
+
+.ranking-pontos {
+  color: #e7b52c;
+  white-space: nowrap;
+}
+
+@media(max-width:600px) {
+  .ranking-linha {
+    gap: 9px;
+    padding: 12px 9px;
+  }
+
+  .ranking-escudo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ranking-posicao {
+    min-width: 27px;
+    font-size: 15px;
+  }
+
+  .ranking-clube {
+    font-size: 13px;
+  }
+
+  .ranking-pontos {
+    font-size: 12px;
+  }
+}
 
 /* HISTÓRICO */
 .historico-opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:22px}
@@ -314,6 +383,7 @@ footer strong{color:white}
   <button onclick="abrirPagina('serie-c')">SÉRIE C</button>
   <button onclick="abrirPagina('serie-d')">SÉRIE D</button>
   <button onclick="abrirPagina('historico')">HISTÓRICO</button>
+  <button onclick="abrirPagina('ranking')">RANKING HISTÓRICO</button>
 </nav>
 
 <main id="inicio" class="container">
@@ -418,7 +488,24 @@ footer strong{color:white}
   <p>Consulte as temporadas anteriores do universo Futebol em Pauta.</p>
   <div id="historico-conteudo"></div>
 </section>
+<!-- RANKING HISTÓRICO -->
+<section id="ranking" class="pagina-competicao" hidden>
 
+  <button class="voltar" onclick="abrirPagina('inicio')">
+    ← Voltar ao início
+  </button>
+
+  <h2>RANKING HISTÓRICO DOS CLUBES</h2>
+
+  <p>
+    Classificação geral dos clubes conforme resultados e títulos conquistados.
+  </p>
+
+  <div id="ranking-conteudo">
+    <p>Carregando ranking...</p>
+  </div>
+
+</section>
 <footer>
   <strong>FUTEBOL EM PAUTA</strong>
   <p>O futebol tem uma nova casa.</p>
@@ -509,6 +596,9 @@ window.abrirPagina = function(id) {
   });
 
   window.scrollTo(0, 0);
+  if (id === "ranking") {
+    carregarRankingHistorico();
+}
 };
 
 // DADOS DA SÉRIE A — TEMPORADA 2038
@@ -1556,7 +1646,74 @@ function mostrarTemporada2024(nomeCompeticao) {
 
 // INICIAR HISTÓRICO
 mostrarHistoricoInicio();
+async function carregarRankingHistorico() {
+    const container = document.getElementById("ranking-conteudo");
 
+    if (!container) return;
+
+    if (!supabaseClient) {
+        container.textContent = "Não foi possível conectar ao banco de dados.";
+        return;
+    }
+
+    container.textContent = "Carregando ranking...";
+
+    const { data: ranking, error } = await supabaseClient
+        .from("ranking_pontuacao_clubes")
+        .select("clube_id, clube, pontuacao_total")
+        .order("pontuacao_total", { ascending: false });
+
+    if (error) {
+        console.error("Erro ao carregar ranking:", error);
+        container.textContent = "Erro ao carregar o ranking.";
+        return;
+    }
+
+    const { data: clubes, error: erroClubes } = await supabaseClient
+        .from("clubes")
+        .select("id, escudo_url");
+
+    if (erroClubes) {
+        console.error("Erro ao carregar escudos:", erroClubes);
+    }
+
+    const escudos = new Map(
+        (clubes || []).map(clube => [String(clube.id), clube.escudo_url])
+    );
+
+    container.innerHTML = "";
+
+    if (!ranking || ranking.length === 0) {
+        container.textContent = "Nenhum clube encontrado no ranking.";
+        return;
+    }
+
+    ranking.forEach((clube, index) => {
+        const linha = document.createElement("div");
+        linha.className = "ranking-linha";
+
+        const posicao = document.createElement("strong");
+        posicao.className = "ranking-posicao";
+        posicao.textContent = `${index + 1}º`;
+
+        const escudo = document.createElement("img");
+        escudo.className = "ranking-escudo";
+        escudo.src = escudos.get(String(clube.clube_id)) || "";
+        escudo.alt = `Escudo do ${clube.clube}`;
+        escudo.onerror = () => escudo.style.display = "none";
+
+        const nome = document.createElement("span");
+        nome.className = "ranking-clube";
+        nome.textContent = clube.clube;
+
+        const pontos = document.createElement("strong");
+        pontos.className = "ranking-pontos";
+        pontos.textContent = `${clube.pontuacao_total} pontos`;
+
+        linha.append(posicao, escudo, nome, pontos);
+        container.appendChild(linha);
+    });
+}
 </script>
 
 </body>
