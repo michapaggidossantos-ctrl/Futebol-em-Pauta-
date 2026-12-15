@@ -1171,7 +1171,7 @@ function calcularPontosCampanha() {
     const empates = Number(document.getElementById("empatesCampanha").value) || 0;
     const derrotas = Number(document.getElementById("derrotasCampanha").value) || 0;
 
-    const pontos = (vitorias * 10) + (empates * 3) - (derrotas * 5);
+    const pontos = (vitorias * 10) + (empates * 4) - (derrotas * 2);
 
     document.getElementById("pontosCampanha").textContent =
         `Pontuação calculada: ${pontos} pontos`;
@@ -1241,7 +1241,7 @@ async function salvarCampanha() {
     }
 
     const pontos_calculados =
-        (vitorias * 10) + (empates * 3) - (derrotas * 5);
+        (vitorias * 10) + (empates * 4) - (derrotas * 2);
 
     const { error } = await supabaseClient
         .from("campanhas_clubes")
