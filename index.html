@@ -1316,7 +1316,7 @@ function mostrarHistoricoInicio() {
     const card = document.createElement("button");
     card.className = "historico-card";
     card.innerHTML = `<strong>${nome}</strong><span>Consultar temporadas</span>`;
-    card.onclick = () => mostrarTemporadas(nome);
+    card.onclick = () => (nome);
     lista.appendChild(card);
   });
 
@@ -1351,7 +1351,7 @@ function mostrarTemporadas(nomeCompeticao) {
   const ano2024 = document.createElement("button");
   ano2024.className = "ano-item";
   ano2024.textContent = "2024";
-  ano2024.onclick = () => (nomeCompeticao);
+ ano2024.onclick = () => mostrarTemporada2024(nomeCompeticao);
   anos.appendChild(ano2024);
 
   areaHistorico.appendChild(anos);
