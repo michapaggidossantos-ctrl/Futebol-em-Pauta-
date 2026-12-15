@@ -1413,7 +1413,16 @@ function mostrarTemporada2023(nomeCompeticao) {
   campeao.innerHTML = `<strong>🏆 CAMPEÃO: ${competencia.campeao}</strong>`;
   areaHistorico.appendChild(campeao);
 }
-
+if (competencia.dados) {
+  areaHistorico.appendChild(
+    criarBlocoHistorico(
+      nomeCompeticao === "Série A"
+        ? "CLASSIFICAÇÃO FINAL BRASILEIRÃO SÉRIE A"
+        : "CLASSIFICAÇÃO FINAL",
+      competencia.dados
+    )
+  );
+}
   if (competencia.grupos) {
     competencia.grupos.forEach(grupo => {
       areaHistorico.appendChild(
