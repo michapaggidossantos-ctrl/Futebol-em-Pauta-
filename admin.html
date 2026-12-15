@@ -1202,6 +1202,7 @@ function calcularPontosCampanha() {
     });
 }
 
+
 async function salvarCampanha() {
     const temporada_id = Number(document.getElementById("temporadaCampanha").value);
     const clube_id = Number(document.getElementById("clubeCampanha").value);
@@ -1243,31 +1244,54 @@ async function salvarCampanha() {
     const pontos_calculados =
         (vitorias * 10) + (empates * 4) - (derrotas * 2);
 
-    const { error } = await supabaseClient
-        .from("campanhas_clubes")
-        .insert([{
-            temporada_id,
-            clube_id,
-            vitorias,
-            empates,
-            derrotas,
-            pontos_calculados
-        }]);
+    const campanha = {
+        temporada_id,
+        clube_id,
+        vitorias,
+        empates,
+        derrotas,
+        pontos_calculados
+    };
 
-    if (error) {
-        alert("Erro ao salvar campanha: " + error.message);
+    let resultado;
+
+    if (idCampanhaEditando !== null) {
+        resultado = await supabaseClient
+            .from("campanhas_clubes")
+            .update(campanha)
+            .eq("id", idCampanhaEditando);
+    } else {
+        resultado = await supabaseClient
+            .from("campanhas_clubes")
+            .insert([campanha]);
+    }
+
+    if (resultado.error) {
+        alert("Erro ao salvar campanha: " + resultado.error.message);
         return;
     }
 
-    alert("Campanha cadastrada com sucesso!");
+    if (idCampanhaEditando !== null) {
+        alert("Campanha atualizada com sucesso!");
+    } else {
+        alert("Campanha cadastrada com sucesso!");
+    }
 
+    idCampanhaEditando = null;
+
+    document.getElementById("temporadaCampanha").value = "";
+    document.getElementById("clubeCampanha").value = "";
     document.getElementById("vitoriasCampanha").value = 0;
     document.getElementById("empatesCampanha").value = 0;
     document.getElementById("derrotasCampanha").value = 0;
 
+    document.querySelector("#areaCampanhas button[onclick='salvarCampanha()']").textContent = "Salvar campanha";
+
     calcularPontosCampanha();
     await carregarCampanhas();
 }
+
+
 
 async function carregarCampanhas() {
     const lista = document.getElementById("listaCampanhas");
@@ -1319,14 +1343,41 @@ async function carregarCampanhas() {
         const pontos = document.createElement("p");
         pontos.textContent = `Pontuação: ${registro.pontos_calculados} pontos`;
 
+        const botaoEditar = document.createElement("button");
+        botaoEditar.textContent = "Editar";
+        botaoEditar.onclick = () => editarCampanha(registro);
+
         card.appendChild(titulo);
         card.appendChild(detalhes);
         card.appendChild(resultados);
         card.appendChild(pontos);
+        card.appendChild(botaoEditar);
 
         lista.appendChild(card);
     });
 }
+    
+function editarCampanha(registro) {
+    document.getElementById("temporadaCampanha").value = registro.temporada_id;
+    document.getElementById("clubeCampanha").value = registro.clube_id;
+
+    document.getElementById("vitoriasCampanha").value = registro.vitorias;
+    document.getElementById("empatesCampanha").value = registro.empates;
+    document.getElementById("derrotasCampanha").value = registro.derrotas;
+
+    calcularPontosCampanha();
+
+    idCampanhaEditando = registro.id;
+
+    document.querySelector("#areaCampanhas button[onclick='salvarCampanha()']").textContent = "Atualizar campanha";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
 
     async function carregarClubesArtilharia() {
     const seletor = document.getElementById("clubeArtilharia");
