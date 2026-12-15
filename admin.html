@@ -1801,7 +1801,10 @@ async function salvarTemporada() {
     }
 
     mensagem.textContent = "Salvando temporada...";
+const { data: sessao } = await supabaseClient.auth.getSession();
 
+console.log("Sessão atual:", sessao.session);
+console.log("Usuário atual:", sessao.session?.user?.id);
     const dados = {
         competicao_id: Number(competicaoId),
         ano: Number(ano),
