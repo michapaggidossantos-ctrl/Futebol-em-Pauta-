@@ -825,7 +825,7 @@ async function abrirCampanhas() {
     document.getElementById("areaCampanhas").style.display = "none";
     document.getElementById("areaImportacaoHistorico").style.display = "block";
 }
-    function analisarHistorico(ano) {
+   function analisarHistorico(ano) {
     const iframe = document.getElementById("iframeHistorico");
 
     if (!iframe || !iframe.contentWindow) {
@@ -840,14 +840,73 @@ async function abrirCampanhas() {
         return;
     }
 
+    function calcularCampanha(pontos, jogos = 6) {
+        const combinacoes = [];
+
+        for (let v = 0; v <= jogos; v++) {
+            for (let e = 0; e <= jogos - v; e++) {
+                const d = jogos - v - e;
+
+                if ((v * 3) + e === pontos) {
+                    combinacoes.push({ v, e, d });
+                }
+            }
+        }
+
+        combinacoes.sort((a, b) => b.e - a.e);
+
+        return combinacoes[0] || null;
+    }
+
     const resultado = document.getElementById("resultadoImportacao");
+    const brasileirao = historico.find(comp =>
+        comp.nome === "Brasileirão Série A"
+    );
+
+    if (!brasileirao || !brasileirao.dados) {
+        resultado.innerHTML = "<p>Classificação do Brasileirão não encontrada.</p>";
+        return;
+    }
+
+    const clubes = brasileirao.dados.map(linha => {
+        const correspondencia = linha.match(/^\s*\d+º\s*(.+?)\s+(\d+)\s*$/);
+
+        if (!correspondencia) return null;
+
+        const nome = correspondencia[1].trim();
+        const pontos = Number(correspondencia[2]);
+        const campanha = calcularCampanha(pontos);
+
+        return {
+            nome,
+            pontos,
+            campanha
+        };
+    }).filter(Boolean);
 
     resultado.innerHTML = `
-        <h3>Histórico de ${ano} encontrado!</h3>
-        <p>Competições identificadas: ${historico.length}</p>
-        <ul>
-            ${historico.map(comp => `<li>${comp.nome}</li>`).join("")}
-        </ul>
+        <h3>Brasileirão Série A — ${ano}</h3>
+        <p>Clubes encontrados: ${clubes.length}</p>
+
+        <table border="1" cellpadding="8" cellspacing="0">
+            <tr>
+                <th>Clube</th>
+                <th>Pontos</th>
+                <th>Vitórias</th>
+                <th>Empates</th>
+                <th>Derrotas</th>
+            </tr>
+
+            ${clubes.map(clube => `
+                <tr>
+                    <td>${clube.nome}</td>
+                    <td>${clube.pontos}</td>
+                    <td>${clube.campanha ? clube.campanha.v : "—"}</td>
+                    <td>${clube.campanha ? clube.campanha.e : "—"}</td>
+                    <td>${clube.campanha ? clube.campanha.d : "—"}</td>
+                </tr>
+            `).join("")}
+        </table>
     `;
 }
     async function abrirArtilharia() {
